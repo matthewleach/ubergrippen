@@ -26,6 +26,7 @@ html { touch-action: manipulation; }
 .ug-lead .ug-name { display: block; min-width: 0; padding: 0; border: 0; color: inherit; line-height: 1.15; }
 .ug-lead .ug-name b { display: block; margin: 0; padding: 0; border: 0; font: 800 19px/1.15 Archivo, Inter, system-ui, sans-serif; letter-spacing: -.01em; color: inherit; white-space: nowrap; }
 .ug-lead .ug-name small { display: block; margin-top: 1px; font: 500 13px/1.2 Inter, system-ui, sans-serif; letter-spacing: 0; color: inherit; opacity: .78; white-space: nowrap; }
+.ug-lead .ug-name small:empty { display: none; }
 .ug-lead { gap: 10px; }
 /* Phones: the corner is at exactly the same spot in every app, 14px in and 10px down */
 @media screen and (max-width: 760px) {

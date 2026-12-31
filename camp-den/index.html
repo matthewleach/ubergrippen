@@ -297,8 +297,8 @@ function toast(msg, bad = false) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.className = bad ? "bad" : ""), 2600);
 }
 function setHeader(title, sub = "") { $("#title").textContent = title; $("#subtitle").textContent = sub;
-  // Shown under the app name, after the crag (assets/ug-shell.js)
-  const crag = "Denver"; $("header.top .brand").dataset.ugSub = sub === "Sign in / Sign out" ? crag : crag + " · " + sub; }
+  // Shown under the app name (assets/ug-shell.js)
+  $("header.top .brand").dataset.ugSub = sub === "Sign in / Sign out" ? "" : sub; }
 function setNav(html) {
   const n = $("#nav"); n.hidden = !html; n.innerHTML = html ? `<div class="in">${html}</div>` : "";
   if (!html) { $("#tabbar").hidden = true; $("#tabbar").innerHTML = ""; $("#sheetBg").hidden = true; }

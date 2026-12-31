@@ -17,9 +17,8 @@
   if (showBack) root.classList.add('ug-dash');
 
   var BRAND = { jk: '.topbar > .brand', setting: 'header .top > .brand', camp: 'header.top > .brand', chat: '#root header > .brand', ideas: 'header .top > .brand', league: '.top > .logo, .adm > aside > img, .adtop > .logo', coach: '.apphead > .brandlink', mile: '.topbar > .logo, .aside > .logo, .si-brand' }[app];
-  // [icon, name, link to the app's own first screen]. Apps with one copy per crag also show the crag.
+  // [icon, name, link to the app's own first screen]. A header can add a small line under the name with data-ug-sub (staff screens do).
   var INFO = { jk: ['juggerknot', 'Jüggerknots', '#/'], setting: ['setting', 'ÜG Route Setting'], camp: ['camp', 'CampGrippen'], chat: ['crag-chat', 'CragChat'], ideas: ['tasks', 'Tasks'], league: ['league', 'League', '#home'], coach: ['climbcoach', 'ClimbCoach', '#home'], mile: ['mile-high', 'Mile High'] }[app];
-  var CRAG = /^(jk|camp|league)$/.test(app) ? (/-den\//.test(location.pathname) ? 'Denver' : 'Castle Rock') : '';
   var ART = me ? new URL('app-icons/', me.src).href : '../assets/app-icons/';
   // The same name lettering everywhere, whatever fonts an app uses
   if (INFO) { var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@800&display=swap'; document.head.appendChild(f); }
@@ -33,8 +32,8 @@
     for (var i = 0; i < list.length; i++) {
       var b = list[i];
       if (b.parentElement.classList.contains('ug-lead')) {   // already there: just keep the small line current
-        var sm = b.parentElement.querySelector('.ug-name small'), t = b.getAttribute('data-ug-sub');
-        if (sm && t && sm.textContent !== t) sm.textContent = t;
+        var sm = b.parentElement.querySelector('.ug-name small'), t = b.getAttribute('data-ug-sub') || '';
+        if (sm && sm.textContent !== t) sm.textContent = t;
         continue;
       }
       var lead = document.createElement('div');
@@ -47,11 +46,11 @@
       a.innerHTML = ICON;
       lead.appendChild(a);
       if (INFO) {
-        var sub = b.getAttribute('data-ug-sub') || CRAG, n = document.createElement(INFO[2] ? 'a' : 'span');
+        var sub = b.getAttribute('data-ug-sub') || '', n = document.createElement(INFO[2] ? 'a' : 'span');
         n.className = 'ug-app';
         if (INFO[2]) { n.href = INFO[2]; n.setAttribute('aria-label', INFO[1] + (sub ? ', ' + sub : '') + ' home'); }
-        n.innerHTML = '<img src="' + ART + INFO[0] + '.webp" alt="" width="44" height="44"><span class="ug-name"><b>' + INFO[1] + '</b>' + (sub ? '<small></small>' : '') + '</span>';
-        if (sub) n.querySelector('small').textContent = sub;
+        n.innerHTML = '<img src="' + ART + INFO[0] + '.webp" alt="" width="44" height="44"><span class="ug-name"><b>' + INFO[1] + '</b>' + '<small></small>' + '</span>';
+        n.querySelector('small').textContent = sub;
         lead.appendChild(n);
         b.classList.add('ug-old');   // the app's own logo stays in the page, hidden
       }
