@@ -30,13 +30,13 @@ window.UGDEMO_SEED = function () {
     ['juggerknot-cr', 'Jüggerknots', 'Youth comp signup, scores and leaderboards', 'juggerknot-cr/', ['Castle Rock'], '#c93c1a', 'trophy', 10],
     ['juggerknot-den', 'Jüggerknots', 'Youth comp signup, scores and school rankings', 'juggerknot-den/', ['Denver'], '#c93c1a', 'trophy', 20],
     ['setting', 'ÜG Route Setting', 'Routes, grades, walls and route reports', 'setting/', ['Castle Rock', 'Denver'], '#b3403c', 'hold', 30],
-    ['camp', 'Campgrippen', 'Camp check-in and check-out by week', 'camp-cr/', ['Castle Rock'], '#2f7d5b', 'tent', 40],
-    ['camp-den', 'Campgrippen', 'Camp check-in and check-out by week', 'camp-den/', ['Denver'], '#2f7d5b', 'tent', 45],
-    ['crag-chat', 'Crag Chat', 'Talk with members and find climbing partners. Photos and videos clear after 7 days', 'crag-chat-cr/', ['Castle Rock', 'Denver'], '#e3ad2f', 'chat', 50],
-    ['league', 'League', 'Climbing league: climbs, teams and rankings', 'league-cr/', ['Castle Rock', 'Denver'], '#00586F', 'team', 55],
-    ['mile-high', 'Mile High', '132 climbs, one vertical mile: the Mile High Climbing Challenge', 'mile-high/', ['Castle Rock', 'Denver'], '#db6f1f', 'peak', 57],
-    ['climbcoach', 'ClimbCoach', 'Your 90-day climbing journey: lessons, practice and progress', 'climbcoach/', ['Castle Rock', 'Denver'], '#00586F', 'coach', 58],
-    ['ai-ideas', 'Tasks', 'To-dos with due dates, progress and priority', 'tasks/', ['Castle Rock', 'Denver'], '#6a4fd0', 'tasks', 60]
+    ['camp', 'CampGrippen', 'Camp check-in and check-out by week', 'camp-cr/', ['Castle Rock'], '#2f7d5b', 'tent', 80],
+    ['camp-den', 'CampGrippen', 'Camp check-in and check-out by week', 'camp-den/', ['Denver'], '#2f7d5b', 'tent', 81],
+    ['crag-chat', 'Crag Chat', 'Talk with members and find climbing partners. Photos and videos clear after 7 days', 'crag-chat-cr/', ['Castle Rock', 'Denver'], '#e3ad2f', 'chat', 70],
+    ['league', 'League', 'Climbing league: climbs, teams and rankings', 'league-cr/', ['Castle Rock', 'Denver'], '#00586F', 'team', 40],
+    ['mile-high', 'Mile High', '132 climbs, one vertical mile: the Mile High Climbing Challenge', 'mile-high/', ['Castle Rock', 'Denver'], '#db6f1f', 'peak', 60],
+    ['climbcoach', 'ClimbCoach', 'Your 90-day climbing journey: lessons, practice and progress', 'climbcoach/', ['Castle Rock', 'Denver'], '#00586F', 'coach', 50],
+    ['ai-ideas', 'Tasks', 'To-dos with due dates, progress and priority', 'tasks/', ['Castle Rock', 'Denver'], '#6a4fd0', 'tasks', 90]
   ].map(function (a) { return { id: a[0], name: a[1], description: a[2], url: a[3], locations: a[4], color: a[5], icon: a[6], sort: a[7], hidden: a[0] === 'ai-ideas', coming_soon: !/^(juggerknot|setting)/.test(a[0]), created_at: iso(now) }; });
 
   var atr = [];
@@ -88,7 +88,7 @@ window.UGDEMO_SEED = function () {
   var notes = [{ id: 1, user_id: U.admin, app_id: 'crag-chat', title: 'New message in Castle Rock', body: 'Pat Parent: Is the youth team practicing on Thursday this week?', url: 'crag-chat-cr/', created_at: ago(8), read_at: null },
                { id: 2, user_id: U.admin, app_id: 'juggerknot-cr', title: 'Comp #3 scores are in', body: '12 climbers entered scores.', url: 'juggerknot-cr/', created_at: ago(30), read_at: null }];
 
-  // ---- Campgrippen (one schema per gym) ----
+  // ---- CampGrippen (one schema per gym) ----
   function camp(gym, kids, staffPh) {
     var wk = { id: id('c' + gym), name: 'Week 1', theme: 'Rock Detectives', start_date: date(-2), end_date: date(2) };
     var wk2 = { id: id('c' + gym), name: 'Week 2', theme: 'Mountain Explorers', start_date: date(5), end_date: date(9) };

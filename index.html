@@ -201,6 +201,10 @@ label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .tile.cs .open{filter:grayscale(1);opacity:.55;cursor:default}
 .tile.cs.adm .open{cursor:pointer}
 .applink.cs{display:block;pointer-events:none}.applink.cs::after{content:none}
+.hsplit{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.soonctl{margin-bottom:18px}.soonrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.soonrow .ic{width:44px;height:44px;border-radius:12px}.soonrow .sn b,.soonrow .sn small{display:block}.soonrow .sn small{color:var(--mut);font-size:13px}.soonrow.off .ic,.soonrow.off .sn{opacity:.5}
+.soonrow .sb{display:flex;gap:6px;flex-wrap:wrap}.soonrow .sb .btn{min-width:44px}@media(max-width:600px){.soonrow{grid-template-columns:auto minmax(0,1fr)}.soonrow .sb{grid-column:1/-1}}
 .csin{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;filter:grayscale(1);opacity:.55}
 .applink.cs.go{pointer-events:auto}.applink.cs em{display:block;margin:8px 0 0 64px;font:600 13px Inter,sans-serif;color:var(--acc)}
 </style>
@@ -369,7 +373,7 @@ function previewView(){
   ${isAdmin()?`<div class="hometop">${seg('loc',L,LOCS)}</div>`:''}
   <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit my dashboard to add some.</p>'}</div>
   ${ed&&add.length?`<h2 class="homeh">More apps you can add</h2><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
-  ${soon.length?`<h2 class="homeh">Coming soon</h2><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
+  ${soon.length?`<h2 class="homeh${isAdmin()?' hsplit':''}">Coming soon${isAdmin()?'<button class="btn s" data-act="soonedit">Edit this list</button>':''}</h2><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
   <div class="homeacts"><button class="btn s ${ed?'p':''}" data-act="edit">${ed?'Done':'Edit my dashboard'}</button><button class="btn s" data-act="manage">${isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile'}</button>
   <button class="btn" data-act="out">Sign out</button></div></div></div>`;
 }
@@ -406,11 +410,22 @@ function accView(){
   <select class="in" id="tf" style="width:auto" aria-label="Profile type"><option value="All">All types</option>${TYPES.map(x=>`<option${x===S.accType?' selected':''}>${x}</option>`).join('')}</select>
   <button class="btn p" data-act="new">${admin?'Add account':'Add staff'}</button></div>
   <div class="list">${list.map(u=>{const ed=canEdit(u);return `<button class="urow${ed?'':' ro'}" ${ed?`data-user="${u.id}"`:'disabled'}>${av(u)}<div><b>${esc(u.name)}</b>${typeTag(u.type)}<div class="sm mut">${esc(u.home_gym)} · ${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}${u.must_change_password?' · <span style="color:var(--acc)">temporary password</span>':''}</div></div><span class="mut sm">${ed?'Edit':'View only'}</span></button>`}).join('')||'<div class="empty">No accounts match.</div>'}</div>
-  <div class="card" style="margin-top:18px"><h2>Profile types</h2>${TYPES.map(x=>`<div class="sm">${typeTag(x)} ${esc(TD[x])}</div>`).join('')}<p class="sm mut" style="margin:0">Roles inside each app (ÜG Route Setting setter, Jüggerknots admin, Campgrippen staff) are still set inside that app.</p></div></main>`;
+  <div class="card" style="margin-top:18px"><h2>Profile types</h2>${TYPES.map(x=>`<div class="sm">${typeTag(x)} ${esc(TD[x])}</div>`).join('')}<p class="sm mut" style="margin:0">Roles inside each app (ÜG Route Setting setter, Jüggerknots admin, CampGrippen staff) are still set inside that app.</p></div></main>`;
+}
+// Coming soon apps as rows; CampGrippen Castle Rock and Denver share one row
+function soonRows(){const m=new Map();S.apps.filter(a=>a.coming_soon).sort((a,b)=>a.sort-b.sort).forEach(a=>m.has(a.name)?m.get(a.name).push(a):m.set(a.name,[a]));return [...m.values()]}
+function soonPanel(){
+  const rows=soonRows();if(!rows.length)return '';
+  return `<div class="card soonctl"><h2>Coming soon list</h2><p class="sm" style="margin:0">This is the default for everyone: the order they see, and which tiles show. <b>Hide</b> keeps an app visible to Admins only. <b>Mark ready</b> opens it to members.</p>
+  ${rows.map((g,i)=>{const a=g[0],n=esc(a.name),off=g.every(x=>x.hidden);return `<div class="soonrow${off?' off':''}" data-soonrow="${esc(a.id)}">${icon(a)}<span class="sn"><b>${n}</b><small>${off?'Hidden · Admins only':'Showing to everyone'}</small></span><span class="sb"><button class="btn s" data-smv="${i}" data-dir="-1" aria-label="Move ${n} up"${i?'':' disabled'}>↑</button><button class="btn s" data-smv="${i}" data-dir="1" aria-label="Move ${n} down"${i===rows.length-1?' disabled':''}>↓</button><button class="btn s" data-shide="${i}" aria-label="${off?'Show':'Hide'} ${n}">${off?'Show':'Hide'}</button><button class="btn s" data-sready="${i}" aria-label="Mark ${n} ready">Mark ready</button></span></div>`}).join('')}</div>`;
+}
+async function patchApps(list){ // [[id,patch],…]
+  list.forEach(([id,p])=>Object.assign(A(id),p));S.apps.sort((a,b)=>a.sort-b.sort);render();
+  const r=await Promise.all(list.map(([id,p])=>sb.from('apps').update(p).eq('id',id))),bad=r.find(x=>x.error);if(bad){fail(bad.error,'Not saved');load()}
 }
 function appsView(){
   return `<section class="hero"><h1>Apps on the dashboard</h1><p>Only Admins can add apps or change which gym they show at. An app set to <b>Admins only</b> is hidden from everyone else but stays on your dashboard. <b>Coming soon</b> shows a grayed-out tile everyone can see but not open yet (all staff can still open it to see the progress).</p></section>
-  <main><div class="bar"><h2>${S.apps.filter(a=>!a.hidden).length} of ${S.apps.length} apps showing to everyone</h2><button class="btn p" data-act="newapp">Add an app</button></div>
+  <main>${soonPanel()}<div class="bar"><h2>${S.apps.filter(a=>!a.hidden).length} of ${S.apps.length} apps showing to everyone</h2><button class="btn p" data-act="newapp">Add an app</button></div>
   <div class="list">${S.apps.map(a=>`<div class="urow ro" style="grid-template-columns:auto minmax(0,1fr)">${icon(a)}<div style="display:grid;gap:6px"><div><b>${title(a)}</b><div class="sm mut">${esc(a.description||'')} · ${esc(a.url||'no link')}</div></div>
   <div class="checks">${LOCS.map(l=>`<label class="sm"><input type="checkbox" data-appl="${esc(a.id)}" value="${l}"${a.locations.includes(l)?' checked':''}> ${l}</label>`).join('')}</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s ${a.hidden?'':'on'}" data-toggle="${esc(a.id)}" aria-pressed="${!a.hidden}">${a.hidden?'Admins only · show to everyone':'Everyone · make Admins only'}</button><button class="btn s ${a.coming_soon?'on':''}" data-soontoggle="${esc(a.id)}" aria-pressed="${!!a.coming_soon}">${a.coming_soon?'Coming soon · mark ready':'Ready · mark Coming soon'}</button><button class="btn s x" data-delapp="${esc(a.id)}">Delete app</button></div></div></div>`).join('')}</div></main>`;
@@ -501,6 +516,12 @@ document.addEventListener('click',async e=>{
   if(d.user){userForm(S.people.find(x=>x.id===d.user));return}
   if(d.del){const x=S.people.find(y=>y.id===d.del);modal(`<h2>Remove ${esc(x.name)}?</h2><p style="margin:0">They lose their Übergrippen profile, so the dashboard and Crag Chat stop working for them. To delete the login completely, an Admin uses Supabase → Authentication → Users.</p><div style="display:flex;gap:8px"><button class="btn x" data-delok="${x.id}">Remove</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.delok){close();const {error}=await sb.from('profiles').delete().eq('id',d.delok);if(error)return fail(error,'Not removed');toast('Removed');loadPeople();return}
+  if(d.smv||d.shide||d.sready){const rows=soonRows();
+    if(d.shide){const g=rows[+d.shide],off=g.every(x=>x.hidden);return patchApps(g.map(a=>[a.id,{hidden:!off}]))}
+    if(d.sready){const g=rows[+d.sready];if(!confirm(`Mark ${g[0].name} ready? ${g.every(x=>x.hidden)?'It stays hidden from everyone but Admins until you show it.':'Members will be able to open it.'}`))return;return patchApps(g.map(a=>[a.id,{coming_soon:false}]))}
+    const i=+d.smv,j=i+ +d.dir;[rows[i],rows[j]]=[rows[j],rows[i]];
+    const base=Math.min(...rows.flat().map(a=>a.sort)),up=[];rows.forEach((g,k)=>g.forEach((a,n)=>{const sort=base+k*10+n;if(a.sort!==sort)up.push([a.id,{sort}])}));
+    const id=rows[j][0].id;patchApps(up);const row=document.querySelector(`[data-soonrow="${id}"]`),b=row&&(row.querySelector(`[data-dir="${d.dir}"]:not([disabled])`)||row.querySelector('[data-smv]:not([disabled])'));if(b)b.focus();return}
   if(d.toggle){const a=A(d.toggle);patchApp(a.id,{hidden:!a.hidden});return}
   if(d.soontoggle){const a=A(d.soontoggle);patchApp(a.id,{coming_soon:!a.coming_soon});return}
   if(d.delapp){const a=S.apps.find(x=>x.id===d.delapp)||{name:d.delapp};if(!confirm(`Delete ${a.name} from the dashboard?\n\nIt disappears for everyone, and its role settings here (who is Admin, Head Setter, etc. in this app) are removed. The app's own data (routes, scores, check-ins) is NOT deleted.${BUILTIN.includes(d.delapp)?'\n\nThis is one of the main apps. To bring it back, add it again under Add an app with the same address, then set its roles again.':''}`))return;const {error}=await sb.from('apps').delete().eq('id',d.delapp);if(error)return fail(error,'Not deleted');S.apps=S.apps.filter(a=>a.id!==d.delapp);render();return}
@@ -516,6 +537,7 @@ document.addEventListener('click',async e=>{
     case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}
     case'signup':modal(`<p class="step">Step 1 of 2</p><h2>Create your Übergrippen account</h2><form id="sf" class="form" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home crag<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label><label class="l">I'm a<select class="in" name="type"><option>Member</option><option>Parent</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every crag app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'forgot':modal(`<h2>Reset your password</h2><form id="ff" class="form" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><p class="sm mut" style="margin:0">No email? A gym manager can give you a temporary password.</p><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'soonedit':S.manage=true;S.view='apps';S.edit=false;render();scrollTo(0,0);break;
     case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':'prof';if(S.view==='acc')loadPeople();render();break;
     case'out':await sb.auth.signOut();S.recovery=false;S.manage=false;break;
   }

@@ -255,7 +255,7 @@ const LOGO_URL = "https://ugclimbing.com/wp-content/uploads/2020/01/Ubergrippen-
 let DOCS = [
   { key: "release", name: "Release of Liability", short: "Release", url: "https://portal.ugclimbing.com/castle-rock/agreements/release", required: true },
   { key: "top_rope", name: "Youth Top Rope Agreement", short: "Top rope", url: "https://portal.ugclimbing.com/castle-rock/agreements/youth-top-rope-policy-and-certification", required: false },
-  { key: "enrollment", name: "Campgrippen Registration Form", short: "Registration", url: "https://portal.ugclimbing.com/castle-rock/agreements/campgrippen-enrollment", required: true },
+  { key: "enrollment", name: "CampGrippen Registration Form", short: "Registration", url: "https://portal.ugclimbing.com/castle-rock/agreements/campgrippen-enrollment", required: true },
 ];
 const missingDocs = (have) => DOCS.filter((d) => !(have || []).includes(d.key));
 const requiredMissing = (have) => missingDocs(have).filter((d) => d.required);

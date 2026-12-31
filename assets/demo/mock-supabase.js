@@ -22,8 +22,13 @@
       T('public', 'apps').forEach(function (a) { var f = fresh.find(function (x) { return x.id === a.id; }); if (f) { a.name = f.name; a.coming_soon = f.coming_soon; } });
       DB.v = 7; save();
     }
-    if (!DB || DB.v !== 7) {
-      DB = window.UGDEMO_SEED(); DB.v = 7;
+    if (DB && DB.v === 7) {   // Dec 31: CampGrippen spelling and the new default order, keeping everything else
+      var now8 = window.UGDEMO_SEED().s.public.apps;
+      T('public', 'apps').forEach(function (a) { var f = now8.find(function (x) { return x.id === a.id; }); if (f) { a.name = f.name; a.sort = f.sort; } });
+      DB.v = 8; save();
+    }
+    if (!DB || DB.v !== 8) {
+      DB = window.UGDEMO_SEED(); DB.v = 8;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }

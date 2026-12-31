@@ -55,7 +55,7 @@ html[data-ug-app=jk] .topbar { gap: 8px; }
   html[data-ug-app=setting] .top > .ug-lead { flex: 1 1 auto; }
 }
 
-/* ---------- Campgrippen ---------- */
+/* ---------- CampGrippen ---------- */
 html[data-ug-app=camp] header.top { position: sticky; top: 0; z-index: 14; }
 @media screen and (min-width: 761px) {
   html[data-ug-app=camp] nav.band { position: sticky; top: var(--ug-top, 58px); z-index: 13; }

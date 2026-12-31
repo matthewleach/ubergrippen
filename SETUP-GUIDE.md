@@ -41,9 +41,11 @@ Members and parents pick their apps the first time they sign in. Only Jüggerkno
 update public.apps set name = 'Jüggerknots' where id in ('juggerknot-cr', 'juggerknot-den');
 update public.apps set name = 'ÜG Route Setting' where id = 'setting';
 update public.apps set coming_soon = id not in ('juggerknot-cr', 'juggerknot-den', 'setting');
+update public.apps set name = 'CampGrippen' where id in ('camp', 'camp-den');
+update public.apps a set sort = v.sort from (values ('league',40),('climbcoach',50),('mile-high',60),('crag-chat',70),('camp',80),('camp-den',81),('ai-ideas',90)) as v(id, sort) where a.id = v.id;
 ```
 
-To open an app to everyone later: My Apps → **Accounts, apps & profile** → **Apps** → **Coming soon · mark ready**.
+**Admins control the Coming soon list:** My Apps → **Edit this list** (next to Coming soon). Move apps up or down, hide or show them, or mark one ready. On the live site this changes it for everyone; in the demo it only changes that browser.
 
 ---
 
@@ -53,7 +55,7 @@ To open an app to everyone later: My Apps → **Accounts, apps & profile** → *
 | --- | --- |
 | `index.html` | My Apps dashboard: sign-in, app list, Edit my dashboard, Accounts, Apps, Profile, bell |
 | `juggerknot-cr/`, `juggerknot-den/` | Jüggerknots youth comps, Castle Rock and Denver |
-| `camp-cr/`, `camp-den/` | Campgrippen camp check-in (parents at `/camp-cr/`, staff at `/camp-cr/#admin`) |
+| `camp-cr/`, `camp-den/` | CampGrippen camp check-in (parents at `/camp-cr/`, staff at `/camp-cr/#admin`) |
 | `crag-chat-cr/` | Crag Chat for both gyms (for now). `crag-chat-den/` is the Denver copy for later; the two `index.html` files are the same and `config.js` says which gym (blank = both) |
 | `league-cr/` | League (Stronger Together) for both gyms (for now). `league-den/` is the Denver copy for later. Still the owner's demo: data lives in each browser |
 | `setting/` | ÜG Route Setting |
@@ -124,7 +126,7 @@ Run in Supabase → **SQL Editor**, one file per query, in this order. Every fil
 | `01-shared-accounts.sql` | Shared accounts, profile types, dashboard apps, photos, notifications |
 | `02-crag-chat.sql` | Crag Chat |
 | `03-schedule-cleanup.sql` | Deletes chat photos and videos after 7 days. Needs the `expire-chat-media` function first (below) |
-| `10-camp.sql`, `16-camp-denver.sql`, `17-camp-cr-link.sql` | Campgrippen Castle Rock and Denver |
+| `10-camp.sql`, `16-camp-denver.sql`, `17-camp-cr-link.sql` | CampGrippen Castle Rock and Denver |
 | `11-juggerknot-cr.sql`, `12-juggerknot-den.sql` | Jüggerknots |
 | `13-setting.sql`, `22-setting-ambassadors.sql` | ÜG Route Setting, and its Ambassador role |
 | `14-setting-starting-routes.sql` | **Only** for a brand-new ÜG Route Setting with no data |
@@ -212,11 +214,11 @@ Use one account of each kind, on a phone and a computer.
 - [ ] Sign in on My Apps. You see only your home crag's apps, with no "· Castle Rock / · Denver" after the names. Tapping an app opens it signed in, and **‹ Apps** comes back.
 - [ ] **Edit my dashboard:** move an app, hide one, add it back, then reload. The order is kept.
 - [ ] Admin: the Castle Rock / Denver toggle switches the list. **Accounts, apps & profile** opens Accounts and Apps.
-- [ ] Staff: Campgrippen opens on its admin page (`#admin`).
+- [ ] Staff: CampGrippen opens on its admin page (`#admin`).
 - [ ] Crag Chat at each gym shows only that gym's channels. A post shows up live for someone else and rings their bell.
 - [ ] Old links `/crag-chat/`, `/league/` and `/ai-ideas/` land in the right place.
 - [ ] ÜG Route Setting: walls and maps; pinch to zoom on a phone.
-- [ ] Jüggerknots: a family signs in with email + phone number. Campgrippen: a parent's phone number works.
+- [ ] Jüggerknots: a family signs in with email + phone number. CampGrippen: a parent's phone number works.
 - [ ] Tasks: add a task. ClimbCoach looks light like the rest.
 - [ ] A Staff account can't open Accounts. A Manager can't edit an Admin.
 
@@ -230,7 +232,7 @@ A play copy of every app with made-up people and data, saved only in your browse
 - **On your phone:** use the "On your phone" address the window shows (same Wi-Fi), and click **Allow** if the Mac asks about python3. Each device keeps its own demo data.
 - **Demo options are for Admins only.** Sign in to My Apps as an Admin (`admin@ug.demo`, any password) to see them. Everyone else sees the apps with no demo buttons, demo accounts or demo controls. The League admin dashboard is open to all staff (Admin, Manager, Setter, Staff), without the demo buttons inside it. The rule is in `assets/demo/demo-access.js`.
 - **The DEMO button** at the top of the page lets an Admin be someone else (Adam Admin, Maya Manager, Sam Setter, Fiona Front Desk, Pat Parent, Mel Member and two more), sign out, or **Reset demo data**. The button stays while an Admin previews another person, with **Back to** at the top. Any password works.
-- **Try:** Campgrippen with phone **303-555-0144**. Jüggerknots as Pat Parent (kids Ava and Leo) or Adam Admin. ÜG Route Setting has its own demo accounts (password **climb**).
+- **Try:** CampGrippen with phone **303-555-0144**. Jüggerknots as Pat Parent (kids Ava and Leo) or Adam Admin. ÜG Route Setting has its own demo accounts (password **climb**).
 - **How it works:** `assets/demo/mock-supabase.js` stands in for Supabase and `assets/demo/seed.js` holds the made-up data. Push notifications, emails and Google sign-in are off.
 
 **Put the demo online with GitHub Pages** (free; open it on any phone, anywhere):
@@ -269,4 +271,4 @@ To open a single backup file by hand: `gpg -d file.sql.gz.gpg | gunzip > file.sq
 
 ## Appendix: the original move to one project (done Nov 2026)
 
-Kept for reference. Each old app's users and data were moved into UG-Apps with `scripts/move-app.sh` (ÜG Route Setting, then Jüggerknots CR, Jüggerknots Denver, Campgrippen), followed by `select migrate.finish()`. Each old Netlify site got the matching folder from `redirect-old-sites/` dragged onto **Deploys**, so old links and the printed camp QR code forward to ubergrippen.netlify.app. After 30 days, the old Supabase projects can be downloaded one last time and then paused.
+Kept for reference. Each old app's users and data were moved into UG-Apps with `scripts/move-app.sh` (ÜG Route Setting, then Jüggerknots CR, Jüggerknots Denver, CampGrippen), followed by `select migrate.finish()`. Each old Netlify site got the matching folder from `redirect-old-sites/` dragged onto **Deploys**, so old links and the printed camp QR code forward to ubergrippen.netlify.app. After 30 days, the old Supabase projects can be downloaded one last time and then paused.
