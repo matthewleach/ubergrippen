@@ -19,9 +19,11 @@
   const LEVELS = [['getting-started', 'Getting Started'], ['developing', 'Developing'], ['experienced', 'Experienced']];
 
   /* ---------- context ---------- */
+  // Classes at the crag picked on My Apps come first, then all-crag ones, then the other crag's (assets/ug-crag.js)
+  const cragRank = (k) => { const now = root.UG_CRAG ? root.UG_CRAG() : ''; return !now || k.location === now ? 0 : ['Castle Rock', 'Denver'].includes(k.location) ? 2 : 1; };
   function gym(id) {
     const g = C.gyms.gyms.find(x => x.id === id) || C.gyms.gyms[0]; const o = S.admin.gymOverrides(g.id);
-    return { ...g, branding: { ...g.branding, ...(o.branding || {}) }, classes: g.classes.map(c => ({ ...c, status: (o.classStatus || {})[c.id] || c.status })) };
+    return { ...g, branding: { ...g.branding, ...(o.branding || {}) }, classes: g.classes.map(c => ({ ...c, status: (o.classStatus || {})[c.id] || c.status })).sort((a, b) => cragRank(a) - cragRank(b)) };
   }
   function brand(g) { UI.setPlace(g.placeTerm || 'gym'); const r = document.documentElement.style; r.setProperty('--brand', g.branding.primary); r.setProperty('--accent', g.branding.accent); if (g.branding.highlight) r.setProperty('--highlight', g.branding.highlight); if (g.branding.neutral) r.setProperty('--neutral', g.branding.neutral); document.querySelector('meta[name=theme-color]').content = g.branding.primary; }
   function norm(d) { d.prefs = d.prefs || { answers: {}, skipped: [], askedOn: {}, level: null }; d.prefs.answers = d.prefs.answers || {}; d.prefs.skipped = d.prefs.skipped || []; d.prefs.askedOn = d.prefs.askedOn || {}; d.prefs.answeredOn = d.prefs.answeredOn || {}; d.prefs.answerLog = d.prefs.answerLog || []; if (d.enrollment) d.enrollment.restWeeks = d.enrollment.restWeeks || []; return d; }

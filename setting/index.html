@@ -256,7 +256,7 @@ body.authed #tour{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 .install .istep{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}.install .istep h3{margin:0 0 6px;font-size:15px}.install .istep ol{margin:0;padding-left:20px;line-height:1.7}html{scroll-padding-top:calc(var(--hh,0px) + 8px);scroll-padding-bottom:80px}</style>
 <link rel="stylesheet" href="../assets/ug-shell.css">
-<script src="../assets/demo/demo-access.js"></script>
+<script src="../assets/ug-crag.js"></script><script src="../assets/demo/demo-access.js"></script>
 <script src="../assets/ug-shell.js" data-app="setting" defer></script>
 </head>
 <body>
@@ -353,7 +353,9 @@ const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'xxxxxxxx
 const maxRid=()=>Math.max(0,...S.routes.map(r=>r.id),CLOUD?Date.now():0);
 let HASDEL=!CLOUD,HASBK=!CLOUD; // soft delete + backup columns present (cloud: detected on load)
 let NOHOME=false; // true when the Supabase profiles table has no home_loc column yet
-const homeOf=u=>u&&(u.home||(CLOUD&&NOHOME?(()=>{try{return localStorage.getItem('ugset.home.'+u.id)}catch(e){return null}})():null));
+// The crag picked on My Apps is where this app opens (assets/ug-crag.js)
+const cragPick=()=>window.UG_CRAG?window.UG_CRAG.code():'';
+const homeOf=u=>u&&(u.home||(CLOUD&&NOHOME?(()=>{try{return localStorage.getItem('ugset.home.'+u.id)}catch(e){return null}})():null)||cragPick()||undefined);
 function setHome(u,v){if(!u)return;u.home=v;if(CLOUD&&NOHOME)try{localStorage.setItem('ugset.home.'+u.id,v)}catch(e){}save()}
 const SETK=['setters','wallTarget','targets','flags','customWalls','removedWalls','staWall','labelPos','mapAreas','mapAreasD','alias','staff','backupFolder','wallAlias'];
 function cloudShell(){const s=seed();Object.assign(s,{routes:[],reports:[],users:[],invites:[],session:null,staff:[],alias:{},sends:{},myRatings:{},adamV:2,staDefV:1,nsSwap:1,role:'member',name:''});try{s.loc=localStorage.getItem('ugset.cloud.loc')||'C'}catch(e){}return s}
@@ -423,7 +425,7 @@ async function cloudLoad(initial){
   const u=me();
   if(!u){await sb.auth.signOut();S.session=null;ui.authMsg="Your account was created but its profile is missing. Ask a manager to check that schema.sql was run.";return false}
   if(u.disabled){await sb.auth.signOut();S.session=null;ui.authMsg='This account has been turned off. Ask a manager if that is a mistake.';return false}
-  S.role=u.role;S.name=u.name;const h=homeOf(u);if(initial&&h)S.loc=h;if(fillSetterNames())setTimeout(save,0);return true}
+  S.role=u.role;S.name=u.name;const h=cragPick()||homeOf(u);if(initial&&h)S.loc=h;if(fillSetterNames())setTimeout(save,0);return true}
 async function cloudAuth(){const email=$('#auEmail').value.trim().toLowerCase(),pw=$('#auPw').value;const err=m=>{$('#auErr').textContent=m};const btn=$('#authForm button[type=submit]');
   const redirect=location.origin+location.pathname;
   if(ui.signup){const name=$('#auName').value.trim();if(!name)return err('Enter your name');if(!/^\S+@\S+\.\S+$/.test(email))return err('Enter a valid email');if(pw.length<6)return err('Use at least 6 characters');
@@ -453,6 +455,7 @@ if(!S.staWall)S.staWall={};
 if(!CLOUD&&S.users&&!S.users.some(u=>u.owner)){const a=S.users.filter(u=>u.role==='admin').sort((x,y)=>x.id-y.id)[0];if(a)a.owner=true}
 }
 applyDefaults();
+if(cragPick())S.loc=cragPick();
 let undoSnap=null;
 function save(){if(CLOUD){try{localStorage.setItem('ugset.cloud.loc',S.loc)}catch(e){}queueSync();return}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){try{const p=S.photos;S.photos={};localStorage.setItem(KEY,JSON.stringify(S));S.photos=p;toast('Saved — but wall photos are too big to keep in this browser, so they last until you reload')}catch(e2){}}}
 function snap(){undoSnap=JSON.stringify(S.routes)}
@@ -1163,7 +1166,7 @@ function render(){
 function auth(){if(CLOUD)return cloudAuth();const email=$('#auEmail').value.trim().toLowerCase(),pw=$('#auPw').value;const err=m=>{$('#auErr').textContent=m};
   const boot=!S.users.some(u=>u.role==='admin');if(ui.signup||boot){const name=$('#auName').value.trim();if(!name)return err('Enter your name');if(!/^\S+@\S+\.\S+$/.test(email))return err('Enter a valid email');if(pw.length<6)return err('Use at least 6 characters');if(S.users.some(u=>u.email.toLowerCase()===email))return err('That email already has an account');const id=Math.max(0,...S.users.map(u=>u.id))+1;const home=(document.querySelector('input[name=auHome]:checked')||{}).value||'C';S.users.push({id,name,email,role:boot?'admin':'member',pw:hpw(pw),home,...(boot?{owner:true}:{})});login(id);if(boot)toast('Admin account created');return}
   const u=S.users.find(x=>x.email.toLowerCase()===email);if(!u||u.pw!==hpw(pw))return err('Email or password is wrong');login(u.id)}
-function login(id){S.session=id;const u=me();S.role=u.role;S.name=u.name;if(homeOf(u))S.loc=homeOf(u);ui.signup=false;save();if(!TABS.some(x=>x[0]===location.hash.slice(1)&&allowed(x)))location.hash='dash';render();toast('Signed in as '+u.name);if(demoOK())try{if(!localStorage.getItem('ugset.toured')){localStorage.setItem('ugset.toured','1');setTimeout(()=>showTour(0),400)}}catch(e){}}
+function login(id){S.session=id;const u=me();S.role=u.role;S.name=u.name;if(homeOf(u))S.loc=cragPick()||homeOf(u);ui.signup=false;save();if(!TABS.some(x=>x[0]===location.hash.slice(1)&&allowed(x)))location.hash='dash';render();toast('Signed in as '+u.name);if(demoOK())try{if(!localStorage.getItem('ugset.toured')){localStorage.setItem('ugset.toured','1');setTimeout(()=>showTour(0),400)}}catch(e){}}
 function strip(ids){snap();S.routes.forEach(r=>{if(ids.includes(r.id)){r.status='Stripped';r.strip=TODAY;r.tagged=false}});save();sel.clear();render();toast(ids.length+' stripped and archived',1)}
 function flag(w,date){S.flags[S.loc+'|'+w]={strip:date};save();render();toast(`${wname(w)} flagged to come down ${fmt(date)}`)}
 function goWall(w,id){ui.wall=w;ui.sel=id||null;ui.draw=null;if(location.hash!=='#walls')location.hash='walls';else render();window.scrollTo(0,0)}

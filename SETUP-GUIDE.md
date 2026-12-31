@@ -41,6 +41,9 @@ Members and parents pick their apps the first time they sign in. Only Jüggerkno
 update public.apps set name = 'Jüggerknots' where id in ('juggerknot-cr', 'juggerknot-den');
 update public.apps set name = 'ÜG Route Setting' where id = 'setting';
 update public.apps set coming_soon = id not in ('juggerknot-cr', 'juggerknot-den', 'setting');
+update public.apps set description = 'View routes and report issues' where id = 'setting';
+update public.apps set description = 'Sign up, check scores and see leaderboards' where id = 'juggerknot-cr';
+update public.apps set description = 'Sign up, check scores and see school rankings' where id = 'juggerknot-den';
 update public.apps set name = 'CampGrippen' where id in ('camp', 'camp-den');
 update public.apps a set sort = v.sort from (values ('setting',10),('league',40),('climbcoach',50),('mile-high',60),('crag-chat',70),('juggerknot-cr',74),('juggerknot-den',75),('camp',80),('camp-den',81),('ai-ideas',90)) as v(id, sort) where a.id = v.id;
 ```
@@ -63,6 +66,7 @@ update public.apps a set sort = v.sort from (values ('setting',10),('league',40)
 | `mile-high/` | Mile High Climbing Challenge. Still the owner's demo: data lives in each browser. Built from the owner's `Mile-High` repo |
 | `climbcoach/` | ClimbCoach (My Climbing Journey). Its lessons and its own guide are in `climbcoach/README.md` |
 | `assets/` | Logos and the shared look (`ug-shell.css`, `ug-shell.js`). `ug-mark-color.png` and `ug-mark-white.png` are Übergrippen's logo icon: use these instead of a generic graphic. `app-icons/` holds the picture icon for each app on the dashboard |
+| `assets/ug-crag.js` | The Castle Rock / Denver tabs on My Apps: the chosen crag is where every app opens |
 | `supabase/` | The SQL files (section 4) and the Crag Chat clean-up function |
 | `scripts/make-config.js` | Netlify runs this on each deploy to write every app's `config.js` from two variables |
 | `scripts/backup/`, `.github/workflows/` | Weekly encrypted backup to Google Drive, plus the nightly Crag Chat photo copy |

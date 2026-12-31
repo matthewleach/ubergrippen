@@ -777,7 +777,7 @@ img.medal{display:inline-block;vertical-align:middle;object-fit:contain;filter:d
 </style>
 <!-- Übergrippen apps: back button to My Apps -->
 <link rel="stylesheet" href="../assets/ug-shell.css">
-<script src="../assets/demo/demo-access.js"></script>
+<script src="../assets/ug-crag.js"></script><script src="../assets/demo/demo-access.js"></script>
 <script src="../assets/ug-shell.js" data-app="mile" defer></script>
 </head>
 <body>
@@ -1294,7 +1294,7 @@ const api = {
       db().entries.filter(e => e.pid === pid && e.date === date && !e.voidedAt).forEach(e => { e.voidedAt = nowLocal(); e.updatedAt = nowLocal(); e.voidReason = 'Replaced by new day total'; });
     }
     const now = nowLocal(); const p = profile(part.profileId);
-    const entry = { id: uid('ent'), pid, count, date, start: null, end: null, location: p.location, source: source || 'app', createdBy: staffMode ? actor().name : 'self', createdAt: now, updatedAt: now, notes: reason, voidedAt: null, idem };
+    const entry = { id: uid('ent'), pid, count, date, start: null, end: null, location: (!staffMode && cragLoc()) || p.location, source: source || 'app', createdBy: staffMode ? actor().name : 'self', createdAt: now, updatedAt: now, notes: reason, voidedAt: null, idem };
     db().entries.push(entry); STORE.cache = {};
     const after = stats(pid);
     if (staffMode) audit(pid, 'climbs.added', `Total: ${before.total}`, `Total: ${after.total}`, reason, entry.id);
@@ -1804,11 +1804,13 @@ async function renderCertificate({ s, prof }) {
    celebrations, sharing). Admin lives in admin.js.
    ============================================================ */
 'use strict';
+// The crag picked on My Apps is the starting location here (assets/ug-crag.js)
+const cragLoc = () => ({ C: 'loc_cr', D: 'loc_dn' })[window.UG_CRAG ? window.UG_CRAG.code() : ''] || '';
 const UIS = {
   tab: 'climb', sub: null, menu: false, saving: false, lastTotals: {},
   adminPage: 'dashboard', adminPid: null, adminCh: null, fdPid: null, fdQuery: '',
-  ptab: { q: '', filter: 'all', loc: 'all', sort: 'name', dir: 1, page: 0 },
-  hof: { season: null, loc: 'all', sort: 'fastest', age: 'all' }, comm: { sort: 'alpha' }, lb: { age: 'all', status: 'all', sort: 'climbs', mode: 'start', day: null }, showVoided: false, auditQ: ''
+  ptab: { q: '', filter: 'all', loc: cragLoc() || 'all', sort: 'name', dir: 1, page: 0 },
+  hof: { season: null, loc: cragLoc() || 'all', sort: 'fastest', age: 'all' }, comm: { sort: 'alpha' }, lb: { age: 'all', status: 'all', sort: 'climbs', mode: 'start', day: null }, showVoided: false, auditQ: ''
 };
 const ACT = {};   // click actions:  data-act="name"
 const INP = {};   // input actions:  data-in="name"
@@ -1988,7 +1990,7 @@ function dashHTML(pid) {
   }
   const quickTicks = [25, 50, 75].map(t => `<b style="left:${t}%"></b>`).join('');
   return `<main class="view" id="dash">
-    <h1 class="greet">${greeting(p, s)}<small>${esc(s.ch.season)} ${esc(s.ch.name)} · ${esc(locName(p.location))}</small></h1>
+    <h1 class="greet">${greeting(p, s)}<small>${esc(s.ch.season)} ${esc(s.ch.name)} · ${esc(locName(cragLoc() || p.location))}</small></h1>
     <section class="hero" aria-label="Your progress">
       <div class="lbl">VERTICAL FEET CLIMBED</div>
       <div class="big"><span id="feetNum">${fmt(prev * s.fpc)}</span><span class="of">/ ${fmt(goalFeet)} FT</span></div>
@@ -2887,7 +2889,7 @@ ACT.register = () => {
   const sh = openSheet(`<h3>Register a climber</h3><div class="muted" style="margin-bottom:12px">Only email is required. The climber finishes their profile after signing in.</div>
     <form id="regF"><label class="field"><span>Email address *</span><input class="inp" name="email" type="email" required autofocus placeholder="climber@example.com"></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>First name</span><input class="inp" name="first"></label><label class="field"><span>Last name</span><input class="inp" name="last"></label></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>Phone</span><input class="inp" name="phone" type="tel"></label><label class="field"><span>Gym</span><select class="inp" name="location">${db().locations.map(l => `<option value="${l.id}">${esc(l.name)}</option>`).join('')}</select></label></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="field"><span>Phone</span><input class="inp" name="phone" type="tel"></label><label class="field"><span>Gym</span><select class="inp" name="location">${db().locations.map(l => `<option value="${l.id}" ${l.id === cragLoc() ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></label></div>
     <label class="field"><span>Challenge</span><select class="inp" name="chId">${chs.map(c => `<option value="${c.id}">${esc(c.season)} ${esc(c.name)} (${esc(c.status)})</option>`).join('')}</select></label>
     <label class="field"><span>Birthday (optional, sets the age group)</span>${birthdayPicker('birthdate', '')}</label>
     <label class="field"><span>Registration notes</span><input class="inp" name="notes" placeholder="Optional"></label>
@@ -3082,7 +3084,7 @@ Object.assign(api, {
     let prof = profilesFor(acc.id).find(p => p.relationship === 'self') || profilesFor(acc.id)[0];
     if (!prof) {
       const [a, b] = email.split('@')[0].split(/[._-]+/); const first = capWord(a) || 'Climber', last = capWord(b || '');
-      prof = { id: uid('pro'), birthdate: null, welcomed: false, first, last, display: `${first} ${last ? last[0] + '.' : ''}`.trim(), photo: null, color: AV_COLORS[db().profiles.length % AV_COLORS.length], bio: '', level: 'Beginner', location: 'loc_cr', public: true, photoPublic: true, minor: false, consent: 'n/a', createdAt: nowLocal() };
+      prof = { id: uid('pro'), birthdate: null, welcomed: false, first, last, display: `${first} ${last ? last[0] + '.' : ''}`.trim(), photo: null, color: AV_COLORS[db().profiles.length % AV_COLORS.length], bio: '', level: 'Beginner', location: cragLoc() || 'loc_cr', public: true, photoPublic: true, minor: false, consent: 'n/a', createdAt: nowLocal() };
       db().profiles.push(prof); db().access.push({ accountId: acc.id, profileId: prof.id, relationship: 'self', level: 'manage' });
     }
     let part = partFor(prof.id, ch.id);

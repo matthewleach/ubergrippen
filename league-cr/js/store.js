@@ -107,9 +107,9 @@ export const voidAct = (id, by, why) => commit(d => { const a = d.acts.find(a =>
 export const setProject = (u, r, goal) => { const p = project(u), sent = x => /flash|clean/.test(standing(u, x).o); if (p?.r === r) return no('That’s already your project.'); if (sent(r)) return no('You already sent that one. Star something you’re still working on.'); if (p && sent(p.r)) return no('You sent your project! Star a new one next session.'); return commit(d => { d.projects.filter(p => p.u === u && !p.off && d.routes[p.r].lr === d.routes[r].lr).forEach(p => { p.off = true; }); d.projects.push({ id: newId('p'), u, r, goal: goal || '', ts: now(), help: U(u).avail[0] }); }, true); };
 // A suggested project. In week 1 it comes from last session: one step past your hardest send. Once you've climbed into week 2 it follows this set:
 // the closest route you've tried and not sent, or the next one up. Works on route numbers only, so it never hints at a grade.
-export const suggestProject = u => {
-  const L = theEight(round().n, U(u).loc).map(r => ({ r, ...standing(u, r.id) })), sent = L.filter(x => /flash|clean/.test(x.o)), top = Math.max(0, ...sent.map(x => x.r.no)), open = L.filter(x => x.o === 'attempt');
-  const now2 = isWeek2() && (sent.length || open.length), old = !now2 && theEight(round().n - 1, U(u).loc).map(r => ({ r, ...standing(u, r.id) })).filter(x => x.o !== 'none');
+export const suggestProject = (u, loc = U(u).loc) => {
+  const L = theEight(round().n, loc).map(r => ({ r, ...standing(u, r.id) })), sent = L.filter(x => /flash|clean/.test(x.o)), top = Math.max(0, ...sent.map(x => x.r.no)), open = L.filter(x => x.o === 'attempt');
+  const now2 = isWeek2() && (sent.length || open.length), old = !now2 && theEight(round().n - 1, loc).map(r => ({ r, ...standing(u, r.id) })).filter(x => x.o !== 'none');
   if (old?.length) { const t = Math.max(0, ...old.filter(x => x.o !== 'attempt').map(x => x.r.no)), aim = Math.max(t, top) + 1, x = L.find(x => x.r.no >= aim && !/flash|clean/.test(x.o)); return x ? { r: x.r, n: x.n, last: true, first: !t } : null; }
   if (!now2) return null;
   const x = open.find(x => x.r.no > top) || L.find(x => x.r.no > top && x.o === 'none') || open.at(-1); return x ? { r: x.r, n: x.n } : null;

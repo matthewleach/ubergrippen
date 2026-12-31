@@ -12,6 +12,8 @@ export const list = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') 
 export const pl = (n, one, many) => `${num(n)} ${n === 1 ? one : many || one + 's'}`;
 export const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+// The crag picked on My Apps, 'C' or 'D' ('' if none): where the league app opens (assets/ug-crag.js)
+export const crag = () => (window.UG_CRAG ? window.UG_CRAG.code() : '');
 // Demo controls are for My Apps Admins only. The league admin dashboard is for all crag staff (assets/demo/demo-access.js).
 export const demoOK = () => !!(window.UGDEMO_ADMIN && window.UGDEMO_ADMIN());
 export const staffOK = () => !!(window.UGDEMO_STAFF && window.UGDEMO_STAFF());

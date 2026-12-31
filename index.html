@@ -150,16 +150,15 @@ label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .login:has(.lhero) .lcard>.brand{display:none}
 .login .lcard h1{font-size:24px;line-height:1.15;text-wrap:balance}
 .login .err:empty{display:none}
-/* Demo: home list widens for tablets (2 columns) and laptops (3 columns) */
 .homeacts{display:grid;gap:16px}.nvi{width:22px;height:22px;flex:none}.homeacts .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}.homeacts .sh{display:none}
 nav button{display:inline-flex;align-items:center;gap:8px}nav .nvi{width:20px;height:20px}
 /* Phones: the three actions are an icon bar fixed to the bottom of the screen */
 @media(max-width:699px){
 .homeacts{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(3,1fr);gap:0;background:var(--band);border-top:3px solid var(--acc);padding:4px 6px max(4px,env(safe-area-inset-bottom))}
-.login.home .homeacts .btn,.login.home .homeacts .btn.p{flex-direction:column;gap:3px;min-height:56px;min-width:0;padding:6px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:#d6d8db;font:600 13px/1.2 Inter,sans-serif}
-.homeacts .btn .nvi{width:26px;height:26px}.login.home .homeacts .btn.p{background:var(--acc);color:#fff}.login.home .homeacts .btn:not(.p):active{background:rgba(255,255,255,.12)}
+.hm .homeacts .btn,.hm .homeacts .btn.p{flex-direction:column;gap:3px;min-height:56px;min-width:0;padding:6px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:#d6d8db;font:600 13px/1.2 Inter,sans-serif}
+.homeacts .btn .nvi{width:26px;height:26px}.hm .homeacts .btn.p{background:var(--acc);color:#fff}.hm .homeacts .btn:not(.p):active{background:rgba(255,255,255,.12)}
 .homeacts .lg{display:none}.homeacts .sh{display:block}
-.login.home .lcard{padding-bottom:calc(96px + env(safe-area-inset-bottom))}body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 #app>nav button{flex-direction:column;justify-content:center;gap:3px}#app>nav .nvi{width:24px;height:24px}}
 .hometop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .homeh{font-size:16px;margin:6px 0 -4px;color:var(--mut)}
@@ -167,13 +166,7 @@ nav button{display:inline-flex;align-items:center;gap:8px}nav .nvi{width:20px;he
 @media(max-width:480px){.applink.ed[data-id]{gap:6px;padding:8px}.applink.ed[data-id] .ic{width:34px;height:34px}.applink.ed[data-id] b{font-size:15px;overflow-wrap:anywhere}.applink.ed[data-id] .hbtns .btn{min-width:34px;padding-left:5px;padding-right:5px}.grip{padding:6px 0}}
 .grip{touch-action:none;cursor:grab;color:var(--mut);font-size:22px;line-height:1;padding:6px 2px}.applink.ed.dragging{box-shadow:0 10px 24px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;cursor:grabbing}.applink.ed small{display:none}
 @media(max-width:480px){.applink.ed{gap:8px;padding:10px}.hbtns{gap:4px}.hbtns .btn{min-width:38px;padding-left:8px;padding-right:8px}.applink.ed .ic{width:40px;height:40px}}
-.login.home .applinks.editing{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}.hbtns{display:flex;gap:6px}.hbtns .btn{min-width:44px}
-.login.home .seg{justify-self:start;margin:0;background:var(--soft);border-color:var(--line)}.login.home .seg button{color:var(--mut)}.login.home .seg button.on{color:#fff}
-@media(min-width:700px){.login.home{padding:0 24px 40px}.login.home .lhero{flex:0 0 auto;padding-top:44px}
-.login.home .lcard{width:min(960px,100%);max-width:none;margin:0 auto;border-radius:26px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.login.home .lcard h1{font-size:28px}.login.home .applinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.login.home .homeacts{grid-template-columns:repeat(3,max-content);justify-content:start}.login.home .homeacts .btn{min-width:220px}}
-@media(min-width:1100px){.login.home .lcard{width:min(1180px,100%)}.login.home .applinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hbtns{display:flex;gap:6px}.hbtns .btn{min-width:44px}
 .login .l{font-size:14px;font-weight:600;color:var(--ink);gap:6px}
 .login .in{min-height:52px;border-radius:12px;padding:12px 14px;font-size:17px;background:var(--soft);border-color:transparent}
 .login .in:focus{background:var(--card);border-color:var(--acc);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
@@ -219,6 +212,37 @@ nav button{display:inline-flex;align-items:center;gap:8px}nav .nvi{width:20px;he
 .soonrow .sb{display:flex;gap:6px;flex-wrap:wrap}.soonrow .sb .btn{min-width:44px}@media(max-width:600px){.soonrow{grid-template-columns:auto minmax(0,1fr)}.soonrow .sb{grid-column:1/-1}}
 .csin{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;filter:grayscale(1);opacity:.55}
 .applink.cs.go{pointer-events:auto}.applink.cs em{display:block;margin:4px 0 0 88px;font:600 13px Inter,sans-serif;color:var(--acc)}
+.edit2{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--ink);font-weight:500;font-size:17px;min-height:44px;padding:6px 10px;border-radius:12px}.edit2 .nvi{width:26px;height:26px}
+.edit2.on{background:var(--acc);color:#fff;font-weight:600}
+
+/* ---------- Home and "pick your apps": white header, brand-blue greeting band, floating cards ---------- */
+.hm{--blue:#00586f;--hmbg:light-dark(#e9f0f5,#1a1718);min-height:100vh;min-height:100dvh;background:var(--hmbg)}
+.hh{padding:calc(env(safe-area-inset-top) + 12px) max(18px,calc((100vw - 1100px)/2)) 12px;flex-wrap:nowrap;min-height:68px}
+.hh .logo{height:42px;max-width:min(230px,56vw)}
+.hh .avb{border:0;background:none;padding:4px;border-radius:50%;margin-right:-4px}.hh .av{width:42px;height:42px;font-size:17px;background:var(--blue)}
+.hband{position:relative;overflow:hidden;background:linear-gradient(180deg,#005d75,#00536a);color:#fff;padding:32px max(20px,calc((100vw - 1100px)/2)) 28px}
+.hband svg{position:absolute;right:0;top:0;height:100%;width:min(330px,56%);color:#2f9bb5;opacity:.75;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hband h1{position:relative;font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
+.hband .seg{position:relative;margin:16px 0 0}.hband p{position:relative;margin:8px 0 0;font-size:16px;max-width:34em}
+.hbody{max-width:1132px;margin:0 auto;padding:22px 14px calc(104px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px;min-height:44px}.hrow h2{font-size:25px;font-weight:800}.hrow.s{margin-top:10px}.hrow.s h2{font-size:20px}
+.hband .seg{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.22)}.hband .seg button{color:#e3eef2;font-size:16px}.hband .seg button.on{color:#fff}
+.hbody>.sm{margin:-6px 6px 0}
+.hm .applinks,.hm .picks{gap:14px}
+.hm .applink,.hm .pick{border:0;border-radius:20px;box-shadow:0 6px 18px light-dark(rgba(0,55,80,.13),rgba(0,0,0,.35));padding:18px 16px;gap:16px}
+.hm .pick{border:2px solid transparent;padding:16px 14px}.hm .pick:has(input:checked){border-color:var(--acc)}
+.hm .applink b,.hm .pick b{font:800 20px/1.15 Archivo,Inter,sans-serif}.hm .applink small,.hm .pick small{font-size:15px;line-height:1.35;margin-top:5px;color:light-dark(#44484d,#b9bdc2)}
+.hm .applink:not(.ed):not(.cs) .ic,.hm .pick .ic{width:100px;height:100px}
+.hm .applink:not(.ed):not(.cs)::after{content:"";width:11px;height:11px;border:solid var(--acc);border-width:3px 3px 0 0;border-radius:1px;transform:rotate(45deg);margin:0 6px 0 2px}
+.hm .applink.cs{padding:12px 14px;box-shadow:0 2px 8px light-dark(rgba(0,55,80,.08),rgba(0,0,0,.25))}.hm .applink.cs b{font-size:17px}.hm .applink.cs small{font-size:13.5px;margin-top:3px}
+.hm .applink.ed{padding:10px 12px;gap:10px}.hm .applink.ed b{font-size:16px}
+.hm .btn.big{min-height:54px;border-radius:14px;font-size:17px;width:100%}.hm .err:empty{display:none}
+@media(max-width:480px){.hm .applink.ed{padding:9px 8px;gap:6px}.hm .applink.ed b{font-size:15px}}
+@media(min-width:700px){.hband{padding-top:44px;padding-bottom:40px}.hbody{padding:30px 24px 44px}.hm .applinks,.hm .picks{grid-template-columns:repeat(2,minmax(0,1fr))}.hm .picks h3{grid-column:1/-1}
+.homeacts{display:flex;flex-wrap:wrap;margin-top:12px;gap:12px}.homeacts [data-act=edit]{display:none}.hm .btn.big{width:auto;min-width:240px;justify-self:start}}
+@media(min-width:1050px){.hm .applinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* admins: keep the DEMO button off the logo */
+@media(max-width:760px){body:has(.hh) #ugdemo{left:auto;right:74px;top:calc(env(safe-area-inset-top) + 14px);transform:none}body:has(.hh) #ugdemo>button{min-width:0;padding:8px 14px;font-size:13px}body:has(.hh) #ugdemo .p{left:auto;right:-60px;transform:none}}
 </style>
 <link rel="stylesheet" href="assets/ug-shell.css">
 <script src="assets/ug-shell.js" data-app="dash" defer></script>
@@ -286,6 +310,13 @@ const icon=a=>PIC[a.id]?`<div class="ic pic"><img src="assets/app-icons/${PIC[a.
 const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
 const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
 const curLoc=()=>S.loc||S.me?.home_gym||'Castle Rock';
+// The crag tabs: the chosen crag is remembered on this device and is where every app opens (assets/ug-crag.js). Starts at the home crag.
+function setCrag(c){S.loc=LOCS.includes(c)?c:'Castle Rock';try{localStorage.setItem('ug_crag',JSON.stringify({user:S.me.id,crag:S.loc}))}catch(e){}}
+function startCrag(){let c='';try{const x=JSON.parse(localStorage.getItem('ug_crag')||'{}');if(x.user===S.me.id)c=x.crag}catch(e){}setCrag(c||S.me.home_gym)}
+const cragTabs=()=>seg('loc',curLoc(),LOCS).replace('role="group"','role="group" aria-label="Crag"');
+// Jüggerknots and CampGrippen have one app per crag. Picking, hiding or moving one does the same to its twin.
+const twin=id=>{const a=A(id),b=a&&S.apps.find(x=>x.id!==id&&x.name===a.name);return b&&b.id};
+function withTwins(ids){const L=curLoc(),out=[];ids.forEach(id=>{const t=twin(id);if(t&&ids.includes(t)&&!A(id).locations.includes(L))return;[id,t].forEach(x=>{if(x&&!out.includes(x))out.push(x)})});return out}
 // Coming soon apps can't be added to a dashboard yet. Staff can still open them from the Coming soon list (soonLink)
 const visible=()=>S.apps.filter(a=>isAdmin()||(!a.hidden&&!a.coming_soon));
 const soonApps=L=>S.apps.filter(a=>a.coming_soon&&!a.hidden&&a.locations.includes(L));
@@ -306,7 +337,7 @@ sb.auth.onAuthStateChange((ev,session)=>{
   if(ev==='PASSWORD_RECOVERY'){S.recovery=true;S.session=session;render();return}
   const was=S.session?.user?.id;S.session=session;
   if(session&&session.user.id!==was)load();
-  if(!session){if(channel){sb.removeChannel(channel);channel=null}S.me=null;render()}
+  if(!session){S.loc=null;try{localStorage.removeItem('ug_crag')}catch(e){}if(channel){sb.removeChannel(channel);channel=null}S.me=null;render()}
 });
 (async()=>{const {data}=await sb.auth.getSession();S.session=data.session;if(S.session)load();else render()})();
 
@@ -321,9 +352,9 @@ async function load(){
     sb.from('dashboard_pins').select('app_ids').eq('user_id',uid).maybeSingle(),
     sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60)]);
   if(apps.error)return fail(apps.error,'Loading apps');
-  S.apps=apps.data;S.pins=pins.data?pins.data.app_ids:null;S.notes=notes.data||[];
+  startCrag();S.apps=apps.data;S.pins=pins.data?withTwins(pins.data.app_ids):null;S.notes=notes.data||[];
   // Members and parents pick their apps the first time they come in (until they've saved a list)
-  S.onboard=S.pins===null&&!isStaff()&&ready().some(a=>a.locations.includes(p.home_gym||'Castle Rock'));
+  S.onboard=S.pins===null&&!isStaff()&&ready().some(a=>a.locations.includes(curLoc()));
   render();
   loadRoles();
   if(!channel){channel=sb.channel('ug-bell').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${uid}`},({new:n})=>{S.notes.unshift(n);render()}).subscribe()}
@@ -379,32 +410,37 @@ function homeApps(){
   const home=S.me.home_gym||'Castle Rock',v=visible().filter(a=>!a.coming_soon);
   return S.pins?S.pins.map(A).filter(a=>a&&v.includes(a)):v.sort((a,b)=>(b.locations.includes(home)-a.locations.includes(home))||(a.sort-b.sort));
 }
+// Shared top of the home and "pick your apps" screens. The lines are map contours.
+const TOPO='<svg viewBox="0 0 300 140" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 140C34 118 40 88 66 74S118 62 130 38 146 10 152 0"/><path d="M42 140C44 106 62 92 86 84S130 72 148 50 176 18 196 0"/><path d="M66 140C74 112 96 106 118 100S152 86 164 64 196 40 214 28 232 10 240 0"/><path d="M84 140C100 118 124 120 144 110S172 88 184 74 208 62 222 50 240 20 262 18 290 14 300 4"/><path d="M122 140C112 116 134 100 160 104S194 98 200 80 220 66 236 56 246 36 262 36 288 34 300 26"/><path d="M148 140C150 120 166 116 184 118S214 110 218 94 232 78 246 70 252 48 270 44 290 52 300 46"/><path d="M166 140C176 126 196 134 212 126S238 116 238 102 246 86 262 82 286 84 300 80"/><path d="M200 140C212 128 236 138 246 124S256 104 270 100 290 100 300 98"/><path d="M254 140C264 134 266 118 278 110S294 106 300 106"/></svg>';
+const homeTop=(extra='')=>`<header class="hh"><div><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div>${S.onboard?av(S.me):`<button class="avb" data-act="myprof" aria-label="My profile">${av(S.me)}</button>`}</header>
+  <section class="hband">${TOPO}<h1>Hi, ${esc((S.me.name||'').split(' ')[0]||'there')}!</h1>${extra}</section>`;
 function previewView(){
-  const L=isAdmin()?curLoc():(S.me.home_gym||'Castle Rock'),here=a=>a.locations.includes(L),ed=S.edit;
+  const L=curLoc(),here=a=>a.locations.includes(L),ed=S.edit;
   const list=homeApps().filter(here),ids=new Set(homeApps().map(a=>a.id));
   const add=visible().filter(a=>!a.coming_soon&&!ids.has(a.id)&&here(a)).sort((a,b)=>a.sort-b.sort);
   const soon=S.apps.filter(a=>a.coming_soon&&(isAdmin()||!a.hidden)&&here(a)).sort((a,b)=>a.sort-b.sort);
   const txt=a=>`${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span>`;
   const row=(a,i)=>ed?`<div class="applink ed" data-id="${esc(a.id)}"><span class="grip" aria-hidden="true">⠿</span>${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
     :`<a class="applink" href="${esc(appUrl(a))}">${txt(a)}</a>`;
-  return `<div class="login home">${LHERO}<div class="lcard"><h1>Hi ${esc((S.me.name||'').split(' ')[0]||'there')}, open your apps here</h1>
-  <p class="sm" style="margin:-6px 0 0">${ed?'Drag apps to reorder them (or use the arrows), hide the ones you don’t use, or add them back below.':'One login for every crag app. Tap an app to open it.'}</p>
-  ${isAdmin()?`<div class="hometop">${seg('loc',L,LOCS)}</div>`:''}
-  <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit my dashboard to add some.</p>'}</div>
-  ${ed&&add.length?`<h2 class="homeh">More apps you can add</h2><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
-  ${soon.length?`<h2 class="homeh${isAdmin()?' hsplit':''}">Coming soon${isAdmin()?'<button class="btn s" data-act="soonedit">Edit this list</button>':''}</h2><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
-  <div class="homeacts">${[['edit',ed?'done':'edit',ed?'Done':'Edit my dashboard',ed?'Done':'Edit',ed],['manage',isAdmin()||isMgr()?'manage':'prof',isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile',isAdmin()||isMgr()?'Manage':'Profile'],['out','out','Sign out','Sign out']].map(([act,ic,long,short,on])=>`<button class="btn s${on?' p':''}" data-act="${act}" aria-label="${long}">${NV[ic]}<span class="lg">${long}</span><span class="sh">${short}</span></button>`).join('')}</div></div></div>`;
+  return `<div class="hm">${homeTop(cragTabs())}<main class="hbody">
+  <div class="hrow"><h2>My apps</h2><button class="edit2${ed?' on':''}" data-act="edit" aria-label="${ed?'Done editing':'Edit my dashboard'}">${NV[ed?'done':'edit']}${ed?'Done':'Edit'}</button></div>
+  ${ed?'<p class="sm">Drag apps to reorder them (or use the arrows), hide the ones you don’t use, or add them back below.</p>':''}
+  <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit to add some.</p>'}</div>
+  ${ed&&add.length?`<div class="hrow s"><h2>More apps you can add</h2></div><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
+  ${soon.length?`<div class="hrow s"><h2>Coming soon</h2>${isAdmin()?'<button class="btn s" data-act="soonedit">Edit this list</button>':''}</div><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
+  <div class="homeacts">${[['edit',ed?'done':'edit',ed?'Done':'Edit my dashboard',ed?'Done':'Edit',ed],['manage',isAdmin()||isMgr()?'manage':'prof',isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile',isAdmin()||isMgr()?'Manage':'Profile'],['out','out','Sign out','Sign out']].map(([act,ic,long,short,on])=>`<button class="btn s${on?' p':''}" data-act="${act}" aria-label="${long}">${NV[ic]}<span class="lg">${long}</span><span class="sh">${short}</span></button>`).join('')}</div></main></div>`;
 }
 function onboardView(){
-  const home=S.me.home_gym||'Castle Rock',here=a=>a.locations.includes(home),by=(a,b)=>a.sort-b.sort;
+  const home=curLoc(),here=a=>a.locations.includes(home),by=(a,b)=>a.sort-b.sort;
   let fresh=false;try{fresh=localStorage.getItem('ug_onboard')==='1'}catch(e){}
   const card=a=>`<label class="pick"><input type="checkbox" name="app" value="${esc(a.id)}">${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span><span class="tick" aria-hidden="true"></span></label>`;
   const soon=soonApps(home).sort(by);
-  return `<div class="login">${LHERO}<form class="lcard" id="obf" novalidate>${fresh?'<p class="step">Step 2 of 2</p>':''}<h1>Hi ${esc((S.me.name||'').split(' ')[0]||'there')}, pick your apps</h1><p class="sm" style="margin:-6px 0 0">Tap the ones you want on your home screen. You can add the others any time with <b>Edit my dashboard</b>.</p>
-  <div class="picks"><h3>Available now</h3>${ready().filter(here).sort(by).map(card).join('')}</div>
-  <div class="err" id="oberr" role="alert"></div><button class="btn p" type="submit">Add to my dashboard</button>
-  ${soon.length?`<h2 class="homeh">Coming soon</h2><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
-  <button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
+  return `<div class="hm">${homeTop('<p>Tap the apps you want on your home screen. You can add the others any time with <b>Edit</b>.</p>'+cragTabs())}<form class="hbody" id="obf" novalidate>
+  <div class="hrow"><h2>Pick your apps</h2>${fresh?'<p class="step">Step 2 of 2</p>':''}</div>
+  <div class="picks">${ready().filter(here).sort(by).map(card).join('')}</div>
+  <div class="err" id="oberr" role="alert"></div><button class="btn p big" type="submit">Add to my dashboard</button>
+  ${soon.length?`<div class="hrow s"><h2>Coming soon</h2></div><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
+  <button class="btn big" type="button" data-act="out">Sign out</button></form></div>`;
 }
 function dashView(){
   const u=S.me,L=curLoc(),here=a=>a.locations.includes(L),all=pinIds(),p=all.filter(id=>here(A(id))),rest=visible().filter(a=>here(a)&&!all.includes(a.id));
@@ -496,7 +532,7 @@ function userForm(u){
 }
 async function loadPeople(){const {data,error}=await sb.from('profiles').select('*').order('name');if(error)return fail(error,'Loading accounts');S.people=data;render()}
 function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=320,c=document.createElement('canvas');c.width=c.height=s;const k=Math.max(s/img.width,s/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(s-w)/2,(s-h)/2,w,h);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res(b):rej(new Error('Could not read photo')),'image/jpeg',.85)};img.onerror=()=>rej(new Error("That file isn't a photo this browser can read"));img.src=URL.createObjectURL(file)})}
-async function savePins(p){S.pins=p;render();const {error}=await sb.from('dashboard_pins').upsert({user_id:S.me.id,app_ids:p,updated_at:new Date().toISOString()});if(error)fail(error,'Not saved')}
+async function savePins(p){p=withTwins(p);S.pins=p;render();const {error}=await sb.from('dashboard_pins').upsert({user_id:S.me.id,app_ids:p,updated_at:new Date().toISOString()});if(error)fail(error,'Not saved')}
 async function patchApp(id,patch){const a=A(id);Object.assign(a,patch);render();const {error}=await sb.from('apps').update(patch).eq('id',id);if(error){fail(error,'Not saved');load()}}
 
 // Drag and drop to reorder in Edit my dashboard: the grip on touch, the whole row with a mouse. The arrows stay for keyboards and screen readers.
@@ -518,13 +554,13 @@ document.addEventListener('click',async e=>{
   const d=t.dataset;
   if('close' in d){close();return}
   if(d.view){if(d.view==='dash'){S.manage=false}S.view=d.view;S.edit=false;if(d.view==='acc')loadPeople();render();return}
-  if(d.loc){S.loc=d.loc;render();return}
+  if(d.loc){setCrag(d.loc);render();return}
   if(d.accloc){S.accLoc=d.accloc;render();return}
   if(d.open){const a=A(d.open),url=appUrl(a);if(/^https?:/.test(url))window.open(url,'_blank','noopener');else location.href=url;return}
   if(d.hmv||d.hrm||d.hadd){const ids=homeApps().map(a=>a.id);
     if(d.hadd)return savePins([...ids,d.hadd]);
-    if(d.hrm)return savePins(ids.filter(x=>x!==d.hrm));
-    const L=isAdmin()?curLoc():(S.me.home_gym||'Castle Rock'),vis=ids.filter(id=>A(id).locations.includes(L)),o=vis[vis.indexOf(d.hmv)+ +d.dir];
+    if(d.hrm)return savePins(ids.filter(x=>x!==d.hrm&&x!==twin(d.hrm)));
+    const L=curLoc(),vis=ids.filter(id=>A(id).locations.includes(L)),o=vis[vis.indexOf(d.hmv)+ +d.dir];
     if(o){const i=ids.indexOf(d.hmv),j=ids.indexOf(o);[ids[i],ids[j]]=[ids[j],ids[i]];savePins(ids)}return}
   if(d.add){savePins([...pinIds(),d.add]);toast(A(d.add).name+' added');return}
   if(d.rm){savePins(pinIds().filter(x=>x!==d.rm));return}
@@ -555,6 +591,7 @@ document.addEventListener('click',async e=>{
     case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}
     case'signup':modal(`<p class="step">Step 1 of 2</p><h2>Create your Übergrippen account</h2><form id="sf" class="form" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home crag<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label><label class="l">I'm a<select class="in" name="type"><option>Member</option><option>Parent</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every crag app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'forgot':modal(`<h2>Reset your password</h2><form id="ff" class="form" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><p class="sm mut" style="margin:0">No email? A gym manager can give you a temporary password.</p><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'myprof':S.manage=true;S.view='prof';S.edit=false;render();scrollTo(0,0);break;
     case'soonedit':S.manage=true;S.view='apps';S.edit=false;render();scrollTo(0,0);break;
     case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':'prof';if(S.view==='acc')loadPeople();render();break;
     case'out':await sb.auth.signOut();S.recovery=false;S.manage=false;break;
@@ -584,7 +621,7 @@ document.addEventListener('submit',async e=>{
     const {error}=await sb.auth.updateUser({password:a});if(error)return err('cperr',error.message);
     if(S.me?.must_change_password){await sb.from('profiles').update({must_change_password:false}).eq('id',S.me.id);S.me.must_change_password=false}
     S.recovery=false;f.reset();toast('Password changed');if(!S.me&&S.session)load();else render();return}
-  if(f.id==='pf'){if(!g('name'))return toast('Name is required');const patch={name:g('name'),phone:g('phone')||null,home_gym:g('home_gym')};const {error}=await sb.from('profiles').update(patch).eq('id',S.me.id);if(error)return fail(error,'Not saved');Object.assign(S.me,patch);render();toast('Saved');return}
+  if(f.id==='pf'){if(!g('name'))return toast('Name is required');const patch={name:g('name'),phone:g('phone')||null,home_gym:g('home_gym')};const {error}=await sb.from('profiles').update(patch).eq('id',S.me.id);if(error)return fail(error,'Not saved');if(patch.home_gym!==S.me.home_gym)setCrag(patch.home_gym);Object.assign(S.me,patch);render();toast('Saved');return}
   if(f.id==='uf'){if(!g('name'))return err('uerr','Name is required.');const temp=g('temp');if(temp&&temp.length<8)return err('uerr','Temporary password needs 8 or more characters.');
     try{
       if(!f.dataset.id){if(!temp)return err('uerr','Give them a temporary password.');

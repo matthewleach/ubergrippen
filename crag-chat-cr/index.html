@@ -88,7 +88,7 @@ label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 <div id="root"><div class="center"><div class="lcard"><p class="mut" style="margin:0">Loading Crag Chat…</p></div></div></div>
 <div id="layer"></div>
 <script src="./config.js"></script>
-<script src="../assets/demo/seed.js"></script><script src="../assets/demo/mock-supabase.js"></script><script src="../assets/demo/demo-access.js"></script><script src="../assets/demo/demo-bar.js" defer></script>
+<script src="../assets/demo/seed.js"></script><script src="../assets/demo/mock-supabase.js"></script><script src="../assets/ug-crag.js"></script><script src="../assets/demo/demo-access.js"></script><script src="../assets/demo/demo-bar.js" defer></script>
 <script>
 {
 const CFG=window.CRAG_CONFIG||{};
@@ -144,7 +144,7 @@ async function start(){
   if(g.error)return fail(g.error,'Loading groups');
   // config.js gym set: only that gym's channels. No gym (one Crag Chat for both gyms): every channel, labelled by gym.
   S.groups=(g.data||[]).filter(x=>!CRAG_CONFIG.gym||x.gym===CRAG_CONFIG.gym).map(x=>!CRAG_CONFIG.gym&&x.gym?{...x,name:x.gym+' · '+x.name}:x);
-  S.gid=S.groups.find(x=>x.id===(S.me.home_gym==='Denver'?'denver':'castle-rock'))?.id||S.groups[0]?.id;
+  S.gid=S.groups.find(x=>x.id===(cragNow()==='Denver'?'denver':'castle-rock'))?.id||S.groups[0]?.id;
   {const h=decodeURIComponent(location.hash.slice(1));if(S.groups.some(x=>x.id===h))S.gid=h;}  // e.g. #cr-partners opens that channel
   subscribe();await openGroup(S.gid);
 }
@@ -211,6 +211,7 @@ function render(scroll){
   const t=$('#txt');if(t){t.value=keep}
   if(scroll){const ms=$('.msgs');if(ms)ms.scrollTop=ms.scrollHeight}
 }
+const cragNow=()=>(window.UG_CRAG&&window.UG_CRAG())||S.me?.home_gym||'Castle Rock'; // the crag picked on My Apps
 const brand=()=>`<a class="brand" href="${esc(CFG.dashboardUrl||'../')}">${MARK}<b>Übergrippen</b><span>Crag Chat</span></a>`;
 const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
 function loginView(){
@@ -310,7 +311,7 @@ document.addEventListener('click',async e=>{
     case'undraft':URL.revokeObjectURL(S.draft.preview);S.draft=null;render();break;
     case'signup':modal(`<h2>Create your Übergrippen account</h2><form id="sf" style="display:grid;gap:10px" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home gym<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label><label class="l">I'm a<select class="in" name="type"><option>Member</option><option>Parent</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every gym app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'forgot':modal(`<h2>Reset your password</h2><form id="ff" style="display:grid;gap:10px" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
-    case'pf':modal(`<h2>Post a climb</h2><form id="pff" class="two" style="display:grid;gap:10px" novalidate><label class="l">When<input class="in" name="when" placeholder="Tue 6:30 pm" maxlength="60"></label><label class="l">Where<select class="in" name="where"><option>Castle Rock</option><option>Denver</option><option>Outside (crag)</option></select></label><label class="l">Style<select class="in" name="style"><option>Top rope</option><option>Lead</option><option>Bouldering</option><option>Auto belay / training</option></select></label><label class="l">Grades<input class="in" name="grade" placeholder="5.9–5.10 or V2–V4" maxlength="40"></label><div class="err" id="perr" style="grid-column:1/-1"></div><div class="acts" style="grid-column:1/-1"><button class="btn y" type="submit">Post</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'pf':modal(`<h2>Post a climb</h2><form id="pff" class="two" style="display:grid;gap:10px" novalidate><label class="l">When<input class="in" name="when" placeholder="Tue 6:30 pm" maxlength="60"></label><label class="l">Where<select class="in" name="where"><option>Castle Rock</option><option${cragNow()==='Denver'?' selected':''}>Denver</option><option>Outside (crag)</option></select></label><label class="l">Style<select class="in" name="style"><option>Top rope</option><option>Lead</option><option>Bouldering</option><option>Auto belay / training</option></select></label><label class="l">Grades<input class="in" name="grade" placeholder="5.9–5.10 or V2–V4" maxlength="40"></label><div class="err" id="perr" style="grid-column:1/-1"></div><div class="acts" style="grid-column:1/-1"><button class="btn y" type="submit">Post</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}
   }
 });

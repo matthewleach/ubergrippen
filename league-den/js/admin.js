@@ -5,10 +5,10 @@ import { CATS, HF, DAY, SET } from './rules.js';
 import { GRADES, gi, division, latestRules, rulesFor, diversity, matchTeam, BADGES, TH, pair } from './engine.js';
 import { avatar, emblem, photo, badge, icon, CAPS, captionArt, statArt } from './art.js';
 import { mapSVG, nearest, ROPES } from './map.js';
-import { esc, num, fDay, fDate, fTime, ago, when, LOC, list, pl, bar, toast, slotS, demoOK } from './ui.js';
+import { esc, num, fDay, fDate, fTime, ago, when, LOC, list, pl, bar, toast, slotS, demoOK, crag } from './ui.js';
 import { SCENES, mountTV } from './tv.js';
 
-const db = () => S.db, W = { q: '', loc: '', div: '', st: '', lim: 40, disp: 'd1', pv: null, modal: null, rd: null, sel: [] };
+const db = () => S.db, W = { q: '', loc: crag(), div: '', st: '', lim: 40, disp: 'd1', pv: null, modal: null, rd: null, sel: [] };
 let pv = null, pvHost = null, root, tab = 'overview', goTo = () => {};
 const A = (a, x = '') => `data-a="ad:${a}"${x !== '' ? ` data-x="${esc(x)}"` : ''}`;
 const NAV = [['overview', 'Overview'], ['season', 'Season & sessions'], ['access', 'League access'], ['people', 'Participants'], ['teams', 'Teams'], ['agents', 'Free agents'], ['eight', 'Session routes'], ['challenges', 'Challenges'], ['scoring', 'Scoring'], ['badges', 'Badges'], ['community', 'Community'], ['photos', 'Photo approvals'], ['tv', 'TV management'], ['announce', 'Announcements'], ['reports', 'Reports'], ['settings', 'Settings & history']];

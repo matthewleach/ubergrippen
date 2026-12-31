@@ -32,8 +32,13 @@
       T('public', 'apps').forEach(function (a) { if (/^(setting|juggerknot)/.test(a.id)) a.sort = now9.find(function (x) { return x.id === a.id; }).sort; });
       DB.v = 9; save();
     }
-    if (!DB || DB.v !== 9) {
-      DB = window.UGDEMO_SEED(); DB.v = 9;
+    if (DB && DB.v === 9) {   // Dec 31: shorter descriptions from the new home screen design
+      var now10 = window.UGDEMO_SEED().s.public.apps;
+      T('public', 'apps').forEach(function (a) { if (/^(setting|juggerknot)/.test(a.id)) a.description = now10.find(function (x) { return x.id === a.id; }).description; });
+      DB.v = 10; save();
+    }
+    if (!DB || DB.v !== 10) {
+      DB = window.UGDEMO_SEED(); DB.v = 10;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
