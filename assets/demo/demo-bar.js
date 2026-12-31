@@ -6,9 +6,9 @@
     if (!window.UGDEMO || document.getElementById('ugdemo')) return;
     var css = document.createElement('style');
     css.textContent =
-      '#ugdemo{position:fixed;left:0;top:42%;z-index:2147483000;font:600 13px/1.3 Inter,system-ui,sans-serif}' +
-      '#ugdemo>button{writing-mode:vertical-rl;transform:rotate(180deg);background:#1b1b1b;color:#ffd23f;border:2px solid #ffd23f;border-left:0;border-radius:8px 0 0 8px;padding:10px 4px;opacity:.85;font:800 12px Archivo,system-ui,sans-serif;letter-spacing:.06em;box-shadow:0 4px 14px #0004;cursor:pointer}' +
-      '#ugdemo .p{position:absolute;left:30px;top:-120px;width:270px;max-height:70vh;overflow:auto;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 30px #0005;padding:12px}' +
+      '#ugdemo{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;font:600 13px/1.3 Inter,system-ui,sans-serif}' +
+      '#ugdemo>button{display:block;min-height:40px;min-width:96px;background:#1b1b1b;color:#ffd23f;border:2px solid #ffd23f;border-radius:999px;padding:8px 20px;font:800 15px Archivo,system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 4px 14px #0005;cursor:pointer;touch-action:manipulation}' +
+      '#ugdemo .p{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:min(290px,92vw);max-height:75vh;overflow:auto;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 30px #0005;padding:12px}' +
       '#ugdemo .p h4{margin:0 0 4px;font:800 15px Archivo,system-ui,sans-serif}#ugdemo .p small{color:#666;font-weight:500}' +
       '#ugdemo .p button,#ugdemo .p a{display:flex;width:100%;justify-content:space-between;gap:8px;text-align:left;background:#f4f2ee;border:0;border-radius:9px;padding:8px 10px;margin:5px 0 0;color:#1b1b1b;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
       '#ugdemo .p button.on{background:#ffd23f}#ugdemo .p .r{color:#666;font-weight:500}#ugdemo .p hr{border:0;border-top:1px solid #eee;margin:10px 0 4px}';
