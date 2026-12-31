@@ -70,6 +70,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - **Staying signed in:** people stay signed in on each device until they sign out there. Signing out on one device leaves the others alone; Profile also has **Sign out on all my devices**. On the live project, keep Supabase → Authentication → **Sessions** at no time limit and no inactivity timeout.
 - **Saving to a phone:** the first time someone signs in on a phone, the app suggests saving it to their home screen and shows the steps. If they choose Not now, a reminder appears in the bell the next time they sign in or open the app on another day, until they save the app or tap Dismiss. The home screen also has an **Add this app to your phone** note with an X; the X removes the note and the bell reminder on that phone. Neither shows inside the saved app or on computers.
 - **Profile photos:** the home screen and Profile encourage a clear photo of the person's face, with tips and a preview before it's saved. The X hides the home screen note for 30 days on that device.
+- **Available apps** in Profile lists every app that's open now. People add an app to their home page or remove it there; the home page's Edit button does the same.
 - **Notifications** are on for every active app unless someone turns that app off in their Profile. Coming soon apps, and apps a person can't use, don't show any.
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.

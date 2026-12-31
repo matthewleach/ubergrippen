@@ -295,7 +295,7 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 .pfv .sif .in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,155,181,.28)}
 .pfv .btn{border-radius:12px}.pfv .btn.p{background:#c95f14;border-color:#c95f14;font-weight:700}.pfs{display:grid;gap:10px}.pfs .btn{min-height:54px;border-radius:14px;font-size:17px;width:100%}.pfs span{text-align:center;overflow-wrap:anywhere}
 .pfv .err:empty{display:none}.pfv .ctrow{grid-template-columns:auto minmax(0,1fr) auto;padding-top:14px}.ctrow>.nvi{width:24px;height:24px;color:var(--teal)}
-.pfv .perm.pac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center}.pfv .pac .ic{grid-row:1/3}.pfv .pac b{align-self:end}.pfv .pac .r{grid-column:2;align-self:start;color:var(--mut);text-align:left}
+.avl{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:14px}.avl .ic{width:52px;height:52px}.avl b{display:block;font-size:16px;line-height:1.25}.avl small{display:block;font-size:14px;line-height:1.35;margin-top:2px;color:var(--mut)}.avl .avs{color:light-dark(#b9530f,#f08a3c);font-weight:600}.avl .avs.q{color:var(--mut);font-weight:400}.avl .btn{min-width:82px;min-height:42px}
 .pfout{display:grid;gap:12px}.pfout .btn{min-height:54px;border-radius:14px;font-size:17px;background:var(--card)}
 @media(min-width:700px){.phero{padding:44px 16px 78px}.phero .av.xl{width:124px;height:124px}.pff{grid-template-columns:1fr 1fr}.pff>.pfs,.pff>.err{grid-column:1/-1}.pfs{grid-template-columns:auto 1fr;align-items:center;gap:16px}.pfs .btn{width:auto;min-width:180px}.pfs span{text-align:left}.pfout{grid-template-columns:1fr 1fr}.pfv .card{padding:28px}}
 @media(max-width:480px){#app>header{flex-wrap:nowrap}#app>header .who{flex-wrap:nowrap;flex:none}#app>header .brand{gap:10px}#app>header .brand span{padding-left:10px;white-space:nowrap}}
@@ -312,7 +312,7 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 .snb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.snote .ic{border:1px solid var(--line)}
 .savehd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.savehd img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}#savesheet .btn{width:100%;min-height:52px}#savesheet .ikey .nvi{width:17px;height:17px;vertical-align:-3px}
 /* ...and out of the way of pop-ups */
-body:has(#layer>*) #ugdemo{display:none}
+body:has(#layer>*) #ugdemo,body:has(.toast) #ugdemo{display:none}
 /* admins: keep the DEMO button off the logo */
 @media(max-width:760px){body:has(.hh,#app>header) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh,#app>header) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh,#app>header) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
 </style>
@@ -682,12 +682,17 @@ function appsView(){
 }
 function profView(){
   const u=S.me,perm=('Notification' in window)?Notification.permission:'unsupported';
-  const access=visible().map(a=>`<div class="perm pac">${icon(a)}<b>${title(a)}</b><span class="sm r">${esc((a.access_type||'free')!=='free'&&!isCrew(u)?accText(myAcc(a)):roleOf(a)||'—')}</span></div>`).join('');
+  // Available apps: everything that's open now, one row per app, with the crag they're looking at first
+  const L=curLoc(),seen=new Set(),onHome=new Set(homeApps().map(a=>R.key(a.id)));
+  const avail=ready().slice().sort((a,b)=>(b.locations.includes(L)-a.locations.includes(L))||(a.sort-b.sort)).filter(a=>!seen.has(R.key(a.id))&&seen.add(R.key(a.id))).sort((a,b)=>a.sort-b.sort);
+  const access=avail.map(a=>{const on=onHome.has(R.key(a.id)),paid=(a.access_type||'free')!=='free',st=isCrew(u)?roleOf(a):paid?accNote(a)||accText(myAcc(a)):'';
+    return `<div class="avl">${icon(a)}<div><b>${title(a,true)}</b><small>${esc(a.description||'')}</small>${st?`<small class="avs${quiet(a)?' q':''}">${esc(st)}</small>`:''}</div><button class="btn s ${on?'':'p'}" data-${on?'hrm':'hadd'}="${esc(a.id)}" aria-label="${on?'Remove':'Add'} ${esc(a.name)} ${on?'from':'to'} my home page">${on?'Remove':'Add'}</button></div>`}).join('');
   const fld=(l,ic,inp)=>`<label class="l">${l}<span class="sif">${ic}${inp}</span></label>`;
   return `<div class="pfv"><section class="phero"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="phin">${av(u,'xl')}<div><h1>${esc(u.name)}</h1><p>${esc(u.type)} · ${esc(u.home_gym)}</p><div class="phb"><button class="btn s" data-act="photo">${u.photo_url?'Change photo':'Add a photo'}</button>${u.photo_url?'<button class="btn s" data-act="nophoto">Remove</button>':''}</div></div>${u.photo_url?'':'<p class="phtip">Put a face to your name! A clear shot helps your fellow climbers and our crew recognize you.</p>'}</div></section>
   <main>
   <div class="card"><h2>Your account</h2><form id="pf" class="pff" novalidate>${fld('Name',NV.prof,`<input class="in" name="name" value="${esc(u.name)}" maxlength="80" autocomplete="name">`)}${fld('Phone',NV.phone,`<input class="in" name="phone" type="tel" value="${esc(u.phone||'')}" autocomplete="tel">`)}${fld('Home crag',NV.pin,`<select class="in" name="home_gym">${LOCS.map(x=>`<option${x===u.home_gym?' selected':''}>${x}</option>`).join('')}</select>`)}
   <div class="pfs"><button class="btn p" type="submit">Save</button><span class="sm mut">Signed in as ${esc(u.email)}</span></div></form></div>
+  <div class="card"><h2>Available apps</h2><p class="sm" style="margin:0">Add apps to your home page, or take off the ones you don’t use. You can change this any time.</p>${access}</div>
   <div class="card" id="contactcard"><h2>Contact info and privacy</h2><p class="sm" style="margin:0">Your email and phone are for signing in. Both are hidden from other climbers unless you show them here, for example so climbing partners can reach you.</p>
   ${[['email','Email',u.email],['phone','Phone',u.phone]].map(([k,l,v])=>{const on=!!u['show_'+k];return `<div class="ctrow">${NV[k==='email'?'mail':'phone']}<div><b>${l}</b><div class="sm mut" style="overflow-wrap:anywhere">${v?esc(v):'Not added yet'}</div></div><button class="btn s ${on&&v?'on':''}" data-ctog="${k}" aria-pressed="${on&&!!v}" aria-label="Show my ${k} to climbers"${v?'':' disabled'}>${on&&v?'Shown':'Hidden'}</button></div>`}).join('')}
   <p class="sm mut" style="margin:0">What you show appears when someone taps your name in Crag Chat. Our staff can always see it to help with your account.</p></div>
@@ -697,7 +702,6 @@ function profView(){
   <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
   <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
   <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
-  <div class="card"><h2>Your apps and access</h2>${access}</div>
   <div class="pfout"><button class="btn t" data-act="out">Sign out</button><button class="btn t" data-act="outall">Sign out on all my devices</button></div><p class="sm mut" style="margin:0">You stay signed in on this device until you sign out.</p></main></div>`;
 }
 function notePanel(){
@@ -788,8 +792,9 @@ document.addEventListener('click',async e=>{
   if(d.accloc){S.accLoc=d.accloc;render();return}
   if(d.open){const a=A(d.open),url=appUrl(a);if(/^https?:/.test(url))window.open(url,'_blank','noopener');else location.href=url;return}
   if(d.hmv||d.hrm||d.hadd){const ids=homeApps().map(a=>a.id);
-    if(d.hadd)return savePins([...ids,d.hadd]);
-    if(d.hrm)return savePins(ids.filter(x=>x!==d.hrm&&x!==twin(d.hrm)));
+    const said=(id,on)=>{if(S.manage)toast(`${A(id).name} ${on?'is on':'is off'} your home page`)};
+    if(d.hadd){await savePins([...ids,d.hadd]);return said(d.hadd,true)}
+    if(d.hrm){await savePins(ids.filter(x=>x!==d.hrm&&x!==twin(d.hrm)));return said(d.hrm,false)}
     const L=curLoc(),vis=ids.filter(id=>A(id).locations.includes(L)),o=vis[vis.indexOf(d.hmv)+ +d.dir];
     if(o){const i=ids.indexOf(d.hmv),j=ids.indexOf(o);[ids[i],ids[j]]=[ids[j],ids[i]];savePins(ids)}return}
   if(d.add){savePins([...pinIds(),d.add]);toast(A(d.add).name+' added');return}
