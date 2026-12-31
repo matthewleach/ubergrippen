@@ -18,10 +18,9 @@
 
   var BRAND = { jk: '.topbar > .brand', setting: 'header .top > .brand', camp: 'header.top > .brand', chat: '#root header > .brand', ideas: 'header .top > .brand', league: '.top > .logo, .adm > aside > img, .adtop > .logo', coach: '.apphead > .brandlink', mile: '.topbar > .logo, .aside > .logo, .si-brand' }[app];
   // [icon, name, link to the app's own first screen]. Apps with one copy per crag also show the crag.
-  var INFO = { jk: ['juggerknot', 'Jüggerknots', '#/'], setting: ['setting', 'ÜG Route Setting'], camp: ['camp', 'CampGrippen'], chat: ['crag-chat', 'CragChat'], ideas: ['', 'Tasks'], league: ['league', 'League', '#home'], coach: ['climbcoach', 'ClimbCoach', '#home'], mile: ['mile-high', 'Mile High'] }[app];
+  var INFO = { jk: ['juggerknot', 'Jüggerknots', '#/'], setting: ['setting', 'ÜG Route Setting'], camp: ['camp', 'CampGrippen'], chat: ['crag-chat', 'CragChat'], ideas: ['tasks', 'Tasks'], league: ['league', 'League', '#home'], coach: ['climbcoach', 'ClimbCoach', '#home'], mile: ['mile-high', 'Mile High'] }[app];
   var CRAG = /^(jk|camp|league)$/.test(app) ? (/-den\//.test(location.pathname) ? 'Denver' : 'Castle Rock') : '';
   var ART = me ? new URL('app-icons/', me.src).href : '../assets/app-icons/';
-  var TASKS = '<span class="ug-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6.5h8M12 12.5h8M12 18.5h8"/></svg></span>';
   // The same name lettering everywhere, whatever fonts an app uses
   if (INFO) { var f = document.createElement('link'); f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Archivo:wght@800&display=swap'; document.head.appendChild(f); }
   var TOP = { jk: '.topbar', setting: 'header', camp: 'header.top', chat: '#root header', dash: '#app > header', ideas: 'header', league: '.top', mile: '.topbar' }[app];
@@ -51,7 +50,7 @@
         var sub = b.getAttribute('data-ug-sub') || CRAG, n = document.createElement(INFO[2] ? 'a' : 'span');
         n.className = 'ug-app';
         if (INFO[2]) { n.href = INFO[2]; n.setAttribute('aria-label', INFO[1] + (sub ? ', ' + sub : '') + ' home'); }
-        n.innerHTML = (INFO[0] ? '<img src="' + ART + INFO[0] + '.webp" alt="" width="44" height="44">' : TASKS) + '<span class="ug-name"><b>' + INFO[1] + '</b>' + (sub ? '<small></small>' : '') + '</span>';
+        n.innerHTML = '<img src="' + ART + INFO[0] + '.webp" alt="" width="44" height="44"><span class="ug-name"><b>' + INFO[1] + '</b>' + (sub ? '<small></small>' : '') + '</span>';
         if (sub) n.querySelector('small').textContent = sub;
         lead.appendChild(n);
         b.classList.add('ug-old');   // the app's own logo stays in the page, hidden

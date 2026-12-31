@@ -385,7 +385,7 @@ const av=(u,cls='')=>`<div class="av ${cls}" title="${esc(u.name)}">${u.photo_ur
 const typeTag=t=>`<span class="type" style="--t:${TC[t]||'#62666b'}">${esc(t)}</span>`;
 // Picture icons (assets/app-icons). Any app without one gets its drawing, or Übergrippen's own logo.
 const UGMARK='<img class="ugm" src="assets/ug-mark-white.png" alt="">';
-const PIC={'juggerknot-cr':'juggerknot','juggerknot-den':'juggerknot',setting:'setting',camp:'camp','camp-den':'camp','crag-chat':'crag-chat','crag-chat-den':'crag-chat',league:'league','league-den':'league','mile-high':'mile-high',climbcoach:'climbcoach'};
+const PIC={'juggerknot-cr':'juggerknot','juggerknot-den':'juggerknot',setting:'setting',camp:'camp','camp-den':'camp','crag-chat':'crag-chat','crag-chat-den':'crag-chat',league:'league','league-den':'league','mile-high':'mile-high',climbcoach:'climbcoach','ai-ideas':'tasks'};
 const icon=a=>PIC[a.id]?`<div class="ic pic"><img src="assets/app-icons/${PIC[a.id]}.webp" alt="" width="320" height="320"></div>`:`<div class="ic" style="--c:${esc(a.color)};--ci:${a.id==='crag-chat'?'#231f20':'#fff'}">${!I[a.icon]||a.icon==='grid'?UGMARK:I[a.icon]}</div>`;
 const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp|league)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
 const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
