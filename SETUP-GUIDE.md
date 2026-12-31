@@ -13,12 +13,12 @@ Everything for the Übergrippen apps in one place. One GitHub repo (`ugapps`), o
 What changed:
 
 - **My Apps dashboard:** a simple app list is now everyone's main dashboard. People see only their home crag's apps, can reorder and hide apps (**Edit my dashboard**), and Coming soon apps always sit at the bottom. Admins get a Castle Rock / Denver toggle. The Accounts, Apps and Profile screens open from the button at the bottom. It fits phones, tablets and laptops. Every app now shows the **‹ Apps** back button.
-- **Crag Chat** (`/crag-chat-cr/`) is one app for both gyms for now, with channels per gym: "Castle Rock · General", "Denver · Find a partner", and so on. Alerts go to that gym's people, and it opens on your home gym's General.
+- **CragChat** (`/crag-chat-cr/`) is one app for both gyms for now, with channels per gym: "Castle Rock · General", "Denver · Find a partner", and so on. Alerts go to that gym's people, and it opens on your home gym's General.
 - **League** (`/league-cr/`) is one app for both gyms for now.
 - The Denver copies (`crag-chat-den/`, `league-den/`) are in the folder but hidden. They're ready for when each gym gets its own (section 4b).
 - **AI Ideas** is renamed **Tasks** (`/tasks/`).
 - **ClimbCoach** is updated to the owner's newest version and uses the same light look as the other apps.
-- **League** is updated to the owner's newest version. Its "Climb tonight" partner board is replaced by a button that opens that gym's Crag Chat in **Find a partner**, so there's only one place to message.
+- **League** is updated to the owner's newest version. Its "Climb tonight" partner board is replaced by a button that opens that gym's CragChat in **Find a partner**, so there's only one place to message.
 - **Mile High** (`/mile-high/`), the Mile High Climbing Challenge, is added for both gyms. It starts as Admins only + Coming soon, like League, and uses the family look with an orange accent.
 - **ÜG Route Setting:** the zoom buttons on the wall map are gone. Pinch to zoom on phones; on a laptop, pinch the trackpad or hold ⌘/Ctrl and scroll.
 - **Weekly backup fix:** the backup now really runs on Sunday at midnight. Before this fix, the scheduled runs were skipped.
@@ -58,15 +58,16 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 
 | App | Who can use it |
 | --- | --- |
-| ÜG Route Setting, ClimbCoach, Crag Chat, CampGrippen | Free for every climber |
-| Jüggerknots | Off until staff turn a family on after they pay. Then it appears on their home screen, until the season's last day (now June 1, 2027). After that they can view past scores but can't make changes. Other climbers only find it under Edit, with results to look at |
-| League, Mile High | Off until staff turn a person on after they pay in Redpoint. The expiration date is optional |
+| ÜG Route Setting, ClimbCoach, CragChat, CampGrippen | Free for every climber |
+| Jüggerknots | Off until staff turn a family on after they pay. Then it appears on their home screen, until the end date: **Castle Rock May 16, 2027; Denver May 17, 2027**. After that they can view past scores but can't make changes. Other climbers only find it under Edit, with results to look at |
+| League, Mile High | Off until staff turn a person on after they pay in Redpoint. Now set to end **April 12, 2027** (League, the last day of session 5) and **December 31, 2027** (Mile High, a placeholder) |
 
-- **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the season dates and choose which apps are free, season or paid (Apps screen).
-- **New season:** Access → the app → **Season**, change the name and last day, then **Save season**. Choose to renew everyone or keep their dates and renew people one at a time.
-- **League and Mile High end date:** Access → the app → **End date**. Leave it empty to stay open, or set, change or remove a date any time.
+- **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the apps' end dates and choose which apps are free, season or paid (Apps screen).
+- **End dates:** every paid app has one, under Access → the app → **End date** (Jüggerknots has one per crag). Everyone who's on follows it, so moving the date moves it for all of them.
+- **Override:** Access → **Edit** next to a person → **Their own date**. They show an **Own date** label, and changes to the app's date don't affect them until you switch them back to **Same as everyone**.
+- **New season:** once an end date has passed, set the new one. You'll be asked whether last season's people come back on, or stay off until they pay.
 - **Categories:** everyone who joins is a **Climber** (this replaces Member) with the free apps. Paid apps turn on by themselves if staff already added that email under Access → **Add people by email**, or can be turned on later. Parent, Staff, Setter, Manager and Admin are only set by an Admin or Manager.
-- **Contact info** is for signing in and account help. It's hidden from other climbers unless a person shows their email or phone under Profile → **Contact info and privacy**; then it appears on their card in Crag Chat. Staff lists cover hidden details until you open Edit. For the live site, also run `live-setup/27-contact-privacy.sql`.
+- **Contact info** is for signing in and account help. It's hidden from other climbers unless a person shows their email or phone under Profile → **Contact info and privacy**; then it appears on their card in CragChat. Staff lists cover hidden details until you open Edit. For the live site, also run `live-setup/27-contact-privacy.sql`.
 - **Staying signed in:** people stay signed in on each device until they sign out there. Signing out on one device leaves the others alone; Profile also has **Sign out on all my devices**. On the live project, keep Supabase → Authentication → **Sessions** at no time limit and no inactivity timeout.
 - **Saving to a phone:** the first time someone signs in on a phone, the app suggests saving it to their home screen and shows the steps. If they choose Not now, a reminder appears in the bell the next time they sign in or open the app on another day, until they save the app or tap Dismiss. The home screen also has an **Add this app to your phone** (or computer) note with an X; the X removes the note and the bell reminder on that device. The pop-up and the bell reminder are only for phones.
 - **Profile photos:** the home screen and Profile encourage a clear photo of the person's face, with tips and a preview before it's saved. The X hides the home screen note for 30 days on that device.
@@ -75,7 +76,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.
 
-**Before this goes live:** run a backup, then `live-setup/26-app-access.sql` in Supabase. It adds the tables, gives families who have climbers in Jüggerknots access until June 1, 2027, and makes the database itself refuse Jüggerknots changes after access ends. It has **not been run or tested on the live project yet**, so try it on a copy first. League, Mile High and ClimbCoach still keep their data in each browser; they need their own tables before access can protect them on the live site.
+**Before this goes live:** run a backup, then `live-setup/26-app-access.sql` in Supabase. It adds the tables, gives families who have climbers in Jüggerknots access until each crag's end date, and makes the database itself refuse Jüggerknots changes after access ends. It has **not been run or tested on the live project yet**, so try it on a copy first. League, Mile High and ClimbCoach still keep their data in each browser; they need their own tables before access can protect them on the live site.
 
 ---
 
@@ -86,7 +87,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | `index.html` | My Apps dashboard: sign-in, app list, Edit my dashboard, Accounts, Apps, Profile, bell |
 | `juggerknot-cr/`, `juggerknot-den/` | Jüggerknots youth comps, Castle Rock and Denver |
 | `camp-cr/`, `camp-den/` | CampGrippen camp check-in (parents at `/camp-cr/`, staff at `/camp-cr/#admin`) |
-| `crag-chat-cr/` | Crag Chat for both gyms (for now). `crag-chat-den/` is the Denver copy for later; the two `index.html` files are the same and `config.js` says which gym (blank = both) |
+| `crag-chat-cr/` | CragChat for both gyms (for now). `crag-chat-den/` is the Denver copy for later; the two `index.html` files are the same and `config.js` says which gym (blank = both) |
 | `league-cr/` | League (Stronger Together) for both gyms (for now). `league-den/` is the Denver copy for later. Still the owner's demo: data lives in each browser |
 | `setting/` | ÜG Route Setting |
 | `tasks/` | Tasks (Admins only; formerly AI Ideas; its table is still `ai_ideas`) |
@@ -94,9 +95,9 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | `climbcoach/` | ClimbCoach (My Climbing Journey). Its lessons and its own guide are in `climbcoach/README.md` |
 | `assets/` | Logos and the shared look (`ug-shell.css`, `ug-shell.js`). `ug-mark-color.png` and `ug-mark-white.png` are Übergrippen's logo icon: use these instead of a generic graphic. `app-icons/` holds the picture icon for each app on the dashboard |
 | `assets/ug-crag.js` | The Castle Rock / Denver menu on My Apps: the chosen crag is where every app opens |
-| `supabase/` | The SQL files (section 4) and the Crag Chat clean-up function |
+| `supabase/` | The SQL files (section 4) and the CragChat clean-up function |
 | `scripts/make-config.js` | Netlify runs this on each deploy to write every app's `config.js` from two variables |
-| `scripts/backup/`, `.github/workflows/` | Weekly encrypted backup to Google Drive, plus the nightly Crag Chat photo copy |
+| `scripts/backup/`, `.github/workflows/` | Weekly encrypted backup to Google Drive, plus the nightly CragChat photo copy |
 | `scripts/move-app.sh` | Only for the original move from the old Supabase projects (appendix) |
 | `netlify/functions/` | ÜG Route Setting notifications, the Back Up Now button, ClimbCoach's Ask a Coach |
 | `redirect-old-sites/` | Forwarding pages for the old Netlify sites (appendix) |
@@ -109,7 +110,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | App | Keep |
 | --- | --- |
 | ClimbCoach | `climbcoach/css/ug-family.css`; in `index.html`: the always-light line, `maximum-scale=1`, and the three lines linking `ug-shell.css`, `css/ug-family.css`, `ug-shell.js` |
-| League (both gyms) | `css/ug-family.css`; in `index.html`: the `ug-shell` and `ug-family` links, white theme colour; in `js/member.js`: the Climb tonight → Crag Chat card; Denver only: `js/store.js` saves under `ugst-demo-den` |
+| League (both gyms) | `css/ug-family.css`; in `index.html`: the `ug-shell` and `ug-family` links, white theme colour; in `js/member.js`: the Climb tonight → CragChat card; Denver only: `js/store.js` saves under `ugst-demo-den` |
 | Mile High | `mile-high/css/ug-family.css` and its two links in `index.html` (use the owner's built `index.html`, not `src/`) |
 
 ---
@@ -155,7 +156,7 @@ Run in Supabase → **SQL Editor**, one file per query, in this order. Every fil
 | File | What it sets up |
 | --- | --- |
 | `01-shared-accounts.sql` | Shared accounts, profile types, dashboard apps, photos, notifications |
-| `02-crag-chat.sql` | Crag Chat |
+| `02-crag-chat.sql` | CragChat |
 | `03-schedule-cleanup.sql` | Deletes chat photos and videos after 7 days. Needs the `expire-chat-media` function first (below) |
 | `10-camp.sql`, `16-camp-denver.sql`, `17-camp-cr-link.sql` | CampGrippen Castle Rock and Denver |
 | `11-juggerknot-cr.sql`, `12-juggerknot-den.sql` | Jüggerknots |
@@ -165,21 +166,21 @@ Run in Supabase → **SQL Editor**, one file per query, in this order. Every fil
 | `18-coming-soon.sql` | "Coming soon" tiles |
 | `19-climbcoach.sql` | ClimbCoach tile |
 | `23-league-app.sql` | League tile |
-| `24-split-apps.sql` | Dec 30: Crag Chat channels per gym, one Crag Chat and League for both gyms, Tasks rename |
-| `later-split-per-gym.sql` | **Only at go-live:** separate Crag Chat and League per gym (section 4b) |
+| `24-split-apps.sql` | Dec 30: CragChat channels per gym, one CragChat and League for both gyms, Tasks rename |
+| `later-split-per-gym.sql` | **Only at go-live:** separate CragChat and League per gym (section 4b) |
 | `25-mile-high.sql` | Mile High tile |
 | `90-move-tools.sql` | Only for the original move (appendix) |
 
-### 4b. Later: separate Crag Chat and League per gym
+### 4b. Later: separate CragChat and League per gym
 
-When you're ready for each gym to have its own Crag Chat and League:
+When you're ready for each gym to have its own CragChat and League:
 
 1. In `scripts/make-config.js`, change `gym: ''` to `gym: 'Castle Rock'` on the `crag-chat-cr` line.
 2. Run `supabase/later-split-per-gym.sql`. It adds the Denver apps to the dashboard with the same roles, pins and alert settings, and points Denver chat alerts to `/crag-chat-den/`.
 3. Upload to GitHub with `[live]` in the commit message.
-4. In the demo, do the same in `crag-chat-cr/config.js`, and add the Denver rows back to `assets/demo/seed.js` (or ask Claude to "split Crag Chat and League per gym in the demo").
+4. In the demo, do the same in `crag-chat-cr/config.js`, and add the Denver rows back to `assets/demo/seed.js` (or ask Claude to "split CragChat and League per gym in the demo").
 
-**Crag Chat photo clean-up** (once): make up a long random password (the cron secret). Supabase → **Edge Functions → Secrets** → add `CRON_SECRET`. **Deploy a new function → Via editor**, name it `expire-chat-media`, paste `supabase/functions/expire-chat-media/index.ts`, deploy, and turn **Verify JWT** off. Then put your project ref and the cron secret into `03-schedule-cleanup.sql` and run it.
+**CragChat photo clean-up** (once): make up a long random password (the cron secret). Supabase → **Edge Functions → Secrets** → add `CRON_SECRET`. **Deploy a new function → Via editor**, name it `expire-chat-media`, paste `supabase/functions/expire-chat-media/index.ts`, deploy, and turn **Verify JWT** off. Then put your project ref and the cron secret into `03-schedule-cleanup.sql` and run it.
 
 ---
 
@@ -188,14 +189,14 @@ When you're ready for each gym to have its own Crag Chat and League:
 **What runs, all free on GitHub:**
 
 - **Weekly backup:** every Sunday at midnight Mountain time. The whole database (every app and all logins) is encrypted with your passphrase and saved to Google Drive, then checked after upload. The new copy is also test-restored into a throwaway database to prove it works. Copies are kept for 2 weeks.
-- **Crag Chat photos to Drive:** every night, new chat photos and videos are copied to **Crag Chat Media/YYYY-MM/<gym and channel>/** before the app deletes them after 7 days.
+- **CragChat photos to Drive:** every night, new chat photos and videos are copied to **CragChat Media/YYYY-MM/<gym and channel>/** before the app deletes them after 7 days.
 
 ```
 UG Apps Backups/
   Everything/      Weekly/ Manual/   ← the full copy. Use this after a disaster.
   Route Setting/   Juggerknot Castle Rock/   Juggerknot Denver/   Campgrippen/   Campgrippen Denver/
-  Crag Chat/       Accounts/          ← one app's tables each, handy for looking something up
-  Crag Chat Media/                    ← chat photos and videos (not encrypted)
+  CragChat/       Accounts/          ← one app's tables each, handy for looking something up
+  CragChat Media/                    ← chat photos and videos (not encrypted)
 ```
 
 **Set it up (about 30 minutes, once):**
@@ -246,7 +247,7 @@ Use one account of each kind, on a phone and a computer.
 - [ ] **Edit my dashboard:** move an app, hide one, add it back, then reload. The order is kept.
 - [ ] Admin: the Castle Rock / Denver toggle switches the list. **Accounts, apps & profile** opens Accounts and Apps.
 - [ ] Staff: CampGrippen opens on its admin page (`#admin`).
-- [ ] Crag Chat at each gym shows only that gym's channels. A post shows up live for someone else and rings their bell.
+- [ ] CragChat at each gym shows only that gym's channels. A post shows up live for someone else and rings their bell.
 - [ ] Old links `/crag-chat/`, `/league/` and `/ai-ideas/` land in the right place.
 - [ ] ÜG Route Setting: walls and maps; pinch to zoom on a phone.
 - [ ] Jüggerknots: a family signs in with email + phone number. CampGrippen: a parent's phone number works.

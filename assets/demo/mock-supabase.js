@@ -67,8 +67,15 @@
       var sp = T('setting', 'profiles').find(function (x) { return x.id === mid; }); if (sp) { sp.role = 'admin'; sp.disabled = false; } else T('setting', 'profiles').push({ id: mid, role: 'admin', disabled: false });
       DB.v = 14; save();
     }
-    if (!DB || DB.v !== 14) {
-      DB = window.UGDEMO_SEED(); DB.v = 14;
+    if (DB && DB.v === 14) {   // Dec 31: every season and paid app has an end date, one per crag for Jüggerknots. People follow it unless they have their own
+      var now15 = window.UGDEMO_SEED().s.public.apps;
+      T('public', 'apps').forEach(function (a) { var f = now15.find(function (x) { return x.id === a.id; }); if (f && f.season_end && (!a.season_end || a.season_end === '2027-06-01')) { a.season_end = f.season_end; a.season_name = a.season_name || f.season_name; } });
+      T('public', 'app_access').concat(T('public', 'access_invites')).forEach(function (r) { if (r.app_key === 'juggerknot' && r.expires_on === '2027-06-01') r.expires_on = null; });
+      T('public', 'apps').forEach(function (a) { if (a.name === 'Crag Chat') a.name = 'CragChat'; });
+      DB.v = 15; save();
+    }
+    if (!DB || DB.v !== 15) {
+      DB = window.UGDEMO_SEED(); DB.v = 15;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
@@ -370,7 +377,7 @@
   function accessRule(schema, t) {
     if (schema === 'public' && (t === 'app_access' || t === 'access_invites') && ['Admin', 'Manager', 'Staff'].indexOf(myType()) < 0) return 'Only staff can change app access';
     if (/^juggerknot/.test(schema) && (t === 'climbers' || t === 'scores' || t === 'schools') && !jkAdmin(schema)) {
-      var a = window.UG_ACCESS('juggerknot'); if (!a.ok) return a.state === 'expired' ? 'Your Jüggerknots access ended on ' + AR.date(a.expires) + '. You can still see past scores.' : 'Your Jüggerknots access is off. Please ask the front desk.';
+      var a = window.UG_ACCESS(schema.replace('_', '-')); if (!a.ok) return a.state === 'expired' ? 'Your Jüggerknots access ended on ' + AR.date(a.expires) + '. You can still see past scores.' : 'Your Jüggerknots access is off. Please ask the front desk.';
     }
     return null;
   }

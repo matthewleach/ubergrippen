@@ -21,7 +21,7 @@ html { touch-action: manipulation; }
 @media (max-width: 380px) { .ug-back span { display: none; } .ug-back { width: 38px; padding: 0; justify-content: center; } }
 @media print { .ug-back { display: none; } }
 
-/* Crag Chat's own "My Apps" link only shows when the dashboard is open to this person */
+/* CragChat's own "My Apps" link only shows when the dashboard is open to this person */
 html[data-ug-app=chat] .app > nav a { display: none; } /* the shared back button covers it */
 
 /* ---------- Jüggerknots (Castle Rock + Denver) ---------- */
@@ -65,7 +65,7 @@ html[data-ug-app=camp] header.top { position: sticky; top: 0; z-index: 14; }
   html[data-ug-app=camp] .brand .div { display: none; }
 }
 
-/* ---------- Crag Chat ---------- */
+/* ---------- CragChat ---------- */
 /* The app fills the screen: the header stays on top and the message box at the bottom. */
 html[data-ug-app=chat] #root header { padding-top: max(8px, env(safe-area-inset-top)); flex-wrap: nowrap; }
 html[data-ug-app=chat] #root header .who { flex: none; }

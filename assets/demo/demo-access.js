@@ -38,7 +38,7 @@
   window.UG_ACCESS = function (appId) {
     var R = window.UG_ACCESS_RULE, me = window.UG_ACCOUNT(), d = me && db(), k = R.key(appId);
     if (!d) return { ok: false, state: 'signedout', expires: null };
-    var app = d.s.public.apps.find(function (a) { return R.key(a.id) === k; });
+    var app = d.s.public.apps.find(function (a) { return a.id === appId; }) || d.s.public.apps.find(function (a) { return R.key(a.id) === k; });
     var row = (d.s.public.app_access || []).find(function (r) { return r.user_id === me.id && r.app_key === k; }) || null;
     var out = R.check(app, row, me.type); out.row = row; return out;
   };

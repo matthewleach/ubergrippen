@@ -33,18 +33,19 @@ window.UGDEMO_SEED = function () {
     ['setting', 'ÜG Route Setting', 'View routes and report issues', 'setting/', ['Castle Rock', 'Denver'], '#b3403c', 'hold', 10],
     ['camp', 'CampGrippen', 'Camp check-in and check-out by week', 'camp-cr/', ['Castle Rock'], '#2f7d5b', 'tent', 80],
     ['camp-den', 'CampGrippen', 'Camp check-in and check-out by week', 'camp-den/', ['Denver'], '#2f7d5b', 'tent', 81],
-    ['crag-chat', 'Crag Chat', 'Talk with members and find climbing partners. Photos and videos clear after 7 days', 'crag-chat-cr/', ['Castle Rock', 'Denver'], '#e3ad2f', 'chat', 70],
+    ['crag-chat', 'CragChat', 'Talk with members and find climbing partners. Photos and videos clear after 7 days', 'crag-chat-cr/', ['Castle Rock', 'Denver'], '#e3ad2f', 'chat', 70],
     ['league', 'League', 'Climbing league: climbs, teams and rankings', 'league-cr/', ['Castle Rock', 'Denver'], '#00586F', 'team', 40],
     ['mile-high', 'Mile High', '132 climbs, one vertical mile: the Mile High Climbing Challenge', 'mile-high/', ['Castle Rock', 'Denver'], '#db6f1f', 'peak', 60],
     ['climbcoach', 'ClimbCoach', 'Your 90-day climbing journey: lessons, practice and progress', 'climbcoach/', ['Castle Rock', 'Denver'], '#00586F', 'coach', 50],
     ['ai-ideas', 'Tasks', 'To-dos with due dates, progress and priority', 'tasks/', ['Castle Rock', 'Denver'], '#6a4fd0', 'tasks', 90]
   ].map(function (a) { return { id: a[0], name: a[1], description: a[2], url: a[3], locations: a[4], color: a[5], icon: a[6], sort: a[7], hidden: a[0] === 'ai-ideas', coming_soon: !/^(juggerknot|setting)/.test(a[0]), created_at: iso(now),
     access_type: /^juggerknot/.test(a[0]) ? 'season' : a[0] === 'league' || a[0] === 'mile-high' ? 'paid' : 'free',
-    season_name: /^juggerknot/.test(a[0]) ? '2026–27' : null, season_end: /^juggerknot/.test(a[0]) ? '2027-06-01' : null }; });
+    season_name: /^juggerknot/.test(a[0]) ? '2026–27' : a[0] === 'league' ? 'Winter League 2027' : null,
+    season_end: { 'juggerknot-cr': '2027-05-16', 'juggerknot-den': '2027-05-17', league: '2027-04-12', 'mile-high': '2027-12-31' }[a[0]] || null }; });
 
-  // ---- who can use the season and paid apps. Families with climbers in Jüggerknots: on until June 1, 2027 ----
+  // ---- who can use the season and paid apps. Families with climbers in Jüggerknots are on. expires_on is only for someone's own end date ----
   var access = profiles.filter(function (p) { return p.id === U.parent || p.id === U.m2; }).map(function (p) {
-    return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: '2027-06-01', adult: true, youth: 0, updated_by: null, created_at: iso(now), updated_at: iso(now) }; });
+    return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: null, adult: true, youth: 0, updated_by: null, created_at: iso(now), updated_at: iso(now) }; });
 
   var atr = [];
   var std = { Admin: 'Admin', Manager: 'Admin', Setter: 'Staff', Staff: 'Staff' };
@@ -58,7 +59,7 @@ window.UGDEMO_SEED = function () {
   ['Admin', 'Manager', 'Setter', 'Staff', 'Parent', 'Climber'].forEach(function (t) { atr.push(['mile-high', t, t === 'Admin' || t === 'Manager' ? 'Admin' : 'Member']); });
   ['Admin', 'Manager', 'Setter', 'Staff', 'Parent', 'Climber'].forEach(function (t) { atr.push(['climbcoach', t, t === 'Admin' ? 'Admin' : 'Member']); });
 
-  // ---- Crag Chat ----
+  // ---- CragChat ----
   var groups = [
     { id: 'castle-rock', gym: 'Castle Rock', name: 'General', description: 'Everything at the Castle Rock gym', staff_only: false, sort: 1 },
     { id: 'cr-partners', gym: 'Castle Rock', name: 'Find a partner', description: 'Post when you want to climb at Castle Rock', staff_only: false, sort: 2 },

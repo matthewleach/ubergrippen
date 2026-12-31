@@ -232,7 +232,7 @@ async function refreshAuth(session) {
   }
 }
 // App access is managed in My Apps. When it has ended (or is off), families can look at everything but not change it.
-const access = () => (state.isAdmin || !window.UG_ACCESS ? { ok: true } : window.UG_ACCESS('juggerknot'));
+const access = () => (state.isAdmin || !window.UG_ACCESS ? { ok: true } : window.UG_ACCESS('juggerknot-den'));
 const canChange = () => access().ok;
 function accessNote() {
   const a = access(); if (a.ok) return '';

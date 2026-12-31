@@ -9,7 +9,7 @@ create table if not exists public.app_access (
   user_id uuid not null references public.profiles(id) on delete cascade,
   app_key text not null,                       -- 'juggerknot', 'league', 'mile-high' (one key for both crags)
   status text not null default 'on' check (status in ('on','off')),
-  expires_on date,                             -- last day of access; empty = no end date
+  expires_on date,                             -- only for a person's own end date; empty = they follow apps.season_end
   adult boolean not null default true,         -- League only
   youth int not null default 0 check (youth between 0 and 20),
   updated_by uuid, created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
@@ -23,17 +23,17 @@ create table if not exists public.access_invites (
 create or replace function public.ug_type() returns text language sql stable security definer set search_path = '' as
 $$ select type from public.profiles where id = auth.uid() $$;
 
--- The same rule as assets/ug-access.js
+-- The same rule as assets/ug-access.js. Pass the app's id: Jüggerknots ends on a different day at each crag.
 create or replace function public.ug_has_access(p_app text) returns boolean language sql stable security definer set search_path = '' as $$
   select case
     when auth.uid() is null then false
     when public.ug_type() in ('Admin','Manager','Setter','Staff') then true
     when a.access_type = 'free' then true
     when x.user_id is null or x.status <> 'on' then false
-    else coalesce(x.expires_on, 'infinity'::date) >= (now() at time zone 'America/Denver')::date
+    else coalesce(x.expires_on, a.season_end, 'infinity'::date) >= (now() at time zone 'America/Denver')::date
   end
-  from (select access_type from public.apps where regexp_replace(id, '-(cr|den)$', '') = p_app order by id limit 1) a
-  left join public.app_access x on x.user_id = auth.uid() and x.app_key = p_app $$;
+  from (select access_type, season_end from public.apps where id = p_app or regexp_replace(id, '-(cr|den)$', '') = p_app order by (id = p_app) desc, id limit 1) a
+  left join public.app_access x on x.user_id = auth.uid() and x.app_key = regexp_replace(p_app, '-(cr|den)$', '') $$;
 
 alter table public.app_access enable row level security;
 alter table public.access_invites enable row level security;
@@ -66,11 +66,14 @@ update public.app_type_roles set type = 'Climber' where type = 'Member';
 alter table public.profiles alter column type set default 'Climber';
 
 -- Starting settings. Only fills in what isn't set yet, so running it again won't undo later changes.
-update public.apps set access_type = 'season', season_name = '2026–27', season_end = '2027-06-01' where id in ('juggerknot-cr','juggerknot-den') and season_end is null;
+update public.apps set access_type = 'season', season_name = '2026–27', season_end = '2027-05-16' where id = 'juggerknot-cr' and season_end is null;
+update public.apps set access_type = 'season', season_name = '2026–27', season_end = '2027-05-17' where id = 'juggerknot-den' and season_end is null;
 update public.apps set access_type = 'paid' where id in ('league','league-den','mile-high') and access_type = 'free';
-insert into public.app_access (user_id, app_key, status, expires_on)
+update public.apps set season_name = 'Winter League 2027', season_end = '2027-04-12' where id in ('league','league-den') and season_end is null;
+update public.apps set season_end = '2027-12-31' where id = 'mile-high' and season_end is null;   -- placeholder: confirm with Matt
+insert into public.app_access (user_id, app_key, status)
   -- only families who have climbers in it
-  select id, 'juggerknot', 'on', '2027-06-01' from public.profiles where id in (select owner_id from juggerknot_cr.climbers union select owner_id from juggerknot_den.climbers) on conflict do nothing;
+  select id, 'juggerknot', 'on' from public.profiles where id in (select owner_id from juggerknot_cr.climbers union select owner_id from juggerknot_den.climbers) on conflict do nothing;
 
 -- Jüggerknots: after access ends, families can read but not change anything. These add to the existing rules.
 do $$ declare s text; t text; c text; begin
@@ -78,8 +81,8 @@ do $$ declare s text; t text; c text; begin
     foreach c in array array['insert','update','delete'] loop
       execute format('drop policy if exists %I on %I.%I', 'needs access '||c, s, t);
       execute format('create policy %I on %I.%I as restrictive for %s to authenticated %s', 'needs access '||c, s, t, c,
-        case c when 'insert' then format('with check (%I.is_admin() or public.ug_has_access(''juggerknot''))', s)
-               else format('using (%I.is_admin() or public.ug_has_access(''juggerknot''))', s) end);
+        case c when 'insert' then format('with check (%I.is_admin() or public.ug_has_access(%L))', s, replace(s, '_', '-'))
+               else format('using (%I.is_admin() or public.ug_has_access(%L))', s, replace(s, '_', '-')) end);
     end loop; end loop; end loop; end $$;
--- find_or_create_school runs as its owner, so add this as its first line in both schemas:
---   if not (is_admin() or public.ug_has_access('juggerknot')) then raise exception 'Your Jüggerknots access has ended'; end if;
+-- find_or_create_school runs as its owner, so add this as its first line in both schemas ('juggerknot-den' in Denver's):
+--   if not (is_admin() or public.ug_has_access('juggerknot-cr')) then raise exception 'Your Jüggerknots access has ended'; end if;

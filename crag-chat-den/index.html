@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Crag Chat Denver · Übergrippen</title>
+<title>CragChat Denver · Übergrippen</title>
 <meta name="theme-color" content="#231f20">
 <link rel="icon" href="../assets/ug-mark-color.png">
 <link rel="apple-touch-icon" href="../setting/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Crag Chat">
+<meta name="apple-mobile-web-app-title" content="CragChat">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -85,7 +85,7 @@ label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 <script src="../assets/ug-shell.js" data-app="chat" defer></script>
 </head>
 <body>
-<div id="root"><div class="center"><div class="lcard"><p class="mut" style="margin:0">Loading Crag Chat…</p></div></div></div>
+<div id="root"><div class="center"><div class="lcard"><p class="mut" style="margin:0">Loading CragChat…</p></div></div></div>
 <div id="layer"></div>
 <script src="./config.js"></script>
 <script src="../assets/ug-access.js"></script><script src="../assets/demo/seed.js"></script><script src="../assets/demo/mock-supabase.js"></script><script src="../assets/ug-crag.js"></script><script src="../assets/demo/demo-access.js"></script><script src="../assets/demo/demo-bar.js" defer></script>
@@ -96,7 +96,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 if(!window.supabase||!CFG.supabaseUrl||CFG.supabaseUrl.includes('YOUR-PROJECT')){
   $('#root').innerHTML='<div class="center"><div class="lcard"><h1>Almost there</h1><p style="margin:0">Open <b>config.js</b> and paste in your Supabase Project URL and publishable key.</p></div></div>';
-  throw new Error('Crag Chat: config.js not filled in');
+  throw new Error('CragChat: config.js not filled in');
 }
 // Same project + same web address as the dashboard = shared sign-in
 const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
@@ -142,7 +142,7 @@ async function start(){
   if(S.removed){render();return}
   const g=await sb.from('chat_groups').select('*').order('sort');
   if(g.error)return fail(g.error,'Loading groups');
-  // config.js gym set: only that gym's channels. No gym (one Crag Chat for both gyms): every channel, labelled by gym.
+  // config.js gym set: only that gym's channels. No gym (one CragChat for both gyms): every channel, labelled by gym.
   S.groups=(g.data||[]).filter(x=>!CRAG_CONFIG.gym||x.gym===CRAG_CONFIG.gym).map(x=>!CRAG_CONFIG.gym&&x.gym?{...x,name:x.gym+' · '+x.name}:x);
   S.gid=S.groups.find(x=>x.id===(cragNow()==='Denver'?'denver':'castle-rock'))?.id||S.groups[0]?.id;
   {const h=decodeURIComponent(location.hash.slice(1));if(S.groups.some(x=>x.id===h))S.gid=h;}  // e.g. #cr-partners opens that channel
@@ -203,7 +203,7 @@ function render(scroll){
   if(!S.session){$('#root').innerHTML=loginView();return}
   if(!S.me){$('#root').innerHTML=`<div class="center"><div class="lcard">${brand()}<h1>Setting up your account…</h1><p class="sm mut" style="margin:0">If this doesn't go away, sign out and back in, or ask a gym admin.</p><button class="btn" data-act="out">Sign out</button></div></div>`;return}
   if(S.me.must_change_password){$('#root').innerHTML=`<div class="center"><form class="lcard" id="cpf" data-forced="1" novalidate>${brand()}<h1>Choose your own password</h1><p class="sm" style="margin:0">You signed in with a temporary password. Pick a new one to keep using the apps.</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;return}
-  if(S.removed){$('#root').innerHTML=`<div class="center"><div class="lcard">${brand()}<h1>You've been removed from Crag Chat</h1><p style="margin:0">Your Übergrippen account still works for the other apps. Talk to a gym admin if you think this is a mistake.</p><a class="btn" href="${esc(CFG.dashboardUrl||'../')}">← My Apps</a><button class="btn" data-act="out">Sign out</button></div></div>`;return}
+  if(S.removed){$('#root').innerHTML=`<div class="center"><div class="lcard">${brand()}<h1>You've been removed from CragChat</h1><p style="margin:0">Your Übergrippen account still works for the other apps. Talk to a gym admin if you think this is a mistake.</p><a class="btn" href="${esc(CFG.dashboardUrl||'../')}">← My Apps</a><button class="btn" data-act="out">Sign out</button></div></div>`;return}
   const keep=$('#txt')?.value||'';
   $('#root').innerHTML=`<div class="app"><header>${brand()}<div class="who"><span class="sm mut">${esc(S.me.name)}</span>${av(S.me)}</div></header>
   <nav><button data-view="chat" class="${S.view==='chat'?'on':''}">Chat</button>${isAdmin()?`<button data-view="members" class="${S.view==='members'?'on':''}">Members</button>`:''}<button data-view="me" class="${S.view==='me'?'on':''}">Profile</button><a href="${esc(CFG.dashboardUrl||'../')}">← My Apps</a></nav>
@@ -212,10 +212,10 @@ function render(scroll){
   if(scroll){const ms=$('.msgs');if(ms)ms.scrollTop=ms.scrollHeight}
 }
 const cragNow=()=>(window.UG_CRAG&&window.UG_CRAG())||S.me?.home_gym||'Castle Rock'; // the crag picked on My Apps
-const brand=()=>`<a class="brand" href="${esc(CFG.dashboardUrl||'../')}">${MARK}<b>Übergrippen</b><span>Crag Chat</span></a>`;
+const brand=()=>`<a class="brand" href="${esc(CFG.dashboardUrl||'../')}">${MARK}<b>Übergrippen</b><span>CragChat</span></a>`;
 const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
 function loginView(){
-  return `<div class="center"><form class="lcard" id="lf" novalidate>${brand()}<h1>Sign in to Crag Chat</h1><p class="sm mut" style="margin:0">Use your Übergrippen account, the same one for every gym app.</p>
+  return `<div class="center"><form class="lcard" id="lf" novalidate>${brand()}<h1>Sign in to CragChat</h1><p class="sm mut" style="margin:0">Use your Übergrippen account, the same one for every gym app.</p>
   <label class="l">Email<input class="in" name="email" type="email" autocomplete="username" required></label>
   <label class="l">Password<input class="in" name="password" type="password" autocomplete="current-password" required></label>
   <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in</button>
@@ -249,12 +249,12 @@ function msgView(m){
 function whoCard(id){
   const c=card(id),me=id===S.me.id,e=c.email&&(me?S.me.show_email:true)?c.email:'',p=c.phone&&(me?S.me.show_phone:true)?c.phone:'';
   modal(`<div style="display:flex;gap:14px;align-items:center">${av(c,'xl')}<div><h2>${esc(c.name)}</h2><p class="sm mut" style="margin:4px 0 0">${esc(c.home_gym||'')}</p></div></div>
-  ${e||p?`<div style="display:grid;gap:8px">${e?`<a class="btn" style="color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere" href="mailto:${esc(e)}">${esc(e)}</a>`:''}${p?`<a class="btn" style="color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere" href="tel:${esc(p)}">${esc(p)}</a>`:''}</div>`:`<p class="sm mut" style="margin:0">${me?'Your contact info is hidden from other climbers.':'Contact info is hidden. You can message them here in Crag Chat.'}</p>`}
+  ${e||p?`<div style="display:grid;gap:8px">${e?`<a class="btn" style="color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere" href="mailto:${esc(e)}">${esc(e)}</a>`:''}${p?`<a class="btn" style="color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere" href="tel:${esc(p)}">${esc(p)}</a>`:''}</div>`:`<p class="sm mut" style="margin:0">${me?'Your contact info is hidden from other climbers.':'Contact info is hidden. You can message them here in CragChat.'}</p>`}
   ${me?`<p class="sm" style="margin:0"><a href="${esc(CFG.dashboardUrl||'../')}?view=prof">Choose what to show in your profile</a></p>`:''}<div><button class="btn" data-close>Close</button></div>`);
 }
 function membersView(){
   const t=S.q.toLowerCase(),list=S.members.filter(c=>!t||c.name.toLowerCase().includes(t));
-  return `<main class="page"><div class="pg"><div class="card"><h2>Crag Chat members</h2><p class="sm mut" style="margin:0">Everyone with an Übergrippen account can use Crag Chat. Removing someone here only takes away Crag Chat, not their other apps.</p>
+  return `<main class="page"><div class="pg"><div class="card"><h2>CragChat members</h2><p class="sm mut" style="margin:0">Everyone with an Übergrippen account can use CragChat. Removing someone here only takes away CragChat, not their other apps.</p>
   <input class="in" id="mq" type="search" placeholder="Search by name" value="${esc(S.q)}">
   ${list.map(c=>{const out=S.removedIds.has(c.id);return `<div class="row">${av(c)}<div><b>${esc(c.name)}</b> ${out?'<span class="tag r">Removed</span>':''}<div class="sm mut">${esc(c.type)} · ${esc(c.home_gym)}</div></div>${c.id===S.me.id?'<span class="sm mut">You</span>':out?`<button class="btn s" data-restore="${c.id}">Let back in</button>`:`<button class="btn s x" data-remove="${c.id}">Remove</button>`}</div>`}).join('')||'<p class="mut">No one matches.</p>'}</div></div></main>`;
 }
@@ -263,7 +263,7 @@ function meView(){
   return `<main class="page"><div class="pg"><div class="card"><h2>Your profile</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${av(m,'xl')}<div style="display:grid;gap:8px"><p class="sm" style="margin:0">Your photo shows in every Übergrippen app.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn p s">${m.photo_url?'Change photo':'Upload photo'}<input type="file" id="photo" accept="image/*"></label>${m.photo_url?'<button class="btn s" data-act="nophoto">Remove</button>':''}</div></div></div>
   <form id="pf" class="two" style="display:grid;gap:10px" novalidate><label class="l">Name<input class="in" name="name" value="${esc(m.name)}" maxlength="80"></label><label class="l">Phone<input class="in" name="phone" type="tel" value="${esc(m.phone||'')}"></label>
   <label class="l">Home gym<select class="in" name="home_gym">${['Castle Rock','Denver'].map(x=>`<option${x===m.home_gym?' selected':''}>${x}</option>`).join('')}</select></label><label class="l">Profile type<input class="in" value="${esc(m.type)}" disabled></label>
-  <div style="grid-column:1/-1"><button class="btn p" type="submit">Save</button></div></form><p class="sm mut" style="margin:0">Signed in as ${esc(m.email)}. Crag Chat role: ${esc(S.role)}.</p></div>
+  <div style="grid-column:1/-1"><button class="btn p" type="submit">Save</button></div></form><p class="sm mut" style="margin:0">Signed in as ${esc(m.email)}. CragChat role: ${esc(S.role)}.</p></div>
   <div class="card"><h2>Change password</h2><form id="cpf" style="display:grid;gap:10px" novalidate>${pwFields()}<div class="err" id="cperr"></div><div><button class="btn p" type="submit">Change password</button></div></form></div>
   <div><button class="btn" data-act="out">Sign out</button></div></div></main>`;
 }
@@ -311,8 +311,8 @@ document.addEventListener('click',async e=>{
   if(d.del){modal(`<h2>Delete this message?</h2><p style="margin:0">It's removed for everyone.</p><div class="acts"><button class="btn x" data-delok="${esc(d.del)}">Delete</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.delok){close();const m=S.msgs.find(x=>x.id===+d.delok);const {error}=await sb.from('chat_messages').delete().eq('id',+d.delok);if(error)return fail(error,'Not deleted');
     if(m?.media_path&&m.author===S.me.id)await sb.storage.from('chat-media').remove([m.media_path]);S.msgs=S.msgs.filter(x=>x.id!==+d.delok);render();return}
-  if(d.remove){const c=card(d.remove);modal(`<h2>Remove ${esc(c.name)} from Crag Chat?</h2><p style="margin:0">They won't be able to read or post. Their other Übergrippen apps still work. You can let them back in later.</p><div class="acts"><button class="btn x" data-removeok="${esc(d.remove)}">Remove</button><button class="btn" data-close>Cancel</button></div>`);return}
-  if(d.removeok){close();const {error}=await sb.from('chat_removed').insert({user_id:d.removeok});if(error)return fail(error,'Not removed');S.removedIds.add(d.removeok);render();toast('Removed from Crag Chat');return}
+  if(d.remove){const c=card(d.remove);modal(`<h2>Remove ${esc(c.name)} from CragChat?</h2><p style="margin:0">They won't be able to read or post. Their other Übergrippen apps still work. You can let them back in later.</p><div class="acts"><button class="btn x" data-removeok="${esc(d.remove)}">Remove</button><button class="btn" data-close>Cancel</button></div>`);return}
+  if(d.removeok){close();const {error}=await sb.from('chat_removed').insert({user_id:d.removeok});if(error)return fail(error,'Not removed');S.removedIds.add(d.removeok);render();toast('Removed from CragChat');return}
   if(d.restore){const {error}=await sb.from('chat_removed').delete().eq('user_id',d.restore);if(error)return fail(error);S.removedIds.delete(d.restore);render();toast('Let back in');return}
   switch(d.act){
     case'out':await sb.auth.signOut({scope:'local'});break;
