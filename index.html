@@ -151,7 +151,16 @@ label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .login .lcard h1{font-size:24px;line-height:1.15;text-wrap:balance}
 .login .err:empty{display:none}
 /* Demo: home list widens for tablets (2 columns) and laptops (3 columns) */
-.homeacts{display:grid;gap:16px}
+.homeacts{display:grid;gap:16px}.nvi{width:22px;height:22px;flex:none}.homeacts .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px}.homeacts .sh{display:none}
+nav button{display:inline-flex;align-items:center;gap:8px}nav .nvi{width:20px;height:20px}
+/* Phones: the three actions are an icon bar fixed to the bottom of the screen */
+@media(max-width:699px){
+.homeacts{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(3,1fr);gap:0;background:var(--band);border-top:3px solid var(--acc);padding:4px 6px max(4px,env(safe-area-inset-bottom))}
+.login.home .homeacts .btn,.login.home .homeacts .btn.p{flex-direction:column;gap:3px;min-height:56px;min-width:0;padding:6px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:#d6d8db;font:600 13px/1.2 Inter,sans-serif}
+.homeacts .btn .nvi{width:26px;height:26px}.login.home .homeacts .btn.p{background:var(--acc);color:#fff}.login.home .homeacts .btn:not(.p):active{background:rgba(255,255,255,.12)}
+.homeacts .lg{display:none}.homeacts .sh{display:block}
+.login.home .lcard{padding-bottom:calc(96px + env(safe-area-inset-bottom))}body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+#app>nav button{flex-direction:column;justify-content:center;gap:3px}#app>nav .nvi{width:24px;height:24px}}
 .hometop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .homeh{font-size:16px;margin:6px 0 -4px;color:var(--mut)}
 .applink.ed::after{content:none}.applink.ed{user-select:none;-webkit-user-select:none}.applink.ed[data-id]{grid-template-columns:auto auto minmax(0,1fr) auto;cursor:grab}
@@ -246,6 +255,12 @@ chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2
 coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-9 4 5 3-4 5 8z"/><path d="M16 12V4l4 1.5-4 1.5"/></svg>',
 team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.6-.3 4.4 1.2 4.9 4.1"/></svg>',peak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 6 2.5-4L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></svg>',tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>',bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
 grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
+const nv=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const NV={edit:nv('<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>'),
+done:nv('<path d="M4 12.5l5.5 5.5L20 6.5"/>'),prof:nv('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.9-6.5 8-6.5s7.2 2.3 8 6.5"/>'),
+manage:nv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
+acc:nv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.5 5.5"/><path d="M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.800c2 .7 3.2 2.5 3.5 5.2"/>'),
+dash:nv('<path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10v10h12V10"/>'),out:nv('<path d="M14 4H6a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 6 20h8"/><path d="M10 12h11M17 8l4 4-4 4"/>')};
 const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
 const LHERO=`<div class="lhero"><img class="lh-l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="lh-d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"><p><b>My Apps</b> · one login for every crag app</p></div>`;
 const BRAND=`<div class="brand"><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"><span>My Apps</span></div>`;
@@ -340,7 +355,7 @@ function render(){
   if(S.onboard)return $('#app').innerHTML=onboardView();
   if(!S.manage)return $('#app').innerHTML=previewView();
   if(S.view==='acc'&&!(isAdmin()||isMgr())||S.view==='apps'&&!isAdmin())S.view='dash';
-  const tab=(v,l)=>`<button data-view="${v}" class="${S.view===v?'on':''}">${l}</button>`,u=S.me,n=unread();
+  const tab=(v,l)=>`<button data-view="${v}" class="${S.view===v?'on':''}">${NV[{apps:'manage'}[v]||v]}<span>${l}</span></button>`,u=S.me,n=unread();
   $('#app').innerHTML=`<header>${BRAND}<div class="who"><button class="bell" data-act="bell" aria-label="Notifications${n?', '+n+' unread':''}">${BELL}${n?`<span class="bdg">${n>9?'9+':n}</span>`:''}</button>${av(u)}</div></header>
   <nav>${tab('dash','Dashboard')}${isAdmin()||isMgr()?tab('acc',isAdmin()?'Accounts':'Staff'):''}${isAdmin()?tab('apps','Apps'):''}${tab('prof','Profile')}</nav>
   ${S.view==='acc'?accView():S.view==='apps'?appsView():S.view==='prof'?profView():dashView()}`;
@@ -378,8 +393,7 @@ function previewView(){
   <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit my dashboard to add some.</p>'}</div>
   ${ed&&add.length?`<h2 class="homeh">More apps you can add</h2><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
   ${soon.length?`<h2 class="homeh${isAdmin()?' hsplit':''}">Coming soon${isAdmin()?'<button class="btn s" data-act="soonedit">Edit this list</button>':''}</h2><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
-  <div class="homeacts"><button class="btn s ${ed?'p':''}" data-act="edit">${ed?'Done':'Edit my dashboard'}</button><button class="btn s" data-act="manage">${isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile'}</button>
-  <button class="btn" data-act="out">Sign out</button></div></div></div>`;
+  <div class="homeacts">${[['edit',ed?'done':'edit',ed?'Done':'Edit my dashboard',ed?'Done':'Edit',ed],['manage',isAdmin()||isMgr()?'manage':'prof',isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile',isAdmin()||isMgr()?'Manage':'Profile'],['out','out','Sign out','Sign out']].map(([act,ic,long,short,on])=>`<button class="btn s${on?' p':''}" data-act="${act}" aria-label="${long}">${NV[ic]}<span class="lg">${long}</span><span class="sh">${short}</span></button>`).join('')}</div></div></div>`;
 }
 function onboardView(){
   const home=S.me.home_gym||'Castle Rock',here=a=>a.locations.includes(home),by=(a,b)=>a.sort-b.sort;
