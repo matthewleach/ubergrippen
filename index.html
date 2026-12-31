@@ -151,7 +151,9 @@ label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .homeacts{display:grid;gap:16px}
 .hometop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .homeh{font-size:16px;margin:6px 0 -4px;color:var(--mut)}
-.applink.ed::after{content:none}.applink.ed small{display:none}
+.applink.ed::after{content:none}.applink.ed{user-select:none;-webkit-user-select:none}.applink.ed[data-id]{grid-template-columns:auto auto minmax(0,1fr) auto;cursor:grab}
+@media(max-width:480px){.applink.ed[data-id]{gap:6px;padding:8px}.applink.ed[data-id] .ic{width:34px;height:34px}.applink.ed[data-id] b{font-size:15px;overflow-wrap:anywhere}.applink.ed[data-id] .hbtns .btn{min-width:34px;padding-left:5px;padding-right:5px}.grip{padding:6px 0}}
+.grip{touch-action:none;cursor:grab;color:var(--mut);font-size:22px;line-height:1;padding:6px 2px}.applink.ed.dragging{box-shadow:0 10px 24px rgba(0,0,0,.18);transform:scale(1.02);position:relative;z-index:2;cursor:grabbing}.applink.ed small{display:none}
 @media(max-width:480px){.applink.ed{gap:8px;padding:10px}.hbtns{gap:4px}.hbtns .btn{min-width:38px;padding-left:8px;padding-right:8px}.applink.ed .ic{width:40px;height:40px}}
 .login.home .applinks.editing{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}.hbtns{display:flex;gap:6px}.hbtns .btn{min-width:44px}
 .login.home .seg{justify-self:start;margin:0;background:var(--soft);border-color:var(--line)}.login.home .seg button{color:var(--mut)}.login.home .seg button.on{color:#fff}
@@ -350,10 +352,10 @@ function previewView(){
   const add=visible().filter(a=>!a.coming_soon&&!ids.has(a.id)&&here(a)).sort((a,b)=>a.sort-b.sort);
   const soon=S.apps.filter(a=>a.coming_soon&&(isAdmin()||!a.hidden)&&here(a)).sort((a,b)=>a.sort-b.sort);
   const txt=a=>`${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span>`;
-  const row=(a,i)=>ed?`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
+  const row=(a,i)=>ed?`<div class="applink ed" data-id="${esc(a.id)}"><span class="grip" aria-hidden="true">⠿</span>${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
     :`<a class="applink" href="${esc(appUrl(a))}">${txt(a)}</a>`;
   return `<div class="login home">${LHERO}<div class="lcard"><h1>Hi ${esc((S.me.name||'').split(' ')[0]||'there')}, open your apps here</h1>
-  <p class="sm" style="margin:-6px 0 0">${ed?'Move apps up or down, hide the ones you don’t use, or add them back below.':'One login for every crag app. Tap an app to open it.'}</p>
+  <p class="sm" style="margin:-6px 0 0">${ed?'Drag apps to reorder them (or use the arrows), hide the ones you don’t use, or add them back below.':'One login for every crag app. Tap an app to open it.'}</p>
   ${isAdmin()?`<div class="hometop">${seg('loc',L,LOCS)}</div>`:''}
   <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit my dashboard to add some.</p>'}</div>
   ${ed&&add.length?`<h2 class="homeh">Not on your dashboard</h2><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
@@ -451,6 +453,19 @@ function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image();
 async function savePins(p){S.pins=p;render();const {error}=await sb.from('dashboard_pins').upsert({user_id:S.me.id,app_ids:p,updated_at:new Date().toISOString()});if(error)fail(error,'Not saved')}
 async function patchApp(id,patch){const a=A(id);Object.assign(a,patch);render();const {error}=await sb.from('apps').update(patch).eq('id',id);if(error){fail(error,'Not saved');load()}}
 
+// Drag and drop to reorder in Edit my dashboard: the grip on touch, the whole row with a mouse. The arrows stay for keyboards and screen readers.
+let drag=null;
+document.addEventListener('pointerdown',e=>{const row=e.target.closest('.applink.ed[data-id]');if(!row||e.button>0)return;
+  if(!(e.target.closest('.grip')||(e.pointerType==='mouse'&&!e.target.closest('button'))))return;
+  e.preventDefault();drag={row,moved:false,x:e.clientX,y:e.clientY};row.classList.add('dragging')});
+document.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4)return;drag.moved=true;
+  const over=document.elementsFromPoint(e.clientX,e.clientY).map(el=>el.closest&&el.closest('.applink.ed[data-id]')).find(r=>r&&r!==drag.row);
+  if(!over||over.parentNode!==drag.row.parentNode)return;const list=[...over.parentNode.children];
+  over.parentNode.insertBefore(drag.row,list.indexOf(drag.row)<list.indexOf(over)?over.nextSibling:over)});
+function endDrag(){if(!drag)return;const {row,moved}=drag;drag=null;row.classList.remove('dragging');if(!moved)return;
+  const order=[...row.parentNode.querySelectorAll('.applink.ed[data-id]')].map(r=>r.dataset.id),set=new Set(order);let k=0;
+  savePins(homeApps().map(a=>a.id).map(id=>set.has(id)?order[k++]:id))}  // apps at the admin's other gym keep their places
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button,[data-close]');if(!t)return;
   if(t.matches('.scrim')&&e.target!==t)return;
