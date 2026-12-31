@@ -220,13 +220,19 @@ body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .hh{padding:calc(env(safe-area-inset-top) + 12px) max(18px,calc((100vw - 1100px)/2)) 12px;flex-wrap:nowrap;min-height:68px}
 .hh .logo{height:42px;max-width:min(230px,56vw)}
 .hh .avb{border:0;background:none;padding:4px;border-radius:50%;margin-right:-4px}.hh .av{width:42px;height:42px;font-size:17px;background:var(--blue)}
-.hband{position:relative;overflow:hidden;background:linear-gradient(180deg,#005d75,#00536a);color:#fff;padding:32px max(20px,calc((100vw - 1100px)/2)) 28px}
-.hband svg{position:absolute;right:0;top:0;height:100%;width:min(330px,56%);color:#2f9bb5;opacity:.75;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.hband{position:relative;background:linear-gradient(180deg,#005d75,#00536a);color:#fff;padding:32px max(20px,calc((100vw - 1100px)/2)) 28px}
+.hband .topo{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hband .topo svg{position:absolute;right:0;top:0;height:100%;width:min(330px,56%);color:#2f9bb5;opacity:.75;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
 .hband h1{position:relative;font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
-.hband .seg{position:relative;margin:16px 0 0}.hband p{position:relative;margin:8px 0 0;font-size:16px;max-width:34em}
+.hband p{position:relative;margin:8px 0 0;font-size:16px;max-width:34em}
 .hbody{max-width:1132px;margin:0 auto;padding:22px 14px calc(104px + env(safe-area-inset-bottom));display:grid;gap:14px}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 6px;min-height:44px}.hrow h2{font-size:25px;font-weight:800}.hrow.s{margin-top:10px}.hrow.s h2{font-size:20px}
-.hband .seg{background:rgba(0,0,0,.22);border-color:rgba(255,255,255,.22)}.hband .seg button{color:#e3eef2;font-size:16px}.hband .seg button.on{color:#fff}
+.hihi{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:14px}.hihi h1{flex:1 1 auto;min-width:0}
+.hihi h1.n1{font-size:clamp(26px,calc(13vw - 18px),46px)}.hihi h1.n2{font-size:clamp(20px,calc(13vw - 20px),46px)}.hihi h1.n3{font-size:clamp(17px,calc(13vw - 25.5px),44px)}.hihi h1.n4{font-size:clamp(15px,calc(13vw - 31px),40px)}
+.cragm{position:relative;flex:none}.cragb{display:flex;align-items:center;gap:6px;min-height:44px;padding:8px 10px;border:1px solid rgba(255,255,255,.35);border-radius:12px;background:rgba(0,40,54,.55);color:#fff;font-weight:600;font-size:15px;white-space:nowrap}
+.cragb .nvi{width:18px;height:18px}.cragb .nvi:last-child{width:16px;height:16px;transition:transform .15s}.cragb[aria-expanded=true] .nvi:last-child{transform:rotate(180deg)}.cragb:focus-visible{outline-color:#fff}
+.cragl{position:absolute;right:0;top:calc(100% + 6px);min-width:max(100%,180px);background:var(--card);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.cragl button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:46px;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font-weight:500;font-size:16px;text-align:left}.cragl button:hover{background:var(--soft)}
+.cragl button.on{background:var(--accs);font-weight:600}.cragl .nvi{color:var(--acc)}
 .hbody>.sm{margin:-6px 6px 0}
 .hm .applinks,.hm .picks{gap:14px}
 .hm .applink,.hm .pick{border:0;border-radius:20px;box-shadow:0 6px 18px light-dark(rgba(0,55,80,.13),rgba(0,0,0,.35));padding:18px 16px;gap:16px}
@@ -280,7 +286,8 @@ coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.6-.3 4.4 1.2 4.9 4.1"/></svg>',peak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 6 2.5-4L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></svg>',tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>',bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
 grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
 const nv=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const NV={edit:nv('<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>'),
+const NV={pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
+edit:nv('<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>'),
 done:nv('<path d="M4 12.5l5.5 5.5L20 6.5"/>'),prof:nv('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.9-6.5 8-6.5s7.2 2.3 8 6.5"/>'),
 manage:nv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
 acc:nv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.900 1.900 6.5 5.5"/><path d="M16 4.800a3.5 3.5 0 0 1 0 6.400M18 14.800c2 .7 3.2 2.5 3.5 5.2"/>'),
@@ -310,10 +317,12 @@ const icon=a=>PIC[a.id]?`<div class="ic pic"><img src="assets/app-icons/${PIC[a.
 const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
 const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
 const curLoc=()=>S.loc||S.me?.home_gym||'Castle Rock';
-// The crag tabs: the chosen crag is remembered on this device and is where every app opens (assets/ug-crag.js). Starts at the home crag.
+// The crag menu: the chosen crag is remembered on this device and is where every app opens (assets/ug-crag.js). Starts at the home crag.
 function setCrag(c){S.loc=LOCS.includes(c)?c:'Castle Rock';try{localStorage.setItem('ug_crag',JSON.stringify({user:S.me.id,crag:S.loc}))}catch(e){}}
 function startCrag(){let c='';try{const x=JSON.parse(localStorage.getItem('ug_crag')||'{}');if(x.user===S.me.id)c=x.crag}catch(e){}setCrag(c||S.me.home_gym)}
-const cragTabs=()=>seg('loc',curLoc(),LOCS).replace('role="group"','role="group" aria-label="Crag"');
+// Shows the crag; tapping it opens the list to change it
+const cragMenu=()=>{const L=curLoc();return `<div class="cragm"><button type="button" class="cragb" data-act="crag" aria-haspopup="true" aria-expanded="false" aria-controls="cragl" aria-label="Crag: ${L}. Change crag">${NV.pin}<span>${L}</span>${NV.down}</button><div class="cragl" id="cragl" role="group" aria-label="Choose a crag" hidden>${LOCS.map(c=>`<button type="button" data-loc="${c}" aria-pressed="${c===L}" class="${c===L?'on':''}">${c}${c===L?NV.done:''}</button>`).join('')}</div></div>`};
+const cragOpen=o=>{const b=$('.cragb'),l=$('#cragl');if(!b||l.hidden===!o)return false;l.hidden=!o;b.setAttribute('aria-expanded',String(o));return true};
 // Jüggerknots and CampGrippen have one app per crag. Picking, hiding or moving one does the same to its twin.
 const twin=id=>{const a=A(id),b=a&&S.apps.find(x=>x.id!==id&&x.name===a.name);return b&&b.id};
 function withTwins(ids){const L=curLoc(),out=[];ids.forEach(id=>{const t=twin(id);if(t&&ids.includes(t)&&!A(id).locations.includes(L))return;[id,t].forEach(x=>{if(x&&!out.includes(x))out.push(x)})});return out}
@@ -413,7 +422,9 @@ function homeApps(){
 // Shared top of the home and "pick your apps" screens. The lines are map contours.
 const TOPO='<svg viewBox="0 0 300 140" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 140C34 118 40 88 66 74S118 62 130 38 146 10 152 0"/><path d="M42 140C44 106 62 92 86 84S130 72 148 50 176 18 196 0"/><path d="M66 140C74 112 96 106 118 100S152 86 164 64 196 40 214 28 232 10 240 0"/><path d="M84 140C100 118 124 120 144 110S172 88 184 74 208 62 222 50 240 20 262 18 290 14 300 4"/><path d="M122 140C112 116 134 100 160 104S194 98 200 80 220 66 236 56 246 36 262 36 288 34 300 26"/><path d="M148 140C150 120 166 116 184 118S214 110 218 94 232 78 246 70 252 48 270 44 290 52 300 46"/><path d="M166 140C176 126 196 134 212 126S238 116 238 102 246 86 262 82 286 84 300 80"/><path d="M200 140C212 128 236 138 246 124S256 104 270 100 290 100 300 98"/><path d="M254 140C264 134 266 118 278 110S294 106 300 106"/></svg>';
 const homeTop=(extra='')=>`<header class="hh"><div><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div>${S.onboard?av(S.me):`<button class="avb" data-act="myprof" aria-label="My profile">${av(S.me)}</button>`}</header>
-  <section class="hband">${TOPO}<h1>Hi, ${esc((S.me.name||'').split(' ')[0]||'there')}!</h1>${extra}</section>`;
+  <section class="hband"><div class="topo">${TOPO}</div><div class="hihi"><h1 class="${hiSize()}">Hi, ${esc(firstName())}!</h1>${cragMenu()}</div>${extra}</section>`;
+const firstName=()=>(S.me.name||'').trim().split(/\s+/)[0]||'there';
+const hiSize=()=>{const n=firstName().length;return n>14?'n4':n>10?'n3':n>7?'n2':n>3?'n1':''}; // longer names get smaller type so they fit beside the crag
 function previewView(){
   const L=curLoc(),here=a=>a.locations.includes(L),ed=S.edit;
   const list=homeApps().filter(here),ids=new Set(homeApps().map(a=>a.id));
@@ -422,7 +433,7 @@ function previewView(){
   const txt=a=>`${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span>`;
   const row=(a,i)=>ed?`<div class="applink ed" data-id="${esc(a.id)}"><span class="grip" aria-hidden="true">⠿</span>${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
     :`<a class="applink" href="${esc(appUrl(a))}">${txt(a)}</a>`;
-  return `<div class="hm">${homeTop(cragTabs())}<main class="hbody">
+  return `<div class="hm">${homeTop()}<main class="hbody">
   <div class="hrow"><h2>My apps</h2><button class="edit2${ed?' on':''}" data-act="edit" aria-label="${ed?'Done editing':'Edit my dashboard'}">${NV[ed?'done':'edit']}${ed?'Done':'Edit'}</button></div>
   ${ed?'<p class="sm">Drag apps to reorder them (or use the arrows), hide the ones you don’t use, or add them back below.</p>':''}
   <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit to add some.</p>'}</div>
@@ -435,7 +446,7 @@ function onboardView(){
   let fresh=false;try{fresh=localStorage.getItem('ug_onboard')==='1'}catch(e){}
   const card=a=>`<label class="pick"><input type="checkbox" name="app" value="${esc(a.id)}">${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span><span class="tick" aria-hidden="true"></span></label>`;
   const soon=soonApps(home).sort(by);
-  return `<div class="hm">${homeTop('<p>Tap the apps you want on your home screen. You can add the others any time with <b>Edit</b>.</p>'+cragTabs())}<form class="hbody" id="obf" novalidate>
+  return `<div class="hm">${homeTop('<p>Tap the apps you want on your home screen. You can add the others any time with <b>Edit</b>.</p>')}<form class="hbody" id="obf" novalidate>
   <div class="hrow"><h2>Pick your apps</h2>${fresh?'<p class="step">Step 2 of 2</p>':''}</div>
   <div class="picks">${ready().filter(here).sort(by).map(card).join('')}</div>
   <div class="err" id="oberr" role="alert"></div><button class="btn p big" type="submit">Add to my dashboard</button>
@@ -554,7 +565,8 @@ document.addEventListener('click',async e=>{
   const d=t.dataset;
   if('close' in d){close();return}
   if(d.view){if(d.view==='dash'){S.manage=false}S.view=d.view;S.edit=false;if(d.view==='acc')loadPeople();render();return}
-  if(d.loc){setCrag(d.loc);render();return}
+  if(d.loc){const had=[...document.querySelectorAll('#obf input:checked')].map(x=>x.value),crag=!!t.closest('.cragl');setCrag(d.loc);render();
+    had.forEach(id=>{const x=document.querySelector(`#obf input[value="${id}"]`)||document.querySelector(`#obf input[value="${twin(id)}"]`);if(x)x.checked=true});if(crag)$('.cragb')?.focus();return}
   if(d.accloc){S.accLoc=d.accloc;render();return}
   if(d.open){const a=A(d.open),url=appUrl(a);if(/^https?:/.test(url))window.open(url,'_blank','noopener');else location.href=url;return}
   if(d.hmv||d.hrm||d.hadd){const ids=homeApps().map(a=>a.id);
@@ -591,6 +603,7 @@ document.addEventListener('click',async e=>{
     case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}
     case'signup':modal(`<p class="step">Step 1 of 2</p><h2>Create your Übergrippen account</h2><form id="sf" class="form" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home crag<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label><label class="l">I'm a<select class="in" name="type"><option>Member</option><option>Parent</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every crag app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'forgot':modal(`<h2>Reset your password</h2><form id="ff" class="form" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><p class="sm mut" style="margin:0">No email? A gym manager can give you a temporary password.</p><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'crag':if(cragOpen($('#cragl').hidden))$('#cragl').querySelector('.on')?.focus();break;
     case'myprof':S.manage=true;S.view='prof';S.edit=false;render();scrollTo(0,0);break;
     case'soonedit':S.manage=true;S.view='apps';S.edit=false;render();scrollTo(0,0);break;
     case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':'prof';if(S.view==='acc')loadPeople();render();break;
@@ -607,7 +620,9 @@ document.addEventListener('change',async e=>{
   if(t.dataset.appl){const a=A(t.dataset.appl),l=new Set(a.locations);t.checked?l.add(t.value):l.delete(t.value);if(!l.size){t.checked=true;return toast('An app needs at least one gym')}patchApp(a.id,{locations:LOCS.filter(x=>l.has(x))})}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();if(cragOpen(false))$('.cragb').focus()}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cragm'))cragOpen(false)});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.cragm'))cragOpen(false)});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),err=(id,m)=>{const x=$('#'+id);if(x)x.textContent=m};
   if(f.id==='lf'){const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}

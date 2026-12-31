@@ -66,7 +66,7 @@ update public.apps a set sort = v.sort from (values ('setting',10),('league',40)
 | `mile-high/` | Mile High Climbing Challenge. Still the owner's demo: data lives in each browser. Built from the owner's `Mile-High` repo |
 | `climbcoach/` | ClimbCoach (My Climbing Journey). Its lessons and its own guide are in `climbcoach/README.md` |
 | `assets/` | Logos and the shared look (`ug-shell.css`, `ug-shell.js`). `ug-mark-color.png` and `ug-mark-white.png` are Übergrippen's logo icon: use these instead of a generic graphic. `app-icons/` holds the picture icon for each app on the dashboard |
-| `assets/ug-crag.js` | The Castle Rock / Denver tabs on My Apps: the chosen crag is where every app opens |
+| `assets/ug-crag.js` | The Castle Rock / Denver menu on My Apps: the chosen crag is where every app opens |
 | `supabase/` | The SQL files (section 4) and the Crag Chat clean-up function |
 | `scripts/make-config.js` | Netlify runs this on each deploy to write every app's `config.js` from two variables |
 | `scripts/backup/`, `.github/workflows/` | Weekly encrypted backup to Google Drive, plus the nightly Crag Chat photo copy |
