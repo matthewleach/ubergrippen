@@ -277,9 +277,41 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 .pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:light-dark(#00536a,#6cc3d8)}.pweye .nvi{width:26px;height:26px}.pweye:not([aria-pressed=true]) .slash{display:none}
 .login.si .btn.p{background:#c95f14;border-color:#c95f14;color:#fff;font-weight:700;font-size:18px;min-height:56px}
 .sinew{display:grid;gap:12px;text-align:center;border-top:1px solid var(--line);padding-top:20px}.sinew b{font-size:17px}.sinew .btn{border:1.5px solid light-dark(#00536a,#6cc3d8);color:light-dark(#00536a,#8fd3e4);background:none;font-weight:700}
+/* ---------- Profile, in the sign-in page's style ---------- */
+:root{--teal:light-dark(#00536a,#6cc3d8)}
+.btn.t{border:1.5px solid var(--teal);color:light-dark(#00536a,#8fd3e4);background:none;font-weight:700}
+.fld{display:grid;gap:8px}.fld .l{display:block}
+.pfv{background:light-dark(#e8eff5,#1a1718)}#app:has(.pfv) header .av{background:#00536a}
+.phero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(180deg,#005d75,#00536a);padding:30px 16px 62px}
+.phero .sitopo{height:100%}.phin{position:relative;max-width:728px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.phero .av.xl{width:104px;height:104px;border:4px solid #fff;box-shadow:0 8px 22px rgba(0,30,42,.35);background:#c95f14}
+.phero h1{font-size:clamp(27px,7vw,38px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere;text-wrap:balance}.phero p{margin:6px 0 12px;color:#d3e6ec;font-size:16px}
+.phb{display:flex;flex-wrap:wrap;gap:8px}.phb .btn{background:rgba(0,35,48,.35);border:1.5px solid rgba(255,255,255,.55);color:#fff;min-height:40px;padding:6px 14px}
+.pfv main{position:relative;display:grid;gap:16px;max-width:760px;margin-top:-34px;padding-top:0;padding-inline:16px}
+.pfv .card{border:0;border-radius:24px;padding:24px 22px;gap:14px;box-shadow:0 8px 24px light-dark(rgba(0,55,80,.13),rgba(0,0,0,.4))}
+.pfv .card h2{font-size:23px;font-weight:800;letter-spacing:-.015em}
+.pff{display:grid;gap:18px}.pfv .l{font-size:16px;font-weight:600;color:var(--ink);gap:8px}
+.pfv .sif .in{min-height:54px;border-radius:12px;font-size:17px;padding-left:50px;border:1.5px solid light-dark(#76939b,#5b7078)}.pfv .sif.pw .in{padding-right:56px}
+.pfv .sif .in:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(47,155,181,.28)}
+.pfv .btn{border-radius:12px}.pfv .btn.p{background:#c95f14;border-color:#c95f14;font-weight:700}.pfs{display:grid;gap:10px}.pfs .btn{min-height:54px;border-radius:14px;font-size:17px;width:100%}.pfs span{text-align:center;overflow-wrap:anywhere}
+.pfv .err:empty{display:none}.pfv .ctrow{grid-template-columns:auto minmax(0,1fr) auto;padding-top:14px}.ctrow>.nvi{width:24px;height:24px;color:var(--teal)}
+.pfv .perm.pac{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center}.pfv .pac .ic{grid-row:1/3}.pfv .pac b{align-self:end}.pfv .pac .r{grid-column:2;align-self:start;color:var(--mut);text-align:left}
+.pfout{display:grid;gap:12px}.pfout .btn{min-height:54px;border-radius:14px;font-size:17px;background:var(--card)}
+@media(min-width:700px){.phero{padding:44px 16px 78px}.phero .av.xl{width:124px;height:124px}.pff{grid-template-columns:1fr 1fr}.pff>.pfs,.pff>.err{grid-column:1/-1}.pfs{grid-template-columns:auto 1fr;align-items:center;gap:16px}.pfs .btn{width:auto;min-width:180px}.pfs span{text-align:left}.pfout{grid-template-columns:1fr 1fr}.pfv .card{padding:28px}}
+@media(max-width:480px){#app>header{flex-wrap:nowrap}#app>header .who{flex-wrap:nowrap;flex:none}#app>header .brand{gap:10px}#app>header .brand span{padding-left:10px;white-space:nowrap}}
+@media(max-width:380px){#app>header .logo{height:26px}#app>header .brand span{font-size:14px}}
+/* phones: Edit is in the bottom bar, so it isn't repeated next to My apps */
+@media(max-width:699px){.hm .edit2{display:none}}
+/* ---------- Profile photo ---------- */
+.phtip{grid-column:1/-1;margin:0!important;font-size:15px!important;color:#e6f1f4!important}
+.phsheet p{margin:0}.phsheet .btn{width:100%;min-height:52px}.phok{list-style:none;margin:0;padding:0;display:grid;gap:10px}.phok li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center}.phok .nvi{width:22px;height:22px;color:var(--ok)}
+.phprev{width:min(220px,60vw);aspect-ratio:1;border-radius:50%;object-fit:cover;justify-self:center;border:4px solid light-dark(#00536a,#6cc3d8)}.phsm{display:flex;align-items:center;gap:10px}.phsm img{width:40px;height:40px;border-radius:50%}
+.phnudge{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 6px 18px light-dark(rgba(0,55,80,.13),rgba(0,0,0,.35))}.phnudge>.nvi{width:52px;height:52px;padding:12px;border-radius:50%;background:#00536a;color:#fff}.phnudge b{display:block;font:800 18px/1.2 Archivo,Inter,sans-serif}.phnudge small{display:block;font-size:15px;line-height:1.35;margin-top:3px;color:light-dark(#44484d,#b9bdc2)}
 /* ---------- Save to phone ---------- */
 .snb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.snote .ic{border:1px solid var(--line)}
 .savehd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.savehd img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}#savesheet .btn{width:100%;min-height:52px}#savesheet .ikey .nvi{width:17px;height:17px;vertical-align:-3px}
+/* ...and out of the way of pop-ups */
+body:has(#layer>*) #ugdemo{display:none}
 /* admins: keep the DEMO button off the logo */
 @media(max-width:760px){body:has(.hh,#app>header) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh,#app>header) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh,#app>header) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
 </style>
@@ -319,7 +351,7 @@ coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.6-.3 4.4 1.2 4.9 4.1"/></svg>',peak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 6 2.5-4L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></svg>',tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>',bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
 grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
 const nv=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const NV={mail:nv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>'),eye:nv('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/>'),share:nv('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),lock:nv('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),key:nv('<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2 2"/>'),pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
+const NV={cam:nv('<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>'),phone:nv('<path d="M5 4h4l1.5 5-2 1.5a12 12 0 0 0 5 5l1.5-2 5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),mail:nv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>'),eye:nv('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/>'),share:nv('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),lock:nv('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),key:nv('<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2 2"/>'),pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
 edit:nv('<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>'),
 done:nv('<path d="M4 12.5l5.5 5.5L20 6.5"/>'),prof:nv('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.9-6.5 8-6.5s7.2 2.3 8 6.5"/>'),
 manage:nv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
@@ -462,10 +494,10 @@ const roleOf=a=>S.roles[a.id]||(BUILTIN.includes(a.id)?'':(isAdmin()?'Admin':['M
 // The phone's status bar matches the teal sign-in page
 const themeMetas=[...document.querySelectorAll('meta[name=theme-color]')].map(m=>[m,m.content]);
 function render(){
-  themeMetas.forEach(([m,c])=>{m.content=!S.session&&!S.recovery?'#00536a':c});
+  themeMetas.forEach(([m,c])=>{m.content=!S.me||S.recovery||S.me.must_change_password?'#00536a':c});
   if(S.recovery)return $('#app').innerHTML=pwScreen('Choose a new password','Type a new password for your Übergrippen account.');
   if(!S.session)return $('#app').innerHTML=loginView();
-  if(!S.me)return $('#app').innerHTML=`<div class="login">${LHERO}<div class="lcard">${BRAND}<h1>Setting up your account…</h1><p class="sm mut" style="margin:0">If this doesn't go away, sign out and back in.</p><button class="btn" data-act="out">Sign out</button></div></div>`;
+  if(!S.me)return $('#app').innerHTML=siPage(`<div class="lcard"><h1>Setting up your account…</h1><p class="sisub">If this doesn't go away, sign out and back in.</p><button class="btn t" data-act="out">Sign out</button></div>`);
   if(S.me.must_change_password)return $('#app').innerHTML=pwScreen('Choose your own password',`Hi ${esc(S.me.name.split(' ')[0])}, you signed in with a temporary password. Pick a new one to keep using the apps.`);
   try{isAdmin()?localStorage.setItem('ug_dash_ok','1'):localStorage.removeItem('ug_dash_ok')}catch(e){}
   if(S.onboard&&!S.manage)return $('#app').innerHTML=onboardView();
@@ -477,8 +509,10 @@ function render(){
   ${S.view==='access'?accessView():S.view==='acc'?accView():S.view==='apps'?appsView():S.view==='prof'?profView():dashView()}`;
   setBadge();
 }
-const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
-const pwScreen=(h,p)=>`<div class="login">${LHERO}<form class="lcard" id="cpf" data-forced="1" novalidate>${BRAND}<h1>${h}</h1><p class="sm" style="margin:0">${p}</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
+const pwBox=(l,n)=>`<label class="l" for="${n}">${l}</label><span class="sif pw">${NV.lock}<input class="in" id="${n}" name="${n}" type="password" autocomplete="new-password"><button type="button" class="pweye" aria-label="Show password" aria-pressed="false">${NV.eye}</button></span>`;
+const pwFields=()=>`<div class="fld">${pwBox('New password (8+ characters)','pw1')}</div><div class="fld">${pwBox('Type it again','pw2')}</div>`;
+const siPage=inner=>`<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-white.png" alt="Übergrippen Indoor Climbing Crag"></div>${inner}</div>`;
+const pwScreen=(h,p)=>siPage(`<form class="lcard" id="cpf" data-forced="1" novalidate><div><h1>${h}</h1><p class="sisub">${p}</p></div>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn t" type="button" data-act="out">Sign out</button></form>`);
 function loginView(){
   const last=LS('ug_email')||'';
   return `<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-white.png" alt="Übergrippen Indoor Climbing Crag"></div><form class="lcard" id="lf" novalidate><div><h1>${LS('ug_been')?'Welcome back!':'Welcome!'}</h1><p class="sisub">One login for all your ÜG apps.</p></div>
@@ -535,7 +569,7 @@ function previewView(){
   const txt=a=>{const n=a.coming_soon?'':accNote(a);return `${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small>${n?`<small class="accn">${esc(n)}</small>`:''}</span>`};
   const row=(a,i)=>ed?`<div class="applink ed" data-id="${esc(a.id)}"><span class="grip" aria-hidden="true">⠿</span>${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
     :`<a class="applink" href="${esc(appUrl(a))}">${txt(a)}</a>`;
-  return `<div class="hm">${homeTop()}<main class="hbody">
+  return `<div class="hm">${homeTop()}<main class="hbody">${photoNudge()}
   <div class="hrow"><h2>My apps</h2><button class="edit2${ed?' on':''}" data-act="edit" aria-label="${ed?'Done editing':'Edit my dashboard'}">${NV[ed?'done':'edit']}${ed?'Done':'Edit'}</button></div>
   ${ed?'<p class="sm">Drag apps to reorder them (or use the arrows), hide the ones you don’t use, or add them back below.</p>':''}
   <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit to add some.</p>'}</div>
@@ -647,24 +681,23 @@ function appsView(){
 }
 function profView(){
   const u=S.me,perm=('Notification' in window)?Notification.permission:'unsupported';
-  const access=visible().map(a=>`<div class="perm">${icon(a)}<b>${title(a)}</b><span class="sm r">${esc((a.access_type||'free')!=='free'&&!isCrew(u)?accText(myAcc(a)):roleOf(a)||'—')}</span></div>`).join('');
-  return `<section class="hero"><h1>${esc(u.name)}</h1><p>${esc(u.type)} · ${esc(u.home_gym)}</p></section>
-  <main style="display:grid;gap:14px;max-width:760px">
-  <div class="card"><h2>Profile picture</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${av(u,'xl')}<div style="display:grid;gap:8px"><p class="sm" style="margin:0">One photo for every Übergrippen app.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn p s">${u.photo_url?'Change photo':'Upload photo'}<input type="file" id="photo" accept="image/*"></label>${u.photo_url?'<button class="btn s" data-act="nophoto">Remove</button>':''}</div></div></div></div>
-  <div class="card"><h2>Your account</h2><form id="pf" class="two" style="display:grid;gap:10px" novalidate><label class="l">Name<input class="in" name="name" value="${esc(u.name)}" maxlength="80"></label><label class="l">Phone<input class="in" name="phone" type="tel" value="${esc(u.phone||'')}"></label>
-  <label class="l">Home crag<select class="in" name="home_gym">${LOCS.map(x=>`<option${x===u.home_gym?' selected':''}>${x}</option>`).join('')}</select></label><label class="l">Profile type<input class="in" value="${esc(u.type)}" disabled></label>
-  <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn p" type="submit">Save</button><span class="sm mut">Signed in as ${esc(u.email)}</span></div></form></div>
+  const access=visible().map(a=>`<div class="perm pac">${icon(a)}<b>${title(a)}</b><span class="sm r">${esc((a.access_type||'free')!=='free'&&!isCrew(u)?accText(myAcc(a)):roleOf(a)||'—')}</span></div>`).join('');
+  const fld=(l,ic,inp)=>`<label class="l">${l}<span class="sif">${ic}${inp}</span></label>`;
+  return `<div class="pfv"><section class="phero"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="phin">${av(u,'xl')}<div><h1>${esc(u.name)}</h1><p>${esc(u.type)} · ${esc(u.home_gym)}</p><div class="phb"><button class="btn s" data-act="photo">${u.photo_url?'Change photo':'Add a photo'}</button>${u.photo_url?'<button class="btn s" data-act="nophoto">Remove</button>':''}</div></div>${u.photo_url?'':'<p class="phtip">Add a clear photo of your face so our staff and other climbers can recognize you.</p>'}</div></section>
+  <main>
+  <div class="card"><h2>Your account</h2><form id="pf" class="pff" novalidate>${fld('Name',NV.prof,`<input class="in" name="name" value="${esc(u.name)}" maxlength="80" autocomplete="name">`)}${fld('Phone',NV.phone,`<input class="in" name="phone" type="tel" value="${esc(u.phone||'')}" autocomplete="tel">`)}${fld('Home crag',NV.pin,`<select class="in" name="home_gym">${LOCS.map(x=>`<option${x===u.home_gym?' selected':''}>${x}</option>`).join('')}</select>`)}
+  <div class="pfs"><button class="btn p" type="submit">Save</button><span class="sm mut">Signed in as ${esc(u.email)}</span></div></form></div>
   <div class="card" id="contactcard"><h2>Contact info and privacy</h2><p class="sm" style="margin:0">Your email and phone are for signing in. Both are hidden from other climbers unless you show them here, for example so climbing partners can reach you.</p>
-  ${[['email','Email',u.email],['phone','Phone',u.phone]].map(([k,l,v])=>{const on=!!u['show_'+k];return `<div class="ctrow"><div><b>${l}</b><div class="sm mut" style="overflow-wrap:anywhere">${v?esc(v):'Not added yet'}</div></div><button class="btn s ${on&&v?'on':''}" data-ctog="${k}" aria-pressed="${on&&!!v}" aria-label="Show my ${k} to climbers"${v?'':' disabled'}>${on&&v?'Shown':'Hidden'}</button></div>`}).join('')}
+  ${[['email','Email',u.email],['phone','Phone',u.phone]].map(([k,l,v])=>{const on=!!u['show_'+k];return `<div class="ctrow">${NV[k==='email'?'mail':'phone']}<div><b>${l}</b><div class="sm mut" style="overflow-wrap:anywhere">${v?esc(v):'Not added yet'}</div></div><button class="btn s ${on&&v?'on':''}" data-ctog="${k}" aria-pressed="${on&&!!v}" aria-label="Show my ${k} to climbers"${v?'':' disabled'}>${on&&v?'Shown':'Hidden'}</button></div>`}).join('')}
   <p class="sm mut" style="margin:0">What you show appears when someone taps your name in Crag Chat. Our staff can always see it to help with your account.</p></div>
-  <div class="card" id="pwcard"><h2>Change password</h2><form id="cpf" style="display:grid;gap:10px;max-width:420px" novalidate>${pwFields()}<div class="err" id="cperr"></div><div><button class="btn p" type="submit">Change password</button></div></form></div>
+  <div class="card" id="pwcard"><h2>Change password</h2><form id="cpf" class="pff" novalidate>${pwFields()}<div class="err" id="cperr"></div><div class="pfs"><button class="btn p" type="submit">Change password</button></div></form></div>
   <div class="card"><h2>Notifications</h2><p class="sm" style="margin:0">Notifications are on for all your active apps. Turn off any you don’t want. New apps are on when they open for you.</p>
   ${activeApps().map(a=>{const on=notesOn(a);return `<div class="perm nt1">${icon(a)}<b>${title(a,true)}</b><button class="btn s ${on?'on':''}" data-ntog="${esc(a.id)}" aria-pressed="${on}" aria-label="${esc(a.name)} notifications">${on?'On':'Off'}</button></div>`}).join('')}
   <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
   <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
   <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
   <div class="card"><h2>Your apps and access</h2>${access}</div>
-  <div class="acts" style="flex-wrap:wrap"><button class="btn d" data-act="out">Sign out</button><button class="btn" data-act="outall">Sign out on all my devices</button></div><p class="sm mut" style="margin:0">You stay signed in on this device until you sign out.</p></main>`;
+  <div class="pfout"><button class="btn t" data-act="out">Sign out</button><button class="btn t" data-act="outall">Sign out on all my devices</button></div><p class="sm mut" style="margin:0">You stay signed in on this device until you sign out.</p></main></div>`;
 }
 function notePanel(){
   $('#layer').innerHTML=`<div class="scrim clear" data-close><div class="npanel" role="dialog" aria-label="Notifications"><div class="nhd"><h2>Notifications</h2>${unread()?'<button class="link" data-act="readall">Mark all read</button>':''}</div>
@@ -699,6 +732,26 @@ function userForm(u){
 }
 async function loadPeople(){const [p,a,i]=await Promise.all([sb.from('profiles').select('*').order('name'),sb.from('app_access').select('*'),sb.from('access_invites').select('*')]);if(p.error)return fail(p.error,'Loading accounts');S.people=p.data;S.acc=a.data||[];S.inv=i.data||[];render()}
 function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=320,c=document.createElement('canvas');c.width=c.height=s;const k=Math.max(s/img.width,s/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(s-w)/2,(s-h)/2,w,h);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res(b):rej(new Error('Could not read photo')),'image/jpeg',.85)};img.onerror=()=>rej(new Error("That file isn't a photo this browser can read"));img.src=URL.createObjectURL(file)})}
+// Ask for a photo we can recognize someone by: simple tips first, then a look at it before it's saved
+function photoSheet(preview){
+  const pick=(cls,l)=>`<label class="btn ${cls}">${l}<input type="file" id="photo" accept="image/*"></label>`;
+  $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet phsheet" role="dialog" aria-modal="true" aria-label="Your profile photo"><div class="grab"></div>
+  ${preview?`<h2>Can we recognize you?</h2><img class="phprev" src="${preview}" alt="Your new photo"><p class="mut">Your face should be easy to see, even when the photo is small.</p><div class="phsm"><img src="${preview}" alt=""><span class="sm mut">How it looks in the apps</span></div>
+  <button class="btn p" data-act="usephoto">Use this photo</button>${pick('','Choose another')}`
+  :`<h2>Add a photo of you</h2><p class="mut">It helps our staff greet you by name and climbing partners find you.</p>
+  <ul class="phok"><li>${NV.done}<span>Your face, close up and in good light</span></li><li>${NV.done}<span>Just you, looking at the camera</span></li><li>${NV.done}<span>No sunglasses, pets, logos or far-off climbing shots</span></li></ul>
+  ${pick('p','Take or choose a photo')}<button class="btn" data-close>Not now</button>
+  <p class="sm mut">Other climbers can see your photo in apps like Crag Chat. Under 18? Check with a parent first.</p>`}</div></div>`;
+}
+async function savePhoto(){
+  const blob=S.newPhoto;if(!blob)return;
+  try{const path=`${S.me.id}/avatar.jpg`,up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;
+    const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl.replace(/^(?!data:|blob:).*/,m=>m+'?v='+Date.now());
+    const {error}=await sb.from('profiles').update({photo_url:url}).eq('id',S.me.id);if(error)throw error;
+    S.me.photo_url=url;S.newPhoto=null;close();render();toast('Looking good! Your photo is in every app')}catch(err){fail(err,'Photo not saved')}
+}
+// A friendly nudge on the home screen until there's a photo. Not now hides it for 30 days on this device.
+const photoNudge=()=>S.me.photo_url||S.edit||Date.now()-(+LS('ug_photo_later')||0)<30*864e5?'':`<div class="phnudge">${NV.cam}<div><b>Add a photo of you</b><small>A clear shot of your face helps us recognize you.</small><div class="snb"><button class="btn s p" data-act="photo">Add photo</button><button class="btn s" data-act="photolater">Not now</button></div></div></div>`;
 async function setShow(k,on){const key='show_'+k,was=S.me[key];S.me[key]=on;render();const {error}=await sb.from('profiles').update({[key]:on}).eq('id',S.me.id);if(error){S.me[key]=was;render();return fail(error,'Not saved')}toast(on?`Climbers can now see your ${k}`:`Your ${k} is hidden`)}
 const digits=x=>String(x||'').replace(/\D/g,'').slice(-10);
 // Jüggerknots families start with their phone number as their password, so showing the number would give the password away
@@ -772,6 +825,9 @@ document.addEventListener('click',async e=>{
     case'savehow':if(saveNote())LS('ug_save','seen');render();saveSheet();break;
     case'savedismiss':LS('ug_save','done');render();notePanel();break;
     case'saved':saveDone('Great! Open it from your home screen next time');break;
+    case'photo':photoSheet();break;
+    case'usephoto':t.disabled=true;await savePhoto();t.disabled=false;break;
+    case'photolater':LS('ug_photo_later',Date.now());render();break;
     case'bell':notePanel();break;
     case'readall':{if(saveNote())LS('ug_save','seen');const list=notes(),ids=list.filter(n=>!n.read_at).map(n=>n.id),now=new Date().toISOString();list.forEach(n=>n.read_at=n.read_at||now);notePanel();render();if(ids.length)await sb.from('notifications').update({read_at:now}).in('id',ids);break}
     case'allow':if('Notification' in window)Notification.requestPermission().then(()=>render());break;
@@ -796,10 +852,7 @@ document.addEventListener('change',async e=>{
   if(t.name==='type'&&t.form?.id==='uf'){const o=$('#okapps');if(o)o.hidden=R.STAFF.includes(t.value)}
   if(t.id==='acl'){S.accLoc=t.value;render()}
   if(t.dataset.atype){patchApps(S.apps.filter(a=>R.key(a.id)===t.dataset.atype).map(a=>[a.id,{access_type:t.value}]));toast('Saved')}
-  if(t.id==='photo'&&t.files[0]){try{const blob=await resizePhoto(t.files[0]),path=`${S.me.id}/avatar.jpg`;
-    const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;
-    const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
-    const {error}=await sb.from('profiles').update({photo_url:url}).eq('id',S.me.id);if(error)throw error;S.me.photo_url=url;render();toast('Photo updated in every app')}catch(err){fail(err,'Photo not saved')}}
+  if(t.id==='photo'&&t.files[0]){try{S.newPhoto=await resizePhoto(t.files[0]);photoSheet(URL.createObjectURL(S.newPhoto))}catch(err){fail(err,'Photo not added')}return}
   if(t.dataset.appl){const a=A(t.dataset.appl),l=new Set(a.locations);t.checked?l.add(t.value):l.delete(t.value);if(!l.size){t.checked=true;return toast('An app needs at least one gym')}patchApp(a.id,{locations:LOCS.filter(x=>l.has(x))})}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});

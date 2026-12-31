@@ -330,7 +330,7 @@ document.addEventListener('change',async e=>{
     if(S.draft)URL.revokeObjectURL(S.draft.preview);S.draft={file:f,type,preview:URL.createObjectURL(f)};render();$('#txt')?.focus()}
   if(t.id==='photo'&&t.files[0]){try{const blob=await resizePhoto(t.files[0]),path=`${S.me.id}/avatar.jpg`;
     const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;
-    const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+    const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl.replace(/^(?!data:|blob:).*/,m=>m+'?v='+Date.now());
     const {error}=await sb.from('profiles').update({photo_url:url}).eq('id',S.me.id);if(error)throw error;
     S.me.photo_url=url;render();toast('Photo updated in every app')}catch(err){fail(err,'Photo not saved')}}
 });

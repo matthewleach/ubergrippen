@@ -18,6 +18,7 @@
   var DB;
   function load() {
     try { DB = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { DB = null; }
+    if (DB && DB.s && DB.s.public && DB.s.public.profiles) DB.s.public.profiles.forEach(function (p) { if (/^blob:/.test(p.photo_url || '')) p.photo_url = null; });   // photos from before they were kept properly
     if (DB && DB.v === 6) {   // Dec 31: new app names and Coming soon list, keeping everything else saved in this browser
       var fresh = window.UGDEMO_SEED().s.public.apps;
       T('public', 'apps').forEach(function (a) { var f = fresh.find(function (x) { return x.id === a.id; }); if (f) { a.name = f.name; a.coming_soon = f.coming_soon; } });
@@ -55,8 +56,19 @@
       DB.s.public.app_access = T('public', 'app_access').filter(function (r) { return r.app_key !== 'juggerknot' || r.updated_by || fam.indexOf(r.user_id) >= 0; });
       DB.v = 13; save();
     }
-    if (!DB || DB.v !== 13) {
-      DB = window.UGDEMO_SEED(); DB.v = 13;
+    if (DB && DB.v === 13) {   // Dec 31: Matthew Stone is an admin, keeping everything else (and his account, if he'd already made one here)
+      var ME = 'matt@ugclimbing.com', fresh14 = window.UGDEMO_SEED(), byMe = function (x) { return String(x.email || '').toLowerCase() === ME; };
+      var mu = DB.users.find(byMe), mp = T('public', 'profiles').find(byMe);
+      if (mu && mp) { mu.name = mp.name = 'Matthew Stone'; mu.type = mp.type = 'Admin'; mu.disabled = false; }
+      else { DB.users.push(fresh14.users.find(byMe)); T('public', 'profiles').push(fresh14.s.public.profiles.find(byMe)); }
+      ['camp', 'camp_den'].forEach(function (sc) { var st = T(sc, 'camp_staff'), row = st.find(byMe); if (row) row.role = 'admin'; else st.push({ email: ME, name: 'Matthew Stone', role: 'admin', phone: '' }); });
+      var mid = DB.users.find(byMe).id;
+      ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { var ad = T(sc, 'admins'), row = ad.find(function (x) { return x.user_id === mid; }); if (row) row.owner = true; else ad.push({ user_id: mid, created_at: now(), owner: true }); });
+      var sp = T('setting', 'profiles').find(function (x) { return x.id === mid; }); if (sp) { sp.role = 'admin'; sp.disabled = false; } else T('setting', 'profiles').push({ id: mid, role: 'admin', disabled: false });
+      DB.v = 14; save();
+    }
+    if (!DB || DB.v !== 14) {
+      DB = window.UGDEMO_SEED(); DB.v = 14;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
@@ -590,7 +602,10 @@
     cli.functions = { invoke: function () { return ok({ ok: true, demo: true }); } };
     cli.storage = { from: function (bucket) {
       return {
-        upload: function (path, file) { try { media[bucket + '/' + path] = URL.createObjectURL(file); } catch (e) {} return ok({ path: path }); },
+        upload: function (path, file) {
+          // Profile photos are small: keep them in the browser's saved data so they show in every app and after a reload
+          if (bucket === 'avatars' && file && file.size < 200000) return new Promise(function (res) { var fr = new FileReader(); fr.onload = function () { media[bucket + '/' + path] = fr.result; res({ data: { path: path }, error: null }); }; fr.onerror = function () { res({ data: null, error: err('Could not read the photo') }); }; fr.readAsDataURL(file); });
+          try { media[bucket + '/' + path] = URL.createObjectURL(file); } catch (e) {} return ok({ path: path }); },
         getPublicUrl: function (path) { var u = media[bucket + '/' + path] || (DB.media && DB.media[bucket + '/' + path]) || ''; return { data: { publicUrl: u } }; },
         createSignedUrl: function (path) { return ok({ signedUrl: media[bucket + '/' + path] || (DB.media && DB.media[bucket + '/' + path]) || '' }); },
         createSignedUrls: function (paths) { return ok(paths.map(function (p) { return { path: p, signedUrl: media[bucket + '/' + p] || (DB.media && DB.media[bucket + '/' + p]) || '', error: null }; })); },
