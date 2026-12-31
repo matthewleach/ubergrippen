@@ -67,6 +67,8 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - **League and Mile High end date:** Access → the app → **End date**. Leave it empty to stay open, or set, change or remove a date any time.
 - **Categories:** everyone who joins is a **Climber** (this replaces Member) with the free apps. Paid apps turn on by themselves if staff already added that email under Access → **Add people by email**, or can be turned on later. Parent, Staff, Setter, Manager and Admin are only set by an Admin or Manager.
 - **Contact info** is for signing in and account help. It's hidden from other climbers unless a person shows their email or phone under Profile → **Contact info and privacy**; then it appears on their card in Crag Chat. Staff lists cover hidden details until you open Edit. For the live site, also run `live-setup/27-contact-privacy.sql`.
+- **Staying signed in:** people stay signed in on each device until they sign out there. Signing out on one device leaves the others alone; Profile also has **Sign out on all my devices**. On the live project, keep Supabase → Authentication → **Sessions** at no time limit and no inactivity timeout.
+- **Saving to a phone:** after signing in on a phone, people are asked to save the app to their home screen. It isn't asked inside the saved app.
 - **Notifications** are on for every active app unless someone turns that app off in their Profile. Coming soon apps, and apps a person can't use, don't show any.
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.

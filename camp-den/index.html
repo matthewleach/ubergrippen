@@ -777,7 +777,7 @@ function renderAdmin() {
   $("#app").innerHTML = `<div id="pane"></div>`;
   document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { closeSheet(); A.tab = b.dataset.tab; A.editing = null; renderAdmin(); window.scrollTo(0, 0); }));
   document.querySelectorAll("[data-year]").forEach((sel) => (sel.onchange = (e) => { closeSheet(); setYear(e.target.value); renderAdmin(); }));
-  document.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = async () => { closeSheet(); clearInterval(A.timer); await sb.auth.signOut(); renderLogin(); }));
+  document.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = async () => { closeSheet(); clearInterval(A.timer); await sb.auth.signOut({scope:'local'}); renderLogin(); }));
   ({ today: paneToday, campers: paneCampers, docs: paneDocs, weeks: paneWeeks, staff: paneStaff, qr: paneQR })[A.tab]();
 }
 

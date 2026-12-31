@@ -261,6 +261,24 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 @media(min-width:700px){.hband{padding-top:44px;padding-bottom:40px}.hbody{padding:30px 24px 44px}.hm .applinks,.hm .picks{grid-template-columns:repeat(2,minmax(0,1fr))}.hm .picks h3{grid-column:1/-1}
 .homeacts{display:flex;flex-wrap:wrap;margin-top:12px;gap:12px}.homeacts [data-act=edit]{display:none}.hm .btn.big{width:auto;min-width:240px;justify-self:start}}
 @media(min-width:1050px){.hm .applinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* ---------- Sign in ---------- */
+.login.si{position:relative;overflow:hidden;align-items:center;justify-content:center;gap:26px;padding:calc(env(safe-area-inset-top) + 28px) 16px calc(env(safe-area-inset-bottom) + 28px);background:linear-gradient(180deg,#005d75,#00536a)}
+.sitopo{position:absolute;width:min(420px,78%);height:210px;color:#2f9bb5;opacity:.75;pointer-events:none}.sitopo svg{width:100%;height:100%}
+.sitopo.t1{top:0;left:0;transform:scaleX(-1);-webkit-mask-image:linear-gradient(230deg,#000 35%,transparent 75%);mask-image:linear-gradient(230deg,#000 35%,transparent 75%)}
+.sitopo.t2{bottom:0;right:0;transform:scaleY(-1);-webkit-mask-image:linear-gradient(230deg,#000 35%,transparent 75%);mask-image:linear-gradient(230deg,#000 35%,transparent 75%)}
+.sihero{position:relative}.sihero img{display:block;width:min(290px,72vw);height:auto}
+.login.si .lcard{position:relative;width:min(440px,100%);border-radius:24px;padding:28px 22px;gap:20px;box-shadow:0 14px 36px rgba(0,30,42,.35)}
+.login.si .lcard h1{font-size:32px;letter-spacing:-.02em}.sisub{margin:6px 0 0;color:light-dark(#4a4e53,#b9bdc2);font-size:17px}
+.login.si .l{font-size:16px;gap:8px}
+.sipw{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}.sipw .sif{grid-column:1/-1}.login.si .sipw .link{color:light-dark(#b9530f,#f08a3c);font-weight:600;font-size:15px;padding:6px 0}
+.sif{position:relative;display:block}.sif>.nvi{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:24px;height:24px;color:light-dark(#00536a,#6cc3d8);pointer-events:none}
+.login.si .sif .in{width:100%;min-height:56px;padding-left:50px;background:var(--card);border:1.5px solid light-dark(#76939b,#5b7078)}.login.si .sif.pw .in{padding-right:56px}
+.login.si .sif .in:focus{border-color:light-dark(#00536a,#6cc3d8);box-shadow:0 0 0 3px rgba(47,155,181,.28)}
+.pweye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;border:0;background:none;color:light-dark(#00536a,#6cc3d8)}.pweye .nvi{width:26px;height:26px}.pweye:not([aria-pressed=true]) .slash{display:none}
+.login.si .btn.p{background:#c95f14;border-color:#c95f14;color:#fff;font-weight:700;font-size:18px;min-height:56px}
+.sinew{display:grid;gap:12px;text-align:center;border-top:1px solid var(--line);padding-top:20px}.sinew b{font-size:17px}.sinew .btn{border:1.5px solid light-dark(#00536a,#6cc3d8);color:light-dark(#00536a,#8fd3e4);background:none;font-weight:700}
+/* ---------- Save to phone ---------- */
+.savehd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.savehd img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}#savesheet .btn{width:100%;min-height:52px}#savesheet .ikey .nvi{width:17px;height:17px;vertical-align:-3px}
 /* admins: keep the DEMO button off the logo */
 @media(max-width:760px){body:has(.hh) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
 </style>
@@ -300,7 +318,7 @@ coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.6-.3 4.4 1.2 4.9 4.1"/></svg>',peak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 6 2.5-4L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></svg>',tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>',bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
 grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
 const nv=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const NV={lock:nv('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),key:nv('<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2 2"/>'),pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
+const NV={mail:nv('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/>'),eye:nv('<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/><path class="slash" d="M4 4l16 16"/>'),share:nv('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),lock:nv('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),key:nv('<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2 2"/>'),pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
 edit:nv('<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>'),
 done:nv('<path d="M4 12.5l5.5 5.5L20 6.5"/>'),prof:nv('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.9-6.5 8-6.5s7.2 2.3 8 6.5"/>'),
 manage:nv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
@@ -315,7 +333,12 @@ const S={session:null,me:null,apps:[],pins:null,notes:[],roles:{},view:'dash',lo
 let channel=null,installEvt=null;
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if($('#savesheet'))saveSheet()});
+addEventListener('appinstalled',()=>{installEvt=null;try{localStorage.setItem('ug_installed','1');localStorage.removeItem('ug_ask_install')}catch(e){}if($('#savesheet'))close()});
+// Ask the browser to keep this device's sign-in rather than clear it when space runs low
+if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+// Opened without a connection: finish loading when it's back, still signed in
+addEventListener('online',()=>{if(S.session&&!S.me)load()});
 
 function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
 function modal(h){$('#layer').innerHTML=`<div class="scrim" data-close><div class="modal" role="dialog" aria-modal="true">${h}</div></div>`;const f=$('#layer input:not([type=radio]):not([type=checkbox]),#layer select');f&&f.focus()}
@@ -412,7 +435,7 @@ async function load(){
   if(qp.get('view')==='access'&&canAccess()){S.manage=true;S.view='access';S.acApp=R.key(qp.get('app')||'');loadPeople()}
   if(qp.get('view')==='prof'){S.manage=true;S.view='prof'}
   if(location.search)history.replaceState(null,'',location.pathname);
-  render();
+  render();maybeAskInstall();
   loadRoles();
   if(!channel){channel=sb.channel('ug-bell').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${uid}`},({new:n})=>{S.notes.unshift(n);render()}).subscribe()}
 }
@@ -434,7 +457,10 @@ async function loadRoles(){
 const roleOf=a=>S.roles[a.id]||(BUILTIN.includes(a.id)?'':(isAdmin()?'Admin':['Manager','Setter','Staff'].includes(S.me.type)?'Staff':'Climber'));
 
 // ---------- Views ----------
+// The phone's status bar matches the teal sign-in page
+const themeMetas=[...document.querySelectorAll('meta[name=theme-color]')].map(m=>[m,m.content]);
 function render(){
+  themeMetas.forEach(([m,c])=>{m.content=!S.session&&!S.recovery?'#00536a':c});
   if(S.recovery)return $('#app').innerHTML=pwScreen('Choose a new password','Type a new password for your Übergrippen account.');
   if(!S.session)return $('#app').innerHTML=loginView();
   if(!S.me)return $('#app').innerHTML=`<div class="login">${LHERO}<div class="lcard">${BRAND}<h1>Setting up your account…</h1><p class="sm mut" style="margin:0">If this doesn't go away, sign out and back in.</p><button class="btn" data-act="out">Sign out</button></div></div>`;
@@ -452,11 +478,24 @@ function render(){
 const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
 const pwScreen=(h,p)=>`<div class="login">${LHERO}<form class="lcard" id="cpf" data-forced="1" novalidate>${BRAND}<h1>${h}</h1><p class="sm" style="margin:0">${p}</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
 function loginView(){
-  return `<div class="login">${LHERO}<form class="lcard" id="lf" novalidate>${BRAND}<h1>Sign in</h1>
-  <label class="l">Email<input class="in" name="email" type="email" autocomplete="username" required></label>
-  <label class="l">Password<span class="pw"><input class="in" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwshow" aria-label="Show password">Show</button></span></label>
-  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in</button><button type="button" class="link lfor" data-act="forgot">Forgot password?</button>
-  <div class="lnew"><b>New here?</b><span>Join as a climber. It’s free.</span><button type="button" class="btn" data-act="signup">Create an account</button></div></form></div>`;
+  return `<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div><form class="lcard" id="lf" novalidate><div><h1>Welcome back!</h1><p class="sisub">One login for all your ÜG apps.</p></div>
+  <label class="l">Email<span class="sif">${NV.mail}<input class="in" name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="username" required></span></label>
+  <div class="sipw"><label class="l" for="lpw">Password</label><button type="button" class="link" data-act="forgot">Forgot password?</button>
+  <span class="sif pw">${NV.lock}<input class="in" id="lpw" name="password" type="password" autocomplete="current-password" required><button type="button" class="pweye" aria-label="Show password" aria-pressed="false">${NV.eye}</button></span></div>
+  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in <span aria-hidden="true">→</span></button>
+  <div class="sinew"><b>New to Übergrippen?</b><button type="button" class="btn" data-act="signup">Create a free account</button></div></form></div>`;
+}
+// ---------- Save the app to the phone ----------
+// Asked after signing in on a phone (not in the saved app). Android can save with one tap; iPhones only allow it from the Share menu.
+const isPhone=isIOS||/Android/i.test(UA),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const askInstallNext=()=>{if(isPhone&&!standalone()&&!LS('ug_installed'))LS('ug_ask_install','1')};
+function maybeAskInstall(){if(!LS('ug_ask_install')||!S.me||S.onboard||S.me.must_change_password||S.recovery||standalone())return;LS('ug_ask_install',null);saveSheet()}
+function saveSheet(){
+  const steps=isIOS?['Tap <b>Share</b> <span class="ikey">'+NV.share+'</span> in your browser. If you don’t see it, tap <b>•••</b> first.','Choose <b>Add to Home Screen</b>','Tap <b>Add</b>']:['Tap the <span class="ikey">&#8942;</span> menu in your browser','Choose <b>Install app</b> or <b>Add to Home screen</b>'];
+  $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet" id="savesheet" role="dialog" aria-modal="true" aria-label="Save the app to your phone"><div class="grab"></div>
+  <div class="savehd"><img src="setting/icon-192.png" alt=""><div><h2>Save the app to your phone?</h2><p class="mut" style="margin:4px 0 0">Open it with one tap, like any other app.</p></div></div>
+  ${installEvt?'<button class="btn p" data-act="install">Save to my phone</button>':`<ol class="isteps">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>${isIOS?'<p class="sm mut" style="margin:0">The first time you open the saved app, it may ask you to sign in once more.</p>':''}`}
+  <button class="btn" data-close>Not now</button></div></div>`;
 }
 const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
 // The app list below is now everyone's main dashboard; the tabbed screens open from its "Accounts, apps & profile" / "My profile" button.
@@ -609,9 +648,9 @@ function profView(){
   ${activeApps().map(a=>{const on=notesOn(a);return `<div class="perm nt1">${icon(a)}<b>${title(a,true)}</b><button class="btn s ${on?'on':''}" data-ntog="${esc(a.id)}" aria-pressed="${on}" aria-label="${esc(a.name)} notifications">${on?'On':'Off'}</button></div>`}).join('')}
   <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
   <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
-  <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap. It stays signed in.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
+  <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
   <div class="card"><h2>Your apps and access</h2>${access}</div>
-  <div class="acts"><button class="btn d" data-act="out">Sign out</button></div></main>`;
+  <div class="acts" style="flex-wrap:wrap"><button class="btn d" data-act="out">Sign out</button><button class="btn" data-act="outall">Sign out on all my devices</button></div><p class="sm mut" style="margin:0">You stay signed in on this device until you sign out.</p></main>`;
 }
 function notePanel(){
   $('#layer').innerHTML=`<div class="scrim clear" data-close><div class="npanel" role="dialog" aria-label="Notifications"><div class="nhd"><h2>Notifications</h2>${unread()?'<button class="link" data-act="readall">Mark all read</button>':''}</div>
@@ -729,7 +768,7 @@ document.addEventListener('click',async e=>{
     case'myprof':S.manage=true;S.view='prof';S.edit=false;render();scrollTo(0,0);break;
     case'soonedit':S.manage=true;S.view='apps';S.edit=false;render();scrollTo(0,0);break;
     case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':canAccess()?'access':'prof';if(S.view!=='prof')loadPeople();render();break;
-    case'out':await sb.auth.signOut();S.recovery=false;S.manage=false;break;
+    case'out':case'outall':await sb.auth.signOut({scope:d.act==='outall'?'global':'local'});LS('ug_ask_install',null);S.recovery=false;S.manage=false;break;
   }
 });
 document.addEventListener('change',async e=>{
@@ -751,12 +790,12 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cragm'))cragO
 document.addEventListener('focusin',e=>{if(!e.target.closest('.cragm'))cragOpen(false)});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),err=(id,m)=>{const x=$('#'+id);if(x)x.textContent=m};
-  if(f.id==='lf'){S.pwTry=digits(fd.get('password'))===String(fd.get('password')||'')?digits(fd.get('password')):'';const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}
-  if(f.id==='sf'){const pw=String(fd.get('password')||'');if(!g('name')||!g('email'))return err('serr','Name and email are required.');if(pw.length<8)return err('serr','Password needs 8 or more characters.');
+  if(f.id==='lf'){askInstallNext();S.pwTry=digits(fd.get('password'))===String(fd.get('password')||'')?digits(fd.get('password')):'';const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)LS('ug_ask_install',null),err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}
+  if(f.id==='sf'){const pw=String(fd.get('password')||'');if(!g('name')||!g('email'))return err('serr','Name and email are required.');if(pw.length<8)return err('serr','Password needs 8 or more characters.');askInstallNext();
     try{localStorage.setItem('ug_onboard','1')}catch(e){}
     const {data,error}=await sb.auth.signUp({email:g('email').toLowerCase(),password:pw,options:{data:{name:g('name'),display_name:g('name'),phone:g('phone'),home_gym:g('home_gym'),home_loc:g('home_gym')==='Denver'?'D':'C',type:'Climber'},emailRedirectTo:new URL('./',location.href).href}});
     if(error){try{localStorage.removeItem('ug_onboard')}catch(e){}return err('serr',error.message)}close();if(!data.session)toast('Check your email to confirm your account');return}
-  if(f.id==='obf'){const ids=fd.getAll('app').map(String);if(!ids.length)return err('oberr','Pick at least one app to start. You can change it any time.');try{localStorage.removeItem('ug_onboard')}catch(e){}S.onboard=false;S.view='dash';S.edit=false;await savePins(ids);toast("You're all set!");return}
+  if(f.id==='obf'){const ids=fd.getAll('app').map(String);if(!ids.length)return err('oberr','Pick at least one app to start. You can change it any time.');try{localStorage.removeItem('ug_onboard')}catch(e){}S.onboard=false;S.view='dash';S.edit=false;await savePins(ids);toast("You're all set!");maybeAskInstall();return}
   if(f.id==='ff'){const {error}=await sb.auth.resetPasswordForEmail(g('email'),{redirectTo:new URL('./',location.href).href});if(error)return err('ferr',error.message);close();toast('If that email has an account, a reset link is on its way');return}
   if(f.id==='cpf'){const a=String(fd.get('pw1')||''),b=String(fd.get('pw2')||'');if(a.length<8)return err('cperr','Password needs 8 or more characters.');if(a!==b)return err('cperr',"The two passwords don't match.");if(S.me&&a===digits(S.me.phone)&&a.length===10)return err('cperr','Please don’t use your phone number as your password.');
     const {error}=await sb.auth.updateUser({password:a});if(error)return err('cperr',error.message);
@@ -798,6 +837,7 @@ document.addEventListener('submit',async e=>{
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.pwshow');if(!b)return;e.preventDefault();const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-label',show?'Hide password':'Show password')});
+document.addEventListener('click',e=>{const b=e.target.closest('.pweye');if(!b)return;e.preventDefault();const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.setAttribute('aria-label',show?'Hide password':'Show password')});
 </script>
 </body>
 </html>

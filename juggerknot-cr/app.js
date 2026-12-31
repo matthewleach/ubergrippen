@@ -253,7 +253,7 @@ function renderNav() {
     state.isAdmin ? link('#/admin', 'Admin') : '',
     state.session ? '<button id="logout">Log out</button>' : '',
   ].join('');
-  qs('#logout')?.addEventListener('click', async () => { await sb.auth.signOut(); go('#/'); });
+  qs('#logout')?.addEventListener('click', async () => { await sb.auth.signOut({scope:'local'}); go('#/'); });
 }
 
 // ---------------------------------------------------------------------------
