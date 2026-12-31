@@ -42,7 +42,7 @@ update public.apps set name = 'Jüggerknots' where id in ('juggerknot-cr', 'jugg
 update public.apps set name = 'ÜG Route Setting' where id = 'setting';
 update public.apps set coming_soon = id not in ('juggerknot-cr', 'juggerknot-den', 'setting');
 update public.apps set name = 'CampGrippen' where id in ('camp', 'camp-den');
-update public.apps a set sort = v.sort from (values ('league',40),('climbcoach',50),('mile-high',60),('crag-chat',70),('camp',80),('camp-den',81),('ai-ideas',90)) as v(id, sort) where a.id = v.id;
+update public.apps a set sort = v.sort from (values ('setting',10),('league',40),('climbcoach',50),('mile-high',60),('crag-chat',70),('juggerknot-cr',74),('juggerknot-den',75),('camp',80),('camp-den',81),('ai-ideas',90)) as v(id, sort) where a.id = v.id;
 ```
 
 **Admins control the Coming soon list:** My Apps → **Edit this list** (next to Coming soon). Move apps up or down, hide or show them, or mark one ready. On the live site this changes it for everyone; in the demo it only changes that browser.

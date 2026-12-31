@@ -358,11 +358,11 @@ function loginView(){
 }
 const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
 // The app list below is now everyone's main dashboard; the tabbed screens open from its "Accounts, apps & profile" / "My profile" button.
-// Each person's own list, in their saved order (dashboard_pins). Before they save one: all their apps, home gym first.
+// Each person's own list, in their saved order (dashboard_pins). Before they save one: all their apps in the default order (apps.sort), home crag first.
 // Coming soon apps are never in it; they always sit at the bottom.
 function homeApps(){
   const home=S.me.home_gym||'Castle Rock',v=visible().filter(a=>!a.coming_soon);
-  return S.pins?S.pins.map(A).filter(a=>a&&v.includes(a)):v.sort((a,b)=>(a.locations.length-b.locations.length)||(b.locations.includes(home)-a.locations.includes(home))||(a.sort-b.sort));
+  return S.pins?S.pins.map(A).filter(a=>a&&v.includes(a)):v.sort((a,b)=>(b.locations.includes(home)-a.locations.includes(home))||(a.sort-b.sort));
 }
 function previewView(){
   const L=isAdmin()?curLoc():(S.me.home_gym||'Castle Rock'),here=a=>a.locations.includes(L),ed=S.edit;
@@ -523,8 +523,8 @@ document.addEventListener('click',async e=>{
   if(d.smv||d.shide||d.sready){const rows=soonRows();
     if(d.shide){const g=rows[+d.shide],off=g.every(x=>x.hidden);return patchApps(g.map(a=>[a.id,{hidden:!off}]))}
     if(d.sready){const g=rows[+d.sready];if(!confirm(`Mark ${g[0].name} ready? ${g.every(x=>x.hidden)?'It stays hidden from everyone but Admins until you show it.':'Members will be able to open it.'}`))return;return patchApps(g.map(a=>[a.id,{coming_soon:false}]))}
-    const i=+d.smv,j=i+ +d.dir;[rows[i],rows[j]]=[rows[j],rows[i]];
-    const base=Math.min(...rows.flat().map(a=>a.sort)),up=[];rows.forEach((g,k)=>g.forEach((a,n)=>{const sort=base+k*10+n;if(a.sort!==sort)up.push([a.id,{sort}])}));
+    const i=+d.smv,j=i+ +d.dir,slots=rows.map(g=>g[0].sort);[rows[i],rows[j]]=[rows[j],rows[i]];
+    const up=[];rows.forEach((g,k)=>g.forEach((a,n)=>{const sort=slots[k]+n;if(a.sort!==sort)up.push([a.id,{sort}])}));
     const id=rows[j][0].id;patchApps(up);const row=document.querySelector(`[data-soonrow="${id}"]`),b=row&&(row.querySelector(`[data-dir="${d.dir}"]:not([disabled])`)||row.querySelector('[data-smv]:not([disabled])'));if(b)b.focus();return}
   if(d.toggle){const a=A(d.toggle);patchApp(a.id,{hidden:!a.hidden});return}
   if(d.soontoggle){const a=A(d.soontoggle);patchApp(a.id,{coming_soon:!a.coming_soon});return}

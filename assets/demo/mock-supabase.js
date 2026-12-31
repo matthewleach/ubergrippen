@@ -27,8 +27,13 @@
       T('public', 'apps').forEach(function (a) { var f = now8.find(function (x) { return x.id === a.id; }); if (f) { a.name = f.name; a.sort = f.sort; } });
       DB.v = 8; save();
     }
-    if (!DB || DB.v !== 8) {
-      DB = window.UGDEMO_SEED(); DB.v = 8;
+    if (DB && DB.v === 8) {   // Dec 31: ÜG Route Setting first, Jüggerknots just above CampGrippen; an admin's own Coming soon order stays
+      var now9 = window.UGDEMO_SEED().s.public.apps;
+      T('public', 'apps').forEach(function (a) { if (/^(setting|juggerknot)/.test(a.id)) a.sort = now9.find(function (x) { return x.id === a.id; }).sort; });
+      DB.v = 9; save();
+    }
+    if (!DB || DB.v !== 9) {
+      DB = window.UGDEMO_SEED(); DB.v = 9;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }

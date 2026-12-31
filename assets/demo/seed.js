@@ -27,9 +27,9 @@ window.UGDEMO_SEED = function () {
 
   // ---- dashboard apps ----
   var apps = [
-    ['juggerknot-cr', 'Jüggerknots', 'Youth comp signup, scores and leaderboards', 'juggerknot-cr/', ['Castle Rock'], '#c93c1a', 'trophy', 10],
-    ['juggerknot-den', 'Jüggerknots', 'Youth comp signup, scores and school rankings', 'juggerknot-den/', ['Denver'], '#c93c1a', 'trophy', 20],
-    ['setting', 'ÜG Route Setting', 'Routes, grades, walls and route reports', 'setting/', ['Castle Rock', 'Denver'], '#b3403c', 'hold', 30],
+    ['juggerknot-cr', 'Jüggerknots', 'Youth comp signup, scores and leaderboards', 'juggerknot-cr/', ['Castle Rock'], '#c93c1a', 'trophy', 74],
+    ['juggerknot-den', 'Jüggerknots', 'Youth comp signup, scores and school rankings', 'juggerknot-den/', ['Denver'], '#c93c1a', 'trophy', 75],
+    ['setting', 'ÜG Route Setting', 'Routes, grades, walls and route reports', 'setting/', ['Castle Rock', 'Denver'], '#b3403c', 'hold', 10],
     ['camp', 'CampGrippen', 'Camp check-in and check-out by week', 'camp-cr/', ['Castle Rock'], '#2f7d5b', 'tent', 80],
     ['camp-den', 'CampGrippen', 'Camp check-in and check-out by week', 'camp-den/', ['Denver'], '#2f7d5b', 'tent', 81],
     ['crag-chat', 'Crag Chat', 'Talk with members and find climbing partners. Photos and videos clear after 7 days', 'crag-chat-cr/', ['Castle Rock', 'Denver'], '#e3ad2f', 'chat', 70],
