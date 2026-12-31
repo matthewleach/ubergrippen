@@ -16,7 +16,8 @@ window.UGDEMO_SEED = function () {
     ['member', 'Mel Member', 'member@ug.demo', '3035550155', 'Denver', 'Climber'],
     ['m2', 'Jordan Rivers', 'jordan@ug.demo', '3035550166', 'Castle Rock', 'Climber'],
     ['m3', 'Riley Stone', 'riley@ug.demo', '3035550177', 'Denver', 'Climber'],
-    ['matt', 'Matthew Stone', 'matt@ugclimbing.com', '', 'Castle Rock', 'Admin']
+    ['matt', 'Matthew Stone', 'matt@ugclimbing.com', '', 'Castle Rock', 'Admin'],
+    ['adam', 'Adam Thielk', 'adam@ugclimbing.com', '', 'Castle Rock', 'Admin']
   ];
   var U = {}, users = [], profiles = [];
   people.forEach(function (p, i) {
@@ -109,7 +110,7 @@ window.UGDEMO_SEED = function () {
       camp_weeks: [wk, wk2], camp_campers: campers, camp_enrollments: enr, camp_checkins: checks,
       camp_contacts: [{ phone: '3035550144', name: 'Pat Parent' }],
       camp_doc_types: [{ key: 'waiver', name: 'Waiver', short: 'W', url: '', required: true, sort: 1 }, { key: 'medical', name: 'Medical form', short: 'M', url: '', required: true, sort: 2 }],
-      camp_staff: [{ email: 'admin@ug.demo', name: 'Adam Admin', role: 'admin', phone: '3035550100' }, { email: 'matt@ugclimbing.com', name: 'Matthew Stone', role: 'admin', phone: '' }, { email: 'staff@ug.demo', name: 'Fiona Front Desk', role: 'staff', phone: staffPh },
+      camp_staff: [{ email: 'admin@ug.demo', name: 'Adam Admin', role: 'admin', phone: '3035550100' }, { email: 'matt@ugclimbing.com', name: 'Matthew Stone', role: 'admin', phone: '' }, { email: 'adam@ugclimbing.com', name: 'Adam Thielk', role: 'admin', phone: '' }, { email: 'staff@ug.demo', name: 'Fiona Front Desk', role: 'staff', phone: staffPh },
                    { email: 'manager@ug.demo', name: 'Maya Manager', role: 'admin', phone: '3035550111' }]
     };
   }
@@ -150,7 +151,7 @@ window.UGDEMO_SEED = function () {
       });
     });
     return { seasons: [season], events: events, season_grades: grades, season_climbs: climbs, schools: sch, climbers: climbers, scores: scores,
-      admins: [{ user_id: U.admin, created_at: iso(now - 90 * day), owner: true }, { user_id: U.matt, created_at: iso(now - 90 * day), owner: true }, { user_id: U.manager, created_at: iso(now - 90 * day), owner: false }] };
+      admins: [{ user_id: U.admin, created_at: iso(now - 90 * day), owner: true }, { user_id: U.matt, created_at: iso(now - 90 * day), owner: true }, { user_id: U.adam, created_at: iso(now - 90 * day), owner: true }, { user_id: U.manager, created_at: iso(now - 90 * day), owner: false }] };
   }
   var jkCR = jk('cr', [['Castle View High', 'high'], ['Mesa Middle', 'middle'], ['Rock Ridge Elementary', 'elementary'], ['Douglas County High', 'high']]);
   var jkDen = jk('den', [['East High', 'high'], ['Merrill Middle', 'middle'], ['Steele Elementary', 'elementary'], ['South High', 'high']]);
@@ -161,7 +162,7 @@ window.UGDEMO_SEED = function () {
       'public': { profiles: profiles, apps: apps, app_type_roles: atr.map(function (x) { return { app_id: x[0], type: x[1], role: x[2] }; }), app_roles: [],
         dashboard_pins: [], app_access: access, access_invites: [], notifications: notes, chat_groups: groups, chat_messages: chat, chat_likes: likes, chat_going: going, chat_removed: [], ai_ideas: ideas },
       camp: campCR, camp_den: campDen, juggerknot_cr: jkCR, juggerknot_den: jkDen,
-      setting: { profiles: [['admin', 'admin'], ['matt', 'admin'], ['manager', 'head'], ['setter', 'setter'], ['staff', 'staff']].map(function (x) { return { id: U[x[0]], role: x[1], disabled: false }; }) }
+      setting: { profiles: [['admin', 'admin'], ['matt', 'admin'], ['adam', 'admin'], ['manager', 'head'], ['setter', 'setter'], ['staff', 'staff']].map(function (x) { return { id: U[x[0]], role: x[1], disabled: false }; }) }
     }
   };
 };

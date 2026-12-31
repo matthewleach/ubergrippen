@@ -57,14 +57,7 @@
       DB.v = 13; save();
     }
     if (DB && DB.v === 13) {   // Dec 31: Matthew Stone is an admin, keeping everything else (and his account, if he'd already made one here)
-      var ME = 'matt@ugclimbing.com', fresh14 = window.UGDEMO_SEED(), byMe = function (x) { return String(x.email || '').toLowerCase() === ME; };
-      var mu = DB.users.find(byMe), mp = T('public', 'profiles').find(byMe);
-      if (mu && mp) { mu.name = mp.name = 'Matthew Stone'; mu.type = mp.type = 'Admin'; mu.disabled = false; }
-      else { DB.users.push(fresh14.users.find(byMe)); T('public', 'profiles').push(fresh14.s.public.profiles.find(byMe)); }
-      ['camp', 'camp_den'].forEach(function (sc) { var st = T(sc, 'camp_staff'), row = st.find(byMe); if (row) row.role = 'admin'; else st.push({ email: ME, name: 'Matthew Stone', role: 'admin', phone: '' }); });
-      var mid = DB.users.find(byMe).id;
-      ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { var ad = T(sc, 'admins'), row = ad.find(function (x) { return x.user_id === mid; }); if (row) row.owner = true; else ad.push({ user_id: mid, created_at: now(), owner: true }); });
-      var sp = T('setting', 'profiles').find(function (x) { return x.id === mid; }); if (sp) { sp.role = 'admin'; sp.disabled = false; } else T('setting', 'profiles').push({ id: mid, role: 'admin', disabled: false });
+      makeAdmin('matt@ugclimbing.com', 'Matthew Stone');
       DB.v = 14; save();
     }
     if (DB && DB.v === 14) {   // Dec 31: every season and paid app has an end date, one per crag for Jüggerknots. People follow it unless they have their own
@@ -84,11 +77,26 @@
       }
       DB.v = 16; save();
     }
-    if (!DB || DB.v !== 16) {
-      DB = window.UGDEMO_SEED(); DB.v = 16;
+    if (DB && DB.v === 16) {   // Dec 31: Adam Thielk is an admin too
+      makeAdmin('adam@ugclimbing.com', 'Adam Thielk');
+      DB.v = 17; save();
+    }
+    if (!DB || DB.v !== 17) {
+      DB = window.UGDEMO_SEED(); DB.v = 17;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
+  }
+  // Makes one of the seed's admins an admin in every app, in a browser that already has demo data (keeps their account if they'd made one)
+  function makeAdmin(email, name) {
+    var fresh14 = window.UGDEMO_SEED(), byMe = function (x) { return String(x.email || '').toLowerCase() === email; };
+    var mu = DB.users.find(byMe), mp = T('public', 'profiles').find(byMe);
+    if (mu && mp) { mu.name = mp.name = name; mu.type = mp.type = 'Admin'; mu.disabled = false; }
+    else { DB.users.push(fresh14.users.find(byMe)); T('public', 'profiles').push(fresh14.s.public.profiles.find(byMe)); }
+    ['camp', 'camp_den'].forEach(function (sc) { var st = T(sc, 'camp_staff'), row = st.find(byMe); if (row) row.role = 'admin'; else st.push({ email: email, name: name, role: 'admin', phone: '' }); });
+    var mid = DB.users.find(byMe).id;
+    ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { var ad = T(sc, 'admins'), row = ad.find(function (x) { return x.user_id === mid; }); if (row) row.owner = true; else ad.push({ user_id: mid, created_at: now(), owner: true }); });
+    var sp = T('setting', 'profiles').find(function (x) { return x.id === mid; }); if (sp) { sp.role = 'admin'; sp.disabled = false; } else T('setting', 'profiles').push({ id: mid, role: 'admin', disabled: false });
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) { console.warn('demo: could not save', e); } }
   function T(schema, table) {
