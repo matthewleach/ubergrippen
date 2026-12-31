@@ -526,7 +526,9 @@ function loginView(){
 }
 // ---------- Save the app to the phone ----------
 // Asked after signing in on a phone (not in the saved app). Android can save with one tap; iPhones only allow it from the Share menu.
-const isPhone=isIOS||/Android/i.test(UA),DEV=isPhone?'phone':'computer',LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+// Phones and tablets, including ones set to show the desktop site (touch only, no mouse)
+const isPhone=isIOS||/Android/i.test(UA)||(navigator.maxTouchPoints>0&&matchMedia('(pointer:coarse) and (hover:none)').matches&&!/Windows|CrOS/.test(UA)),
+  DEV=!isPhone?'computer':isIOS&&!/iPhone|iPod/.test(UA)?'iPad':/Android/i.test(UA)&&!/Mobile/i.test(UA)?'tablet':'phone',LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const askInstallNext=()=>{if(isPhone&&!standalone()&&!LS('ug_installed'))LS('ug_ask_install','1')};
 // First sign-in on this phone: suggest saving, with the steps. If they didn't, a reminder waits in the bell from their next sign-in
 // (or next day, since people stay signed in) until they save the app or dismiss it. ug_save: asked:<day> → remind → seen → done
@@ -544,7 +546,7 @@ function saveSheet(){
   $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet" id="savesheet" role="dialog" aria-modal="true" aria-label="Save the app to your ${DEV}"><div class="grab"></div>
   <div class="savehd"><img src="setting/icon-192.png" alt=""><div><h2>Save the app to your ${DEV}?</h2><p class="mut" style="margin:4px 0 0">Open it with one ${isPhone?'tap':'click'}, like any other app.</p></div></div>
   ${installEvt?'<button class="btn p" data-act="install">Save to my ${DEV}</button>':`<${isPhone?'ol':'ul'} class="isteps">${steps.map(x=>`<li>${x}</li>`).join('')}</${isPhone?'ol':'ul'}>${isIOS?'<p class="sm mut" style="margin:0">The first time you open the saved app, it may ask you to sign in once more.</p>':''}`}
-  ${installEvt?'':'<button class="btn p" data-act="saved">I’ve added it</button>'}<button class="btn" data-close>Not now</button></div></div>`;
+  ${installEvt?'':'<button class="btn p" data-act="saved">I’ve added it</button>'}<button class="btn" data-close>Not now</button>${isPhone?'':'<button class="link" data-act="isheet">On a phone or tablet? See those steps</button>'}</div></div>`;
 }
 const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
 // The app list below is now everyone's main dashboard; the tabbed screens open from its "Accounts, apps & profile" / "My profile" button.
@@ -706,7 +708,7 @@ function profView(){
 }
 function notePanel(){
   $('#layer').innerHTML=`<div class="scrim clear" data-close><div class="npanel" role="dialog" aria-label="Notifications"><div class="nhd"><h2>Notifications</h2>${unread()?'<button class="link" data-act="readall">Mark all read</button>':''}</div>
-  ${saveNote()?`<div class="note snote${saveNote()==='remind'?' new':''}"><img class="ic" src="setting/icon-192.png" alt=""><span><span class="nap">My Apps</span><b>Save the app to your phone</b><span class="nb">It only takes a few taps, and then it opens like any other app.</span><span class="snb"><button class="btn s p" data-act="savehow">Show me how</button><button class="btn s" data-act="savedismiss">Dismiss</button></span></span></div>`:''}
+  ${saveNote()?`<div class="note snote${saveNote()==='remind'?' new':''}"><img class="ic" src="setting/icon-192.png" alt=""><span><span class="nap">My Apps</span><b>Save the app to your ${DEV}</b><span class="nb">It only takes a few taps, and then it opens like any other app.</span><span class="snb"><button class="btn s p" data-act="savehow">Show me how</button><button class="btn s" data-act="savedismiss">Dismiss</button></span></span></div>`:''}
   ${notes().length?notes().map(n=>{const a=A(n.app_id)||{name:'Übergrippen',color:'#62666b',icon:'grid',locations:[]};return `<button class="note${n.read_at?'':' new'}" data-note="${n.id}">${icon(a)}<span><span class="nap">${title(a)}</span><b>${esc(n.title)}</b><span class="nb">${esc(n.body||'')}</span><span class="nt">${ago(n.created_at)}</span></span></button>`}).join(''):saveNote()?'':'<p class="mut sm" style="margin:8px 4px">No notifications yet.</p>'}
   <p class="sm mut" style="margin:8px 4px 2px">Choose which apps notify you in Profile.</p></div></div>`;
 }
