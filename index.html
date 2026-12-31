@@ -526,7 +526,7 @@ function loginView(){
 }
 // ---------- Save the app to the phone ----------
 // Asked after signing in on a phone (not in the saved app). Android can save with one tap; iPhones only allow it from the Share menu.
-const isPhone=isIOS||/Android/i.test(UA),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const isPhone=isIOS||/Android/i.test(UA),DEV=isPhone?'phone':'computer',LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const askInstallNext=()=>{if(isPhone&&!standalone()&&!LS('ug_installed'))LS('ug_ask_install','1')};
 // First sign-in on this phone: suggest saving, with the steps. If they didn't, a reminder waits in the bell from their next sign-in
 // (or next day, since people stay signed in) until they save the app or dismiss it. ug_save: asked:<day> → remind → seen → done
@@ -540,10 +540,10 @@ function maybeAskInstall(){
 }
 const saveDone=msg=>{LS('ug_save','done');LS('ug_ask_install',null);close();render();toast(msg)};
 function saveSheet(){
-  const steps=isIOS?['Tap <b>Share</b> <span class="ikey">'+NV.share+'</span> in your browser. If you don’t see it, tap <b>•••</b> first.','Choose <b>Add to Home Screen</b>','Tap <b>Add</b>']:['Tap the <span class="ikey">&#8942;</span> menu in your browser','Choose <b>Install app</b> or <b>Add to Home screen</b>'];
-  $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet" id="savesheet" role="dialog" aria-modal="true" aria-label="Save the app to your phone"><div class="grab"></div>
-  <div class="savehd"><img src="setting/icon-192.png" alt=""><div><h2>Save the app to your phone?</h2><p class="mut" style="margin:4px 0 0">Open it with one tap, like any other app.</p></div></div>
-  ${installEvt?'<button class="btn p" data-act="install">Save to my phone</button>':`<ol class="isteps">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>${isIOS?'<p class="sm mut" style="margin:0">The first time you open the saved app, it may ask you to sign in once more.</p>':''}`}
+  const steps=!isPhone?['<b>Chrome or Edge:</b> click the install icon at the right end of the address bar','<b>Safari on a Mac:</b> choose <b>File</b>, then <b>Add to Dock</b>']:isIOS?['Tap <b>Share</b> <span class="ikey">'+NV.share+'</span> in your browser. If you don’t see it, tap <b>•••</b> first.','Choose <b>Add to Home Screen</b>','Tap <b>Add</b>']:['Tap the <span class="ikey">&#8942;</span> menu in your browser','Choose <b>Install app</b> or <b>Add to Home screen</b>'];
+  $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet" id="savesheet" role="dialog" aria-modal="true" aria-label="Save the app to your ${DEV}"><div class="grab"></div>
+  <div class="savehd"><img src="setting/icon-192.png" alt=""><div><h2>Save the app to your ${DEV}?</h2><p class="mut" style="margin:4px 0 0">Open it with one ${isPhone?'tap':'click'}, like any other app.</p></div></div>
+  ${installEvt?'<button class="btn p" data-act="install">Save to my ${DEV}</button>':`<${isPhone?'ol':'ul'} class="isteps">${steps.map(x=>`<li>${x}</li>`).join('')}</${isPhone?'ol':'ul'}>${isIOS?'<p class="sm mut" style="margin:0">The first time you open the saved app, it may ask you to sign in once more.</p>':''}`}
   ${installEvt?'':'<button class="btn p" data-act="saved">I’ve added it</button>'}<button class="btn" data-close>Not now</button></div></div>`;
 }
 const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
@@ -701,7 +701,7 @@ function profView(){
   ${activeApps().map(a=>{const on=notesOn(a);return `<div class="perm nt1">${icon(a)}<b>${title(a,true)}</b><button class="btn s ${on?'on':''}" data-ntog="${esc(a.id)}" aria-pressed="${on}" aria-label="${esc(a.name)} notifications">${on?'On':'Off'}</button></div>`}).join('')}
   <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
   <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
-  <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
+  <div class="phnudge">${NV.phoneadd}<div><b>${standalone()?'UG Apps is installed':'Install UG Apps'}</b><small>${standalone()?'You’re using the installed app.':'Get to your climbing apps with one '+(isPhone?'tap':'click')+', right from your '+(isPhone?'home screen.':'desktop.')}</small>${standalone()?'':'<button class="btn s p" data-act="isheet">Show me how</button>'}</div></div>
   <div class="pfout"><button class="btn t" data-act="out">Sign out</button><button class="btn t" data-act="outall">Sign out on all my devices</button></div><p class="sm mut" style="margin:0">You stay signed in on this device until you sign out.</p></main></div>`;
 }
 function notePanel(){
@@ -758,8 +758,8 @@ async function savePhoto(){
 // A friendly nudge on the home screen until there's a photo. Not now hides it for 30 days on this device.
 const nudge=(ic,h,t,btn,act,x,xl)=>`<div class="phnudge">${ic}<div><b>${h}</b><small>${t}</small><button class="btn s p" data-act="${act}">${btn}</button></div><button class="nx" data-act="${x}" aria-label="${xl}">${NV.x}</button></div>`;
 const photoNudge=()=>S.me.photo_url||S.edit||Date.now()-(+LS('ug_photo_later')||0)<30*864e5?'':nudge(NV.cam,'Add a photo of you','Put a face to your name! A clear shot helps your fellow climbers and our crew recognize you.','Add photo','photo','photolater','Remove the photo note');
-// Phones only, until they save the app or tap X (which also clears the reminder in the bell)
-const saveNudge=()=>!isPhone||standalone()||S.edit||LS('ug_installed')||LS('ug_save')==='done'?'':nudge(NV.phoneadd,'Add this app to your phone','Get to your climbing apps with one tap, right from your home screen.','Show me how','savehow','savenox','Remove the add to phone note');
+// Until they save the app or tap X (which also clears the reminder in the bell)
+const saveNudge=()=>standalone()||S.edit||LS('ug_installed')||LS('ug_save')==='done'?'':nudge(NV.phoneadd,`Add this app to your ${DEV}`,'Get to your climbing apps with one '+(isPhone?'tap':'click')+', right from your '+(isPhone?'home screen.':'desktop.'),'Show me how','savehow','savenox','Remove the install note');
 async function setShow(k,on){const key='show_'+k,was=S.me[key];S.me[key]=on;render();const {error}=await sb.from('profiles').update({[key]:on}).eq('id',S.me.id);if(error){S.me[key]=was;render();return fail(error,'Not saved')}toast(on?`Climbers can now see your ${k}`:`Your ${k} is hidden`)}
 const digits=x=>String(x||'').replace(/\D/g,'').slice(-10);
 // Jüggerknots families start with their phone number as their password, so showing the number would give the password away
