@@ -18,7 +18,7 @@
   var BRAND = { jk: '.topbar > .brand', setting: 'header .top > .brand', camp: 'header.top > .brand', chat: '#root header > .brand', ideas: 'header .top > .brand', league: '.top > .logo', coach: '.apphead > .brandlink', mile: '.topbar > .logo' }[app];
   var TOP = { jk: '.topbar', setting: 'header', camp: 'header.top', chat: '#root header', dash: '#app > header', ideas: 'header', league: '.top', mile: '.topbar' }[app];
   var BOTTOM = { jk: '#nav', setting: '#tabbar', camp: '#tabbar', chat: '#root .app > nav', dash: '#app > nav', league: '.nav', mile: '.bnav' }[app];
-  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg>';
 
   function addBack() {
     if (!BRAND || !showBack) return;
@@ -33,7 +33,7 @@
       a.className = 'ug-back';
       a.href = home;
       a.setAttribute('aria-label', 'Back to My Apps');
-      a.innerHTML = ICON + '<span>Apps</span>';
+      a.innerHTML = ICON;
       lead.appendChild(a);
       lead.appendChild(b);
     }

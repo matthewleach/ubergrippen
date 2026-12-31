@@ -27,7 +27,9 @@
       '#ugdemo .p{position:absolute;left:50%;top:50px;transform:translateX(-50%);width:min(290px,92vw);max-height:75vh;overflow:auto;background:#fff;color:#1b1b1b;border-radius:14px;box-shadow:0 10px 30px #0005;padding:12px}' +
       '#ugdemo .p h4{margin:0 0 4px;font:800 15px Archivo,system-ui,sans-serif}#ugdemo .p small{color:#666;font-weight:500}' +
       '#ugdemo .p button,#ugdemo .p a{display:flex;width:100%;justify-content:space-between;gap:8px;text-align:left;background:#f4f2ee;border:0;border-radius:9px;padding:8px 10px;margin:5px 0 0;color:#1b1b1b;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
-      '#ugdemo .p button.on{background:#ffd23f}#ugdemo .p .r{color:#666;font-weight:500}#ugdemo .p hr{border:0;border-top:1px solid #eee;margin:10px 0 4px}';
+      '#ugdemo .p button.on{background:#ffd23f}#ugdemo .p .r{color:#666;font-weight:500}#ugdemo .p hr{border:0;border-top:1px solid #eee;margin:10px 0 4px}' +
+      // phones: sit above the bottom bar (and CragChat's message box) so it never covers the app's logo
+      '@media(max-width:760px){#ugdemo{top:auto;bottom:calc(var(--ug-bottom,0px) + 14px + env(safe-area-inset-bottom))}#ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}#ugdemo .p{top:auto;bottom:50px;max-height:70vh}html[data-ug-app=chat] #ugdemo{bottom:calc(150px + env(safe-area-inset-bottom))}}';
     css.id = 'ugdemo-css';
     if (!document.getElementById('ugdemo-css')) document.head.appendChild(css);
     var previewing = me.id !== admin.id, box = document.createElement('div');

@@ -8,17 +8,15 @@ html { touch-action: manipulation; }
 /* ---------- Back button (every app) ---------- */
 .ug-lead { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
 .ug-back {
-  display: inline-flex; align-items: center; gap: 1px; flex: none;
-  height: 38px; padding: 0 11px 0 6px; border-radius: 999px;
-  color: inherit; text-decoration: none; font: 600 14px/1 Inter, system-ui, sans-serif;
-  background: color-mix(in srgb, currentColor 12%, transparent);
-  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: #dc6f20; border: 1px solid #d3dde3; box-shadow: 0 3px 12px rgba(0, 55, 80, .28);
+  text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
 }
-.ug-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.ug-back:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
-.ug-back:active { background: color-mix(in srgb, currentColor 26%, transparent); }
+.ug-back svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ug-back:hover { background: #fdeee2; }
+.ug-back:active { background: #f9dcc5; }
 .ug-back:focus-visible { outline: 2px solid #dc6f20; outline-offset: 2px; }
-@media (max-width: 380px) { .ug-back span { display: none; } .ug-back { width: 38px; padding: 0; justify-content: center; } }
 @media print { .ug-back { display: none; } }
 
 /* CragChat's own "My Apps" link only shows when the dashboard is open to this person */
