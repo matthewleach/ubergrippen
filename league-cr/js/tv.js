@@ -88,7 +88,7 @@ export const SCENES = {
 
   highfive: { name: 'High Five spotlight', cls: 'sHf', ok: () => hfs().length, html: c => { const a = least(hfs().slice(-24), x => x.to); c.seen([a.to, a.u]); return hfHTML(a); } },
 
-  events: { name: 'Upcoming events', cls: 'sEv', html: () => `<div class="hd"><h1>Coming up</h1><p>Demo schedule</p></div><div class="ev">${db().events.filter(e => e.when > now()).slice(0, 5).map((e, i) => `<div style="--d:${i * 0.14}s"><span class="dt"><b>${new Date(e.when).getUTCDate()}</b>${fDay(e.when).split(',')[0]}</span><h2>${esc(e.name)}</h2><span class="tm">${e.k === 'round' ? 'All day' : fTime(e.when)}</span></div>`).join('')}</div>` },
+  events: { name: 'Upcoming events', cls: 'sEv', html: () => `<div class="hd"><h1>Coming up</h1>${window.UGDEMO_ADMIN?.() ? '<p>Demo schedule</p>' : ''}</div><div class="ev">${db().events.filter(e => e.when > now()).slice(0, 5).map((e, i) => `<div style="--d:${i * 0.14}s"><span class="dt"><b>${new Date(e.when).getUTCDate()}</b>${fDay(e.when).split(',')[0]}</span><h2>${esc(e.name)}</h2><span class="tm">${e.k === 'round' ? 'All day' : fTime(e.when)}</span></div>`).join('')}</div>` },
 
   map: { name: 'Connection map', cls: 'sMa', html: () => { const t = calc().totals; return `<canvas width="1920" height="930"></canvas><div class="mc"><h1>This is us</h1><p>Every line is two people who climbed together.</p><p class="mw"></p></div><div class="mn"><div>${count(t.active)}<span>climbers</span></div><div><b class="mk">0</b><span>connections</span></div><div><b class="mx">0</b><span>across teams</span></div></div>`; }, run: (el, c) => drawMap(el, c) },
 };

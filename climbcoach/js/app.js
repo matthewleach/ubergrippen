@@ -164,6 +164,8 @@
     const holds = [[40, 150, 14, '#DB6F1F'], [95, 118, 10, '#fff'], [60, 80, 12, '#ECAA20'], [130, 70, 9, '#fff'], [170, 120, 13, '#DB6F1F'], [210, 82, 10, '#fff'], [250, 44, 14, '#ECAA20'], [290, 100, 9, '#fff'], [320, 40, 11, '#DB6F1F'], [150, 28, 8, '#fff'], [26, 40, 9, '#fff'], [350, 150, 12, '#ECAA20']];
     return `<svg viewBox="0 0 380 190" class="route" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs><rect width="380" height="190" fill="url(#wg)"/>${Array.from({ length: 10 }, (_, i) => `<line x1="${i * 42}" y1="0" x2="${i * 42 - 30}" y2="190" stroke="#fff" stroke-opacity=".07"/>`).join('')}<path d="M40 150 C70 130 90 120 95 118 S70 90 60 80 S120 72 130 70 S160 110 170 120 S200 90 210 82 S240 50 250 44 S300 60 320 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-dasharray="4 6"/>${holds.map(([x, y, r, f], i) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * .78}" transform="rotate(${i * 37} ${x} ${y})" fill="${f}" opacity="${f === '#fff' ? .85 : 1}"/><ellipse cx="${x - r * .25}" cy="${y - r * .25}" rx="${r * .35}" ry="${r * .22}" fill="#fff" opacity=".35"/>`).join('')}</svg>`;
   }
+  // Demo accounts and demo tools are for admins only: a My Apps Admin, or a ClimbCoach crag admin.
+  const demoOK = () => !!(root.UGDEMO_ADMIN && root.UGDEMO_ADMIN()) || S.me.staffRoles().some(r => r.role === 'admin');
   function renderAuth() {
     const mode = draft.authMode || 'signin';
     const demo = [['new@demo.ugclimbing.com', 'New climber', 'Starts fresh every time: welcome questions, climbing plan and first SHOW UP', true], ['linda@demo.ugclimbing.com', 'Linda', 'Day 38, climbs 3 days a week'], ['ray@demo.ugclimbing.com', 'Ray', 'Finished Day 90 without ever entering a grade'], ['casey@demo.ugclimbing.com', 'Casey', 'Missed last week (shows the welcome-back week)'], ['jordan@demo.ugclimbing.com', 'Jordan', 'Übergrippen crag admin'], ['alex@demo.granitepeak.example', 'Alex', 'Admin at a second, fictional gym']];
@@ -182,9 +184,9 @@
           ${mode === 'signin' ? '<button class="link" type="button" data-act="forgot">Forgot your password?</button>' : ''}
         </form>
       </div>
-      <div class="card flat"><h3>Try a demo account</h3><p class="small muted">Password for all demo accounts: <b>climbing1</b>. Or create an account above to try the four-question onboarding.</p>
+      ${demoOK() ? `<div class="card flat"><h3>Try a demo account</h3><p class="small muted">Password for all demo accounts: <b>climbing1</b>. Or create an account above to try the four-question onboarding.</p>
         ${demo.map(([e, n, d, fresh]) => `<button class="opt" data-act="demo-login" data-e="${esc(e)}"${fresh ? ' data-fresh="1"' : ''}><span class="pill">${esc(n)}</span><span class="small">${esc(d)}</span></button>`).join('')}
-      </div><p class="tiny muted" style="text-align:center"><a href="#coach-inbox">Coaches: answer climbers' questions</a></p><p class="tiny muted" style="text-align:center">Powered by CraftClimbing</p></div>`;
+      </div>` : ''}<p class="tiny muted" style="text-align:center"><a href="#coach-inbox">Coaches: answer climbers' questions</a></p><p class="tiny muted" style="text-align:center">Powered by CraftClimbing</p></div>`;
     $('#auth-form').onsubmit = (e) => {
       e.preventDefault();
       try {
@@ -1556,7 +1558,7 @@
         ${chk('id="lgtext"', set.largeText, 'Larger text', '')}
         ${chk('id="share"', c.data.privacy.shareProgressWithStaff, 'Share my snapshot ratings with {{place}} staff', 'Staff see activity counts so they can help members succeed. They never see notes, reflections, check-in answers about your body, or your personalization answers.')}
         <div class="row" style="margin-top:12px"><button class="btn ghost sm" data-act="export">Export my data</button><button class="btn ghost sm" data-act="delete-account">Delete my account</button></div>`)}
-      ${group('demo', 'Demo tools', 'Move the date, content check, reset', `<p class="small muted">Move the date to see later weeks, check-ins and Day 90.</p>
+      ${!demoOK() ? '' : group('demo', 'Demo tools', 'Move the date, content check, reset', `<p class="small muted">Move the date to see later weeks, check-ins and Day 90.</p>
         <div class="row"><button class="btn ghost sm" data-act="time" data-d="-7">−7 days</button><button class="btn ghost sm" data-act="time" data-d="1">+1 day</button><button class="btn ghost sm" data-act="time" data-d="7">+7 days</button><button class="btn ghost sm" data-act="time" data-d="0">Real date</button></div>
         <p class="small">Simulated today: <b>${esc(fmtDate(c.t, true))}</b>${set.demoOffset ? ` (${set.demoOffset > 0 ? '+' : ''}${set.demoOffset} days)` : ''}</p>
         <div class="row"><button class="btn ghost sm" data-act="content-check">Content check${C.problems.length ? ` (${C.problems.length})` : ''}</button><a class="btn ghost sm" href="tests/index.html" target="_blank" rel="noopener">Run engine tests</a><button class="btn ghost sm" data-act="reset-demo">Reset demo data</button></div>`)}

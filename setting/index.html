@@ -256,6 +256,7 @@ body.authed #tour{bottom:calc(76px + env(safe-area-inset-bottom))}
 }
 .install .istep{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}.install .istep h3{margin:0 0 6px;font-size:15px}.install .istep ol{margin:0;padding-left:20px;line-height:1.7}html{scroll-padding-top:calc(var(--hh,0px) + 8px);scroll-padding-bottom:80px}</style>
 <link rel="stylesheet" href="../assets/ug-shell.css">
+<script src="../assets/demo/demo-access.js"></script>
 <script src="../assets/ug-shell.js" data-app="setting" defer></script>
 </head>
 <body>
@@ -292,6 +293,9 @@ const SPECIAL=['Comp Route','Progressive Route','League Route','Volume Climb'];
 const LOCN={C:'Castle Rock',D:'Denver'};
 const DAY=864e5, NOW=Date.now();
 const DEMO=true;
+// Demo accounts and the tour: My Apps Admins, or this app's own Admin (assets/demo/demo-access.js)
+const demoOK=()=>DEMO&&(!!(window.UGDEMO_ADMIN&&window.UGDEMO_ADMIN())||(me()||{}).role==='admin');
+
 const KEY=DEMO?'ugset.demo.v3':'ugset.v3';
 const ROLEN={admin:'Admin',head:'Head Setter',setter:'Setter',staff:'Staff',ambassador:'Ambassador',member:'Member',guest:'Guest'};
 function hpw(p){let h1=0x811c9dc5,h2=0x1234567;for(const c of 'ug|'+p){const x=c.charCodeAt(0);h1=Math.imul(h1^x,16777619)>>>0;h2=Math.imul(h2^x,2246822519)>>>0}return h1.toString(16)+h2.toString(16)}
@@ -1021,7 +1025,7 @@ function loginView(){
   ${ui.authMsg?`<p class="note" style="margin:0">${esc(ui.authMsg)}</p>`:''}<p id="auErr" class="sm" style="color:var(--acc);margin:0;min-height:1em"></p>
   <button class="btn p" type="submit">${boot?'Create admin account':su?'Create account':'Sign in'}</button>${CLOUD&&!su?'<button type="button" class="btn s" data-a="forgotPw">Forgot password?</button>':''}</form>
   ${boot?'':`<p class="sm" style="margin:12px 0 0">${su?'Already have an account? ':'New member? '}<button class="btn s" data-a="authToggle">${su?'Sign in':'Create an account'}</button></p>`}
-  ${DEMO?`<div class="note" style="margin-top:14px"><b>Demo accounts</b> (password <b>climb</b>):<div class="chips" style="margin-top:8px">${S.users.filter(u=>/@ug\.demo$/.test(u.email)).map(u=>`<button class="chip" data-a="demoLogin" data-k="${u.id}">${ROLEN[u.role]}</button>`).join('')}</div></div>`:''}
+  ${demoOK()?`<div class="note" style="margin-top:14px"><b>Demo accounts</b> (password <b>climb</b>):<div class="chips" style="margin-top:8px">${S.users.filter(u=>/@ug\.demo$/.test(u.email)).map(u=>`<button class="chip" data-a="demoLogin" data-k="${u.id}">${ROLEN[u.role]}</button>`).join('')}</div></div>`:''}
   <p class="sm mut" style="margin:14px 0 0">${CLOUD?'Accounts are shared across every device. The very first account created becomes the Admin.':'Prototype: accounts are kept in this browser only. Add Supabase keys to share them across devices.'}</p></section>`;
 }
 function homeView(u){const team=['setter','admin','head'].includes(u.role);return `<section class="card" style="max-width:520px;margin:24px auto;text-align:center"><h2>${team?'Which crag are you working at?':'Choose your home crag'}</h2><p class="sm mut" style="margin:8px 0 18px">${team?'The app remembers it until you switch crags with the Castle Rock / Denver toggle at the top.':'The app opens at your home crag each time. You can look at the other crag any time with the toggle at the top, and change your home crag under Account.'}</p><div class="homepick"><button class="btn p" data-a="pickHome" data-k="C">Castle Rock</button><button class="btn p" data-a="pickHome" data-k="D">Denver</button></div></section>`}
@@ -1109,7 +1113,7 @@ function renderTabbar(v,u){const tb=$('#tabbar'),ms=$('#menusheet');if(!u||!home
   ms.innerHTML=`<div class="msback" data-a="menuClose"></div><div class="mspanel" role="dialog" aria-label="Menu"><div class="msgrip"></div><div class="mshead"><div><b>${esc(u.name)}</b><div class="sm mut">${ROLEN[u.role]}${u.setter?' · sets as '+esc(nick(u.setter)):''}</div></div><button class="btn s" data-a="menuClose" aria-label="Close menu">✕</button></div>
     ${u.role==='admin'?`<label class="l">View the app as<select class="in" data-c="viewAs">${Object.entries(ROLEN).map(([k,l])=>`<option value="${k}" ${S.role===k?'selected':''}>${l}</option>`).join('')}</select></label>`:''}
     <div class="mslinks">${rest.map(([k,l])=>`<button class="${v===k?'on':''}" data-a="menuGo" data-k="${k}">${ico(k)}<span>${l}</span></button>`).join('')}</div>
-    ${DEMO?'<button class="btn" data-a="menuTour">▶ Take the tour</button>':''}${u.guest?'<button class="btn p" data-a="showLogin">Sign in</button>':'<button class="btn" data-a="signOut">Sign out</button>'}</div>`}
+    ${demoOK()?'<button class="btn" data-a="menuTour">▶ Take the tour</button>':''}${u.guest?'<button class="btn p" data-a="showLogin">Sign in</button>':'<button class="btn" data-a="signOut">Sign out</button>'}</div>`}
 function render(){
   const v=view();
   $('#nav').innerHTML=TABS.filter(t=>allowed(t)&&!t[3]).map(([k,l])=>`<a href="#${k}" class="${v===k?'on':''}">${l}</a>`).join('');
@@ -1159,7 +1163,7 @@ function render(){
 function auth(){if(CLOUD)return cloudAuth();const email=$('#auEmail').value.trim().toLowerCase(),pw=$('#auPw').value;const err=m=>{$('#auErr').textContent=m};
   const boot=!S.users.some(u=>u.role==='admin');if(ui.signup||boot){const name=$('#auName').value.trim();if(!name)return err('Enter your name');if(!/^\S+@\S+\.\S+$/.test(email))return err('Enter a valid email');if(pw.length<6)return err('Use at least 6 characters');if(S.users.some(u=>u.email.toLowerCase()===email))return err('That email already has an account');const id=Math.max(0,...S.users.map(u=>u.id))+1;const home=(document.querySelector('input[name=auHome]:checked')||{}).value||'C';S.users.push({id,name,email,role:boot?'admin':'member',pw:hpw(pw),home,...(boot?{owner:true}:{})});login(id);if(boot)toast('Admin account created');return}
   const u=S.users.find(x=>x.email.toLowerCase()===email);if(!u||u.pw!==hpw(pw))return err('Email or password is wrong');login(u.id)}
-function login(id){S.session=id;const u=me();S.role=u.role;S.name=u.name;if(homeOf(u))S.loc=homeOf(u);ui.signup=false;save();if(!TABS.some(x=>x[0]===location.hash.slice(1)&&allowed(x)))location.hash='dash';render();toast('Signed in as '+u.name);if(DEMO)try{if(!localStorage.getItem('ugset.toured')){localStorage.setItem('ugset.toured','1');setTimeout(()=>showTour(0),400)}}catch(e){}}
+function login(id){S.session=id;const u=me();S.role=u.role;S.name=u.name;if(homeOf(u))S.loc=homeOf(u);ui.signup=false;save();if(!TABS.some(x=>x[0]===location.hash.slice(1)&&allowed(x)))location.hash='dash';render();toast('Signed in as '+u.name);if(demoOK())try{if(!localStorage.getItem('ugset.toured')){localStorage.setItem('ugset.toured','1');setTimeout(()=>showTour(0),400)}}catch(e){}}
 function strip(ids){snap();S.routes.forEach(r=>{if(ids.includes(r.id)){r.status='Stripped';r.strip=TODAY;r.tagged=false}});save();sel.clear();render();toast(ids.length+' stripped and archived',1)}
 function flag(w,date){S.flags[S.loc+'|'+w]={strip:date};save();render();toast(`${wname(w)} flagged to come down ${fmt(date)}`)}
 function goWall(w,id){ui.wall=w;ui.sel=id||null;ui.draw=null;if(location.hash!=='#walls')location.hash='walls';else render();window.scrollTo(0,0)}

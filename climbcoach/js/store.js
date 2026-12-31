@@ -109,7 +109,7 @@
       db.session = u.id; save(); return u;
     },
     signOut() { load().session = null; save(); },
-    requestPasswordReset(email) { return { demo: true, message: `In the live app, a reset link is emailed to ${email}. Demo accounts use the passwords shown on the sign-in screen.` }; }
+    requestPasswordReset(email) { return { demo: true, message: `In the live app, a reset link is emailed to ${email}.` }; }
   };
   function blankClimber() { return { answers: null, answersHistory: [], prefs: { answers: {}, skipped: [], askedOn: {}, level: null }, enrollment: null, logs: [], lessonProgress: {}, checkins: [], assessments: [], benchmarks: [], earned: {}, notifications: [], privacy: { shareProgressWithStaff: true } }; }
 

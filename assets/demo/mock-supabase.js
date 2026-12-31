@@ -30,14 +30,18 @@
     return s[table] || (s[table] = []);
   }
   window.UGDEMO = {
-    reset: function () { localStorage.removeItem(KEY); localStorage.removeItem(SKEY); location.reload(); },
+    // Only admins get the DEMO button. An admin who resets stays signed in as themselves, so the button is still there.
+    reset: function () { var a = demoAdmin(); localStorage.removeItem(KEY); endPreview(); if (a) setSession(a); else localStorage.removeItem(SKEY); location.reload(); },
     users: function () { load(); return DB.users; },
-    signInAs: function (email) { load(); var u = DB.users.find(function (x) { return x.email === email; }); if (u) setSession(u); location.reload(); },
-    signOut: function () { localStorage.removeItem(SKEY); location.reload(); },
+    signInAs: function (email) { load(); var u = DB.users.find(function (x) { return x.email === email; }); var a = demoAdmin(); if (!u || !a) return; if (u.id === a.id) endPreview(); else localStorage.setItem(PKEY, a.id); setSession(u); location.reload(); },
+    signOut: function () { endPreview(); localStorage.removeItem(SKEY); location.reload(); },
     me: function () { return sessionUser(); }
   };
 
   // ---------- auth ----------
+  var PKEY = 'ugdemo_preview_v1';   // the admin's id while they preview someone else (see demo-access.js)
+  function demoAdmin() { return window.UGDEMO_ADMIN ? window.UGDEMO_ADMIN.who() : null; }
+  function endPreview() { localStorage.removeItem(PKEY); }
   function sessionUser() { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } }
   function setSession(u) { localStorage.setItem(SKEY, JSON.stringify({ id: u.id, email: u.email })); }
   function sessionObj() {
@@ -50,7 +54,7 @@
   var uid = function () { var s = sessionUser(); return s && s.id; };
   var myEmail = function () { var s = sessionUser(); return s && s.email; };
   var listeners = [];
-  function fire(ev) { var s = sessionObj(); listeners.forEach(function (cb) { try { cb(ev, s); } catch (e) { console.error(e); } }); }
+  function fire(ev) { var s = sessionObj(); listeners.forEach(function (cb) { try { cb(ev, s); } catch (e) { console.error(e); } }); if (window.UGDEMO.refreshBar) window.UGDEMO.refreshBar(); }
   function ok(data) { return Promise.resolve({ data: data, error: null }); }
   function bad(m) { return Promise.resolve({ data: null, error: err(m) }); }
 
@@ -65,9 +69,9 @@
       signInWithPassword: function (o) {
         var e = String((o && (o.email || o.phone)) || '').trim().toLowerCase();
         var u = DB.users.find(function (x) { return x.email === e || (x.phone && x.phone === e.replace(/\D/g, '').slice(-10)); });
-        if (!u) return bad('Demo: no account with that email. Use the Demo button to pick a person, or sign up.');
+        if (!u) return bad('Demo: no account with that email. Check the spelling, or sign up.');
         if (u.disabled) return bad('User is banned');
-        setSession(u); setTimeout(function () { fire('SIGNED_IN'); }, 0); return ok(sessionObj());
+        endPreview(); setSession(u); setTimeout(function () { fire('SIGNED_IN'); }, 0); return ok(sessionObj());
       },
       signUp: function (o) {
         var e = String(o.email || '').trim().toLowerCase();
@@ -75,9 +79,9 @@
         if (DB.users.some(function (x) { return x.email === e; })) return bad('User already registered');
         var md = (o.options && o.options.data) || {};
         var u = addUser({ email: e, name: md.name || md.display_name || e.split('@')[0], phone: md.phone || '', home_gym: md.home_gym || 'Castle Rock', type: 'Member' });
-        setSession(u); save(); setTimeout(function () { fire('SIGNED_IN'); }, 0); return ok(sessionObj());
+        endPreview(); setSession(u); save(); setTimeout(function () { fire('SIGNED_IN'); }, 0); return ok(sessionObj());
       },
-      signOut: function () { localStorage.removeItem(SKEY); setTimeout(function () { fire('SIGNED_OUT'); }, 0); return ok(null); },
+      signOut: function () { endPreview(); localStorage.removeItem(SKEY); setTimeout(function () { fire('SIGNED_OUT'); }, 0); return ok(null); },
       updateUser: function (o) {
         var s = sessionUser(); if (!s) return bad('Not signed in');
         var u = DB.users.find(function (x) { return x.id === s.id; });

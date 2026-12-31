@@ -1,9 +1,25 @@
-/* The "DEMO" button on every demo page: switch who you are, go home, or reset the demo data. */
+/* The "DEMO" button: switch who you are, go home, or reset the demo data. Admins only (see demo-access.js). */
 (function () {
   // the demo's top folder, worked out from where this script lives (assets/demo/)
   var HOME = document.currentScript ? new URL('../../', document.currentScript.src).href : '/';
   function init() {
-    if (!window.UGDEMO || document.getElementById('ugdemo')) return;
+    if (!window.UGDEMO) return;
+    UGDEMO.refreshBar = refresh;   // signing in or out doesn't always reload the page
+    addEventListener('storage', refresh);
+    addEventListener('pageshow', refresh);
+    refresh();
+  }
+  var shownFor = '';
+  function refresh() {
+    var admin = window.UGDEMO_ADMIN && UGDEMO_ADMIN.who(), me = UGDEMO.me();
+    var key = admin && me ? admin.id + '/' + me.id : '';
+    var old = document.getElementById('ugdemo');
+    if (key === shownFor && !!old === !!key) return;
+    shownFor = key;
+    if (old) old.remove();
+    if (key) build(admin, me);
+  }
+  function build(admin, me) {
     var css = document.createElement('style');
     css.textContent =
       '#ugdemo{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;font:600 13px/1.3 Inter,system-ui,sans-serif}' +
@@ -12,15 +28,17 @@
       '#ugdemo .p h4{margin:0 0 4px;font:800 15px Archivo,system-ui,sans-serif}#ugdemo .p small{color:#666;font-weight:500}' +
       '#ugdemo .p button,#ugdemo .p a{display:flex;width:100%;justify-content:space-between;gap:8px;text-align:left;background:#f4f2ee;border:0;border-radius:9px;padding:8px 10px;margin:5px 0 0;color:#1b1b1b;font:600 13px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}' +
       '#ugdemo .p button.on{background:#ffd23f}#ugdemo .p .r{color:#666;font-weight:500}#ugdemo .p hr{border:0;border-top:1px solid #eee;margin:10px 0 4px}';
-    document.head.appendChild(css);
-    var me = UGDEMO.me(), box = document.createElement('div');
+    css.id = 'ugdemo-css';
+    if (!document.getElementById('ugdemo-css')) document.head.appendChild(css);
+    var previewing = me.id !== admin.id, box = document.createElement('div');
     box.id = 'ugdemo';
     var people = UGDEMO.users().map(function (u) {
       return '<button data-e="' + u.email + '"' + (me && me.email === u.email ? ' class="on"' : '') + '><span>' + u.name + '</span><span class="r">' + u.type + ' · ' + (u.home_gym === 'Denver' ? 'DEN' : 'CR') + '</span></button>';
     }).join('');
     box.innerHTML = '<button aria-expanded="false" aria-controls="ugdemo-p">DEMO</button><div class="p" id="ugdemo-p" hidden>' +
-      '<h4>Übergrippen demo</h4><small>Made-up data, saved only in this browser. Nothing touches the real apps. Any password works.</small>' +
-      '<hr><small>Be someone else:</small>' + people +
+      '<h4>Übergrippen demo</h4><small>Made-up data, saved only in this browser. Nothing touches the real apps. Only admins see this button.</small>' +
+      (previewing ? '<button class="on" data-e="' + admin.email + '"><span>‹ Back to ' + admin.name + '</span><span class="r">Admin</span></button>' : '') +
+      '<hr><small>See the apps as:</small>' + people +
       '<hr><a href="' + HOME + '">Dashboard <span class="r">↗</span></a><button data-x="out">Sign out</button><button data-x="reset">Reset demo data</button></div>';
     document.body.appendChild(box);
     var t = box.firstChild, p = box.lastChild;

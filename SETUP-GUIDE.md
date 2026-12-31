@@ -214,7 +214,8 @@ A play copy of every app with made-up people and data, saved only in your browse
 
 - **Start it:** double-click **Start Demo.command**, and your browser opens http://localhost:8123. The first time, if macOS blocks it, right-click → Open.
 - **On your phone:** use the "On your phone" address the window shows (same Wi-Fi), and click **Allow** if the Mac asks about python3. Each device keeps its own demo data.
-- **The DEMO tab** on the left edge of every page lets you be someone else (Adam Admin, Maya Manager, Sam Setter, Fiona Front Desk, Pat Parent, Mel Member and two more), sign out, or **Reset demo data**. Any password works.
+- **Demo options are for Admins only.** Sign in to My Apps as an Admin (`admin@ug.demo`, any password) to see them. Everyone else sees the apps with no demo buttons, demo accounts or demo controls. The rule is in `assets/demo/demo-access.js`.
+- **The DEMO button** at the top of the page lets an Admin be someone else (Adam Admin, Maya Manager, Sam Setter, Fiona Front Desk, Pat Parent, Mel Member and two more), sign out, or **Reset demo data**. The button stays while an Admin previews another person, with **Back to** at the top. Any password works.
 - **Try:** Campgrippen with phone **303-555-0144**. Juggerknot as Pat Parent (kids Ava and Leo) or Adam Admin. Route Setting has its own demo accounts (password **climb**).
 - **How it works:** `assets/demo/mock-supabase.js` stands in for Supabase and `assets/demo/seed.js` holds the made-up data. Push notifications, emails and Google sign-in are off.
 
