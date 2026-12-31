@@ -280,7 +280,7 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 /* ---------- Save to phone ---------- */
 .savehd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.savehd img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}#savesheet .btn{width:100%;min-height:52px}#savesheet .ikey .nvi{width:17px;height:17px;vertical-align:-3px}
 /* admins: keep the DEMO button off the logo */
-@media(max-width:760px){body:has(.hh) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
+@media(max-width:760px){body:has(.hh,#app>header) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh,#app>header) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh,#app>header) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
 </style>
 <link rel="stylesheet" href="assets/ug-shell.css">
 <script src="assets/ug-shell.js" data-app="dash" defer></script>
@@ -480,7 +480,7 @@ const pwFields=()=>`<label class="l">New password (8+ characters)<input class="i
 const pwScreen=(h,p)=>`<div class="login">${LHERO}<form class="lcard" id="cpf" data-forced="1" novalidate>${BRAND}<h1>${h}</h1><p class="sm" style="margin:0">${p}</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
 function loginView(){
   const last=LS('ug_email')||'';
-  return `<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div><form class="lcard" id="lf" novalidate><div><h1>${LS('ug_been')?'Welcome back!':'Welcome!'}</h1><p class="sisub">One login for all your ÜG apps.</p></div>
+  return `<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-white.png" alt="Übergrippen Indoor Climbing Crag"></div><form class="lcard" id="lf" novalidate><div><h1>${LS('ug_been')?'Welcome back!':'Welcome!'}</h1><p class="sisub">One login for all your ÜG apps.</p></div>
   <div class="sipw"><label class="l" for="lem">Email</label>${last?'<button type="button" class="link" data-act="notme">Not you?</button>':''}
   <span class="sif">${NV.mail}<input class="in" id="lem" name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="username" value="${esc(last)}" required></span></div>
   <div class="sipw"><label class="l" for="lpw">Password</label><button type="button" class="link" data-act="forgot">Forgot password?</button>
