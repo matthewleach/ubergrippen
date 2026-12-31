@@ -261,14 +261,14 @@ const icon=a=>`<div class="ic" style="--c:${esc(a.color)};--ci:${a.id==='crag-ch
 const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
 const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
 const curLoc=()=>S.loc||S.me?.home_gym||'Castle Rock';
-// Coming soon apps can't be opened or added yet, except by Admins (who test them)
+// Coming soon apps can't be added to a dashboard yet. Staff can still open them from the Coming soon list (soonLink)
 const visible=()=>S.apps.filter(a=>isAdmin()||(!a.hidden&&!a.coming_soon));
 const soonApps=L=>S.apps.filter(a=>a.coming_soon&&!a.hidden&&a.locations.includes(L));
 const ready=()=>visible().filter(a=>!a.coming_soon);
 const pinIds=()=>(S.pins||DEFPINS[S.me?.type]||BUILTIN).filter(id=>ready().some(a=>a.id===id));
 const isStaff=()=>['Admin','Manager','Setter','Staff'].includes(S.me?.type);
-// A grayed-out Coming soon app. Admins can open any of them to test; staff can open the League dashboard to set up the season.
-const soonLink=a=>isAdmin()?[appUrl(a),'Admins: open to test']:isStaff()&&a.id==='league'?[a.url+'#admin','Staff: open the League dashboard']:null;
+// A grayed-out Coming soon app. Crag staff (Admin, Manager, Setter, Staff) can open it to see the progress so far; members and parents can't.
+const soonLink=a=>isStaff()?[appUrl(a),'Staff: open to see progress']:null;
 const soonCard=a=>{const l=soonLink(a),t=`<span class="csin">${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span></span>`;return l?`<a class="applink cs go" href="${esc(l[0])}">${t}<em>${l[1]} ›</em></a>`:`<span class="applink cs" aria-disabled="true">${t}</span>`};
 const A=id=>S.apps.find(a=>a.id===id);
 const unread=app=>S.notes.filter(n=>!n.read_at&&(!app||n.app_id===app)).length;
@@ -407,7 +407,7 @@ function accView(){
   <div class="card" style="margin-top:18px"><h2>Profile types</h2>${TYPES.map(x=>`<div class="sm">${typeTag(x)} ${esc(TD[x])}</div>`).join('')}<p class="sm mut" style="margin:0">Roles inside each app (ÜG Route Setting setter, Jüggerknots admin, Campgrippen staff) are still set inside that app.</p></div></main>`;
 }
 function appsView(){
-  return `<section class="hero"><h1>Apps on the dashboard</h1><p>Only Admins can add apps or change which gym they show at. An app set to <b>Admins only</b> is hidden from everyone else but stays on your dashboard. <b>Coming soon</b> shows a grayed-out tile everyone can see but not open yet (Admins can still open it to test).</p></section>
+  return `<section class="hero"><h1>Apps on the dashboard</h1><p>Only Admins can add apps or change which gym they show at. An app set to <b>Admins only</b> is hidden from everyone else but stays on your dashboard. <b>Coming soon</b> shows a grayed-out tile everyone can see but not open yet (all staff can still open it to see the progress).</p></section>
   <main><div class="bar"><h2>${S.apps.filter(a=>!a.hidden).length} of ${S.apps.length} apps showing to everyone</h2><button class="btn p" data-act="newapp">Add an app</button></div>
   <div class="list">${S.apps.map(a=>`<div class="urow ro" style="grid-template-columns:auto minmax(0,1fr)">${icon(a)}<div style="display:grid;gap:6px"><div><b>${title(a)}</b><div class="sm mut">${esc(a.description||'')} · ${esc(a.url||'no link')}</div></div>
   <div class="checks">${LOCS.map(l=>`<label class="sm"><input type="checkbox" data-appl="${esc(a.id)}" value="${l}"${a.locations.includes(l)?' checked':''}> ${l}</label>`).join('')}</div>

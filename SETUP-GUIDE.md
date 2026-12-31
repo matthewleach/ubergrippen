@@ -35,7 +35,7 @@ Steps, in this order:
 
 ### Dec 31: app names and Coming soon
 
-Members and parents pick their apps the first time they sign in. Only Jüggerknots and ÜG Route Setting are available; every other app is a grayed-out Coming soon tile. The demo already has this. For the live site, run this once in Supabase → **SQL Editor** when the new `index.html` goes live:
+Members and parents pick their apps the first time they sign in. Only Jüggerknots and ÜG Route Setting are available; every other app is a grayed-out Coming soon tile. Staff (Admin, Manager, Setter, Staff) can still open those to see the progress; members and parents can't. The demo already has this. For the live site, run this once in Supabase → **SQL Editor** when the new `index.html` goes live:
 
 ```sql
 update public.apps set name = 'Jüggerknots' where id in ('juggerknot-cr', 'juggerknot-den');
