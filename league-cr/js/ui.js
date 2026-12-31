@@ -12,8 +12,9 @@ export const list = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') 
 export const pl = (n, one, many) => `${num(n)} ${n === 1 ? one : many || one + 's'}`;
 export const ord = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-// Demo controls and the league admin dashboard are for My Apps Admins only (assets/demo/demo-access.js).
+// Demo controls are for My Apps Admins only. The league admin dashboard is for all crag staff (assets/demo/demo-access.js).
 export const demoOK = () => !!(window.UGDEMO_ADMIN && window.UGDEMO_ADMIN());
+export const staffOK = () => !!(window.UGDEMO_STAFF && window.UGDEMO_STAFF());
 export function toast(text, kind = '') { const t = document.createElement('div'); t.className = 'toast ' + kind; t.setAttribute('role', 'status'); t.textContent = text; const box = document.getElementById('toasts'); while (box.children.length > 1) box.firstChild.remove(); box.append(t); setTimeout(() => t.remove(), 3800); }
 export const ring = (v, max, big, small, cls = '') => { const p = Math.min(1, v / max), c = 2 * Math.PI * 52; return `<div class="ring ${cls}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 60 60)"/></svg><div><b>${big}</b><span>${small}</span></div></div>`; };
 export const bar = (v, max, c) => `<i class="bar" style="--p:${Math.min(100, (v / max) * 100)}%${c ? ';--c:' + c : ''}"></i>`;

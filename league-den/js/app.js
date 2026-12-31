@@ -3,7 +3,7 @@ import * as S from './store.js';
 import * as M from './member.js';
 import { V, VIEWS, ACT } from './member.js';
 import { avatar, badge, icon } from './art.js';
-import { esc, num, calm, demoOK } from './ui.js';
+import { esc, num, calm, demoOK, staffOK } from './ui.js';
 import * as Admin from './admin.js';
 import { mountTV } from './tv.js';
 
@@ -18,7 +18,7 @@ const go = v => { if (view() === v) draw(); else location.hash = v; };
 function draw(what) {
   if (what === 'sheet') return drawSheet();
   const v = view();
-  if ((v === 'admin' || v.startsWith('admin-')) && !demoOK()) { location.replace('#home'); return; }
+  if ((v === 'admin' || v.startsWith('admin-')) && !staffOK()) { location.replace('#home'); return; }
   if (v === 'live') { if (!tv) { app.innerHTML = '<div id="tv"></div>'; const from = last && last !== 'live' ? last : 'home'; tv = mountTV(document.getElementById('tv'), { full: true, exit: () => go(from) }); } last = v; return; }
   if (tv) { tv.stop(); tv = null; }
   const y = scrollY, same = last === v, foc = document.activeElement?.id, sel = document.activeElement?.selectionStart; last = v;
@@ -28,7 +28,7 @@ function draw(what) {
     if (!S.U(V.me)) V.me = 'u1';
     const [title, fn] = VIEWS[v] || VIEWS.home, tab = NAV.some(n => n[0] === v), u = S.U(V.me), n = M.unread();
     document.title = (title ? title + ' | ' : '') + 'ÜG Stronger Together';
-    app.innerHTML = `<div class="shell"><aside class="side"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen" width="190" style="margin-bottom:18px">${demoOK() ? `<h2>Demo league</h2><p>Every person, team and score here is fictional. Changes stay in this browser.</p>${M.PERSONAS.map(([id, l]) => `<button class="who ${V.me === id ? 'on' : ''}" data-a="be" data-x="${id}">${avatar(S.U(id))}<span><b>${esc(S.U(id).dn)}</b><small>${l}</small></span></button>`).join('')}` : ''}<button class="btn p" data-a="go" data-x="live">${icon('tv')}League Live TV</button>${demoOK() ? `<button class="btn" data-a="go" data-x="admin">${icon('cog')}Admin</button>` : ''}</aside>
+    app.innerHTML = `<div class="shell"><aside class="side"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen" width="190" style="margin-bottom:18px">${demoOK() ? `<h2>Demo league</h2><p>Every person, team and score here is fictional. Changes stay in this browser.</p>${M.PERSONAS.map(([id, l]) => `<button class="who ${V.me === id ? 'on' : ''}" data-a="be" data-x="${id}">${avatar(S.U(id))}<span><b>${esc(S.U(id).dn)}</b><small>${l}</small></span></button>`).join('')}` : ''}<button class="btn p" data-a="go" data-x="live">${icon('tv')}League Live TV</button>${staffOK() ? `<button class="btn" data-a="go" data-x="admin">${icon('cog')}Admin</button>` : ''}</aside>
     <div class="col"><header class="top">${tab ? '' : `<button class="tb" data-a="back" aria-label="Back">${icon('back')}</button>`}${v === 'home' || !title ? '<img class="logo" src="assets/ubergrippen-logo-light.png" alt="Übergrippen">' : `<h1>${title}</h1>`}${demoOK() ? '<button class="demo" data-a="demo">Demo</button>' : ''}<button class="tb" data-a="alerts" aria-label="Notifications${n ? `, ${n} new` : ''}">${icon('bell')}${n ? `<span class="dot">${n > 9 ? '9+' : n}</span>` : ''}</button><button class="tb" data-a="go" data-x="profile" aria-label="Your profile">${avatar(u, 's')}</button></header><main>${S.lockedOut(V.me) && v !== 'signin' ? M.lockedPage() : fn()}</main></div><div></div>
     <nav class="nav" aria-label="Main">${NAV.map(([k, l, i]) => `<button class="${v === k ? 'on' : ''}" ${v === k ? 'aria-current="page"' : ''} data-a="go" data-x="${k}">${icon(i)}${l}</button>`).join('')}</nav></div>`;
   }

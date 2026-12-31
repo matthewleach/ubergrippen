@@ -6,7 +6,7 @@ import { BOARDS, GRADES, gi, gname, division, latestRules, diversity, matchTeam,
 import { SLOTS } from './seed.js';
 import { avatar, emblem, EMBLEMS, photo, badge, icon, qr } from './art.js';
 import { mapSVG } from './map.js';
-import { esc, num, fDay, fDate, fTime, fWd, ago, when, slot, slotS, LOC, list, pl, ord, ring, bar, move, toast, demoOK } from './ui.js';
+import { esc, num, fDay, fDate, fTime, fWd, ago, when, slot, slotS, LOC, list, pl, ord, ring, bar, move, toast, demoOK, staffOK } from './ui.js';
 
 export const V = { me: 'u1', sheet: null, cv: 'list', ph: 'all', board: 'teams', scope: 'round', div: null, loc: '', mk: 'teams', ob: 0, comm: 'feed', rows: 12 };
 const yo = () => S.isY(V.me), ranks = (id, f = {}) => S.ranks(id, { yo: yo(), ...f }); // every list and ranking stays inside your own group
@@ -265,7 +265,7 @@ function profile() {
   <button class="btn w" ${A('go', 'onboarding')}>Edit profile</button>
   ${u.yo ? guardCard() : `${sec('Your privacy')}<div class="card">${Object.entries(PRIV).map(([k, [a, b]]) => `<button class="sw" role="switch" aria-checked="${!!u.priv[k]}" ${A('priv', k)}><span><b>${a}</b><span class="mu sm" style="display:block">${b}</span></span></button>`).join('')}</div>
 `}
-  ${u.team ? `<button class="btn w bad" ${A('leave')}>Leave ${esc(t.name)}</button>` : ''}${demoOK() ? `<button class="btn w" ${A('demo')}>Demo controls</button>` : ''}`;
+  ${u.team ? `<button class="btn w bad" ${A('leave')}>Leave ${esc(t.name)}</button>` : ''}${staffOK() ? `<button class="btn w" ${A('go', 'admin')}>${icon('cog')}Admin dashboard</button>` : ''}${demoOK() ? `<button class="btn w" ${A('demo')}>Demo controls</button>` : ''}`;
 }
 function recap() {
   const u = me(), s = st(), t = myTeam(), wks = Math.ceil((now() - db().rounds[0].start) / (7 * DAY)), k = V.rk || 'me', tot = calc().totals, ts = t?.m.map(x => calc().st[x]) || [], sum = f => ts.reduce((a, x) => a + f(x), 0);
