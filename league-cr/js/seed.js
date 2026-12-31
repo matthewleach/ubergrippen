@@ -7,7 +7,7 @@ import { HOME } from './home.js';
 
 export const SESSION1 = at(2027, 3, 4, 18, 15); // Session 3, week 1 (a Thursday)
 export const DEMO_NOW = at(2027, 3, 9, 18, 15); // Session 3, week 2 (a Tuesday)
-export const DB_VERSION = 29;
+export const DB_VERSION = 30;
 
 const FIRST = 'Jessica Marcus Ryan Sarah Theo Priya Elena Dan Maya Chris Nadia Owen Tessa Luis Hannah Kofi Bree Jonah Mei Andre Lena Sam Imani Cole Rosa Finn Aisha Grant Zoe Mateo Kira Ben Talia Hugo Noor Eli Paige Ravi June Drew Sofia Kai Megan Omar Ivy Trent Leila Nick Dana Pavel Quinn Rosie Amir Holly Jude Carmen Wes Yuki Bella Ike Farah Gabe Nina Rhys Olive Tomas Cleo Dev Marta Shane Vera Abel Joy Curtis Anya Reid Lola Miles Greta Niko Tara Boone Selma Ellis Wren Hector Dahlia Seth Mina Knox Fern Rafael Ada Colin Bianca Otis Leigh Emil Skye Tyrell Hope Ansel Rhea Dustin Lark Silas Petra Dominic Opal Vance Celia Arlo Suki Brock Thea Jamal Edie Lars Pilar Gus Maren Tobias Odessa Flynn Inez Rory Calla Stefan Birdie Lionel Esme Quincy Marisol Hollis Juno Bram Saffron Teddy Viola Percy'.split(' ');
 const TEAMS = ['Dyno Might', 'Slab Happy', 'Beta Late Than Never', 'The Send Off', 'Chalk Talk', 'Crux Control', 'Belay It On Me', 'Jug Life', 'Crimp Daddies', 'Off Belay Cafe', 'Smear Campaign', 'High Gravity Day', 'Flash Mob', 'Rope Dopes', 'Edge Case', 'Knot Today', 'Pinch Hitters', 'Sloper Squad', 'Gaston Station', 'Heel Yeah', 'Peak Performance', 'Rock Bottom', 'Hang Time', 'Mantle Pieces', 'The Undercling Crew', 'Arete Franklin', 'Whip It Good', 'Quickdraw Quartet', 'Take! Take! Take!', 'Mostly Harmless'];
@@ -60,7 +60,7 @@ export function seed(n = HOME === 'D' ? 77 : 59, sess = 2) { // each crag's leag
     teams['t' + (t + 1)] = { id: 't' + (t + 1), name, loc, color: TCOL[t % TCOL.length], emblem: t % 8, m, cap: m[t === 0 ? 1 : int(0, 3)], pref: pick(['Recreational', 'Recreational', 'Competitive']), want: '', created: at(2027, 1, 20 + (t % 10)) };
   });
   const fix = (u, o) => Object.assign(users[u], o);
-  fix('u1', { flash: '5.8', last: 'M', bio: 'Started climbing in January. Slowly learning to trust my feet!', goal: 'Send my first 5.10-', avail: ['Tue-eve', 'Thu-eve', 'Sat-day'], comp: 0, learn: true, int: ['yoga', 'social'], priv: { market: true, profile: true, connect: true, tv: true, photo: true, mkt: true } });
+  fix('u1', { flash: '5.9', last: 'M', bio: 'Started climbing in January. Slowly learning to trust my feet!', goal: 'Send my first 5.10-', avail: ['Tue-eve', 'Thu-eve', 'Sat-day'], comp: 0, learn: true, int: ['yoga', 'social'], priv: { market: true, profile: true, connect: true, tv: true, photo: true, mkt: true } });
   fix('u2', { last: 'H', bio: 'Captain of Dyno Might. I bring the snacks.', avail: ['Tue-eve', 'Thu-eve'], comp: 1, int: ['strength', 'social'] });
   fix('u3', { last: 'C', bio: 'Climbing since college. Ask me about footwork.', avail: ['Tue-eve', 'Thu-eve', 'Sun-day'], mentor: true, comp: 2, int: ['technique', 'projects'] });
   fix('u4', { last: 'L', bio: 'Yoga first, then ropes.', avail: ['Tue-eve', 'Thu-eve', 'Wed-eve'], int: ['yoga', 'projects'] });
@@ -78,14 +78,6 @@ export function seed(n = HOME === 'D' ? 77 : 59, sess = 2) { // each crag's leag
   for (let i = 0; i < 11; i++) person(129 + i, { idx: [3, 5, 9, 4, 7, 2, 10, 6, 3, 8, 12][i] });
   fix('u130', { bio: 'Just moved here and don’t know anyone yet. Hoping to find a team!', avail: ['Tue-eve', 'Thu-eve', 'Sat-day'], int: ['yoga', 'social'], comp: 0, goal: 'Find my climbing people' });
   const free = Object.values(users).filter(u => !u.team);
-
-  // ---- Projects: one of the eight, a little above your level ----
-  const projects = [];
-  for (const u of Object.values(users)) for (const r of ROUNDS.filter(r => r.start <= DEMO_NOW)) {
-    const op = L[r.n + u.loc].filter(x => gi(x.g) > gi(u.start)).slice(0, 2); if (u.id === 'u1' ? r.n === 3 : (chance(0.72) || u.id <= 'u5') && op.length) projects.push({ id: id('p'), u: u.id, r: u.id === 'u1' ? `L3${HOME}3` : pick(op).id, goal: '', ts: r.start + int(0, 3) * DAY + 12 * 36e5, help: u.avail[0] });
-  }
-
-  projects.splice(0, projects.length, ...projects.filter(p => p.u !== 'u1')); // Jessica hasn't starred one yet, so the demo can suggest it
 
   // ---- Activity ----
   const acts = [], photos = [], hour = () => int(17, 20) * 36e5 + int(0, 59) * 6e4;
@@ -107,9 +99,9 @@ export function seed(n = HOME === 'D' ? 77 : 59, sess = 2) { // each crag's leag
       if (here.length > 1 && chance(0.5)) { const ph = here.length > 2 && chance(0.3) ? photo(here, t0, 'crag', pick(capt.team)) : undefined; acts.push({ id: id('m'), t: 'meet', ids: here, by: here[0], k: 'Team climb', ts: t0, st: 'ok', ph }); }
       for (const u of here) {
         const U = users[u], i = gi(U.start) + skill[u]; if (chance(0.045) && u !== 'u1') skill[u]++;
-        const nR = Math.floor(d / 14) + 1, set = L[nR + U.loc], mineP = projects.find(p => p.u === u && routes[p.r].lr === nR && p.ts < t0);
+        const nR = Math.floor(d / 14) + 1, set = L[nR + U.loc], mineP = set.find(r => gi(r.g) > gi(U.flash)) || set.at(-1);
         const go = r => { const k = u + r.id; if (prog[k] === 'sent' || (u === 'u1' && (nR === 3 || r.no > 2))) return; let [o, n] = outcome(gi(r.g) - i, !prog[k]); if (r.id === `L3${HOME}8` && o !== 'attempt') [o, n] = ['attempt', int(1, 3)]; prog[k] = o === 'attempt' ? 'try' : 'sent'; acts.push({ id: id('c'), t: 'climb', u, r: r.id, o, n, ts: t0 + int(5, 100) * 6e4 }); };
-        some(set.filter(r => gi(r.g) <= i + (chance(0.35) ? 6 : 2) && prog[u + r.id] !== 'sent'), int(1, 3)).forEach(go); if (mineP && chance(0.6)) go(routes[mineP.r]);
+        some(set.filter(r => gi(r.g) <= i + (chance(0.35) ? 6 : 2) && prog[u + r.id] !== 'sent'), int(1, 3)).forEach(go); if (chance(0.5)) go(mineP);
         if (chance(0.15)) { // meet someone from outside the team
           const o = pick(Object.values(users).filter(x => x.loc === U.loc && x.team !== U.team && !(x.team && teams[x.team].created > day))), ids = [u, o.id], m = chance(0.35) ? ids.reduce((a, b) => (gi(users[a].start) > gi(users[b].start) ? a : b)) : undefined;
           acts.push({ id: id('m'), t: 'meet', ids, by: u, k: m ? pick(['Help solve a tricky sequence', 'Teach a movement technique']) : 'Trade belays with someone new', mentor: m, ts: t0 + int(10, 90) * 6e4, st: 'ok', ph: chance(0.42) ? photo(ids, t0 + 36e5, pick(['crag', 'crag', 'top']), pick(capt.meet)) : undefined });
@@ -178,7 +170,7 @@ export function seed(n = HOME === 'D' ? 77 : 59, sess = 2) { // each crag's leag
     access,
     v: DB_VERSION, demo: true, sess, now: DEMO_NOW, base: DEMO_NOW, madeReal: null, season: { id: 's27', name: 'Winter Climbing League 2027', goal: 1000, photoVotes: 3, hide: true, revealDay: 7, revealAfter: 'session', fee: null, teamsOpen: true },
     rounds: ROUNDS.map(r => ({ ...r })), rules: [{ v: 1, ts: at(2027, 1, 15), by: 'Demo admin', note: 'Season rules', data: JSON.parse(JSON.stringify(DEFAULT_RULES)) }],
-    challenges: Object.fromEntries(CHALLENGES.map(c => [c.id, { ...c }])), routes, users, teams, projects, acts: acts.filter(a => a.ts <= DEMO_NOW), photos: photos.filter(p => p.ts <= DEMO_NOW),
+    challenges: Object.fromEntries(CHALLENGES.map(c => [c.id, { ...c }])), routes, users, teams, acts: acts.filter(a => a.ts <= DEMO_NOW), photos: photos.filter(p => p.ts <= DEMO_NOW),
     invites: [{ id: 'i1', k: 'req', u: 'u133', t: 't31', st: 'open', ts: at(2027, 3, 9, 12) }, { id: 'i2', k: 'inv', u: 'u130', t: 't32', st: 'open', ts: at(2027, 3, 9, 13) }],
     posts: [
       { id: 'b1', u: 'u10', text: 'Looking for a partner tonight! Happy to climb with beginners.', when: at(2027, 3, 9, 19), len: 2, loc: HOME, type: 'Top rope', lo: '5.8', hi: '5.11-', cap: 2, in: [] },
@@ -200,7 +192,6 @@ function rewind(db) {
   const T = SESSION1, back = DEMO_NOW - T;
   db.acts.forEach(a => { if (a.st === 'wait') a.ts -= back; }); db.acts = db.acts.filter(a => a.ts <= T);
   db.photos.forEach(p => { if (p.st === 'pending' || p.id.startsWith('pv')) p.ts -= back; }); db.photos = db.photos.filter(p => p.ts <= T);
-  db.projects = db.projects.filter(p => p.ts <= T);
   for (const x of [...db.notes, ...db.invites]) if (x.ts > T) x.ts -= back;
   db.posts[0].when -= back; delete db.votes[5];
   for (const t of Object.values(db.teams)) { t.created = Math.min(t.created, T); if (!db.photos.some(p => p.id === t.photo)) delete t.photo; }

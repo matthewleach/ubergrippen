@@ -18,6 +18,12 @@ export function flashGrade(db, st, u, n) {
   const U = db.users[u], own = gi(U.flash), start = own >= 0 ? own : Math.max(0, gi(U.start) - 1);
   return st[u].sends.reduce((m, s) => (s.o === 'flash' && !s.hid && s.n < n ? Math.max(m, s.i) : m), start);
 }
+// Your project for a session, picked for you: the first of the eight that's harder than your flash grade going in. If you've
+// outgrown them all, it's the hardest one. It only looks at finished sessions, so it stays the same until the session is over.
+export function projectOf(db, st, u, n) {
+  const F = flashGrade(db, st, u, n), L = Object.values(db.routes).filter(r => r.lr === n && r.loc === db.users[u].loc).sort((a, b) => a.no - b.no);
+  return L.find(r => gi(r.g) > F) || L.at(-1) || null;
+}
 export const gname = i => GRADES[Math.max(0, Math.min(GRADES.length - 1, Math.floor(i)))];
 export function division(grade, rules) {
   const i = gi(grade), k = rules.divisions.findIndex(d => i <= gi(d.to));
@@ -104,11 +110,10 @@ export function compute(db, opts = {}) {
       if (!r) continue;
       if (rt.lr !== r.n) { add(a.u, r, 'climb', 0, a.id, a.ts, rname(db, rt), `That route belongs to Session ${rt.lr}`); continue; }
       (b[a.r] ??= []).push(a); const k = (s.tried[r.n] ??= new Set()); k.add(rt.no); s.triedMax = Math.max(s.triedMax, k.size);
-      const p = db.projects.find(p => p.u === a.u && p.r === a.r && !p.off && a.ts >= p.ts); // bonus points start when you star it
-      if (p) {
-        const q = ((proj[a.u] ??= {})[r.n] ??= { day0: 0, got: {} }), I = rulesFor(db, r).improve, d = dayOf(a.ts);
-        const once = (k, label) => { if (!q.got[k]) { q.got[k] = 1; add(a.u, r, 'improve', I[k], a.id, a.ts, label); } };
-        if (!q.day0) { q.day0 = d; once('progress', 'Worked your project'); } else if (d !== q.day0) once('return', 'Came back to your project');
+      const q = ((proj[a.u] ??= {})[r.n] ??= { r: projectOf(db, st, a.u, r.n)?.id, n: 0, got: {} });
+      if (q.r === a.r) {
+        const I = rulesFor(db, r).improve, once = (k, label) => { if (!q.got[k]) { q.got[k] = 1; add(a.u, r, 'improve', I[k], a.id, a.ts, label); } };
+        q.n += n; if (q.n >= I.tries || sent) once('tried', sent && q.n < I.tries ? 'Went for your project' : `Gave your project ${I.tries} tries`);
         if (sent) { once('achieve', 'Sent your project'); (projDone[r.n] ??= new Set()).add(a.u); }
       }
     } else if (a.t === 'meet') {
@@ -184,13 +189,6 @@ export function compute(db, opts = {}) {
     let used = 0;
     top.forEach(x => { const ok = used < R.bestOf; if (ok) used++; add(u, r, 'climb', x.v, x.a.id, x.a.ts, x.label, ok ? '' : `Only your best ${R.bestOf} climbs count`); L.at(-1).note = x.note; });
     if (R.tryAll && (st[u].tried[n]?.size || 0) >= SET.count) add(u, r, 'climb', R.tryAll, 'all8', Math.max(...top.map(x => x.a.ts)), 'Tried all eight');
-  }
-  const chose = new Set();
-  for (const p of db.projects) if (st[p.u] && !p.off) for (const r of db.rounds) if (db.routes[p.r]?.lr === r.n && p.ts <= asOf && r.start <= T)
-    if (!chose.has(p.u + r.n) && chose.add(p.u + r.n)) add(p.u, r, 'improve', rulesFor(db, r).improve.choose, 'choose', Math.max(p.ts, r.start), 'Starred a project');
-  for (const p of db.projects) if (p.done && p.done <= asOf) { // staff-approved goals that aren't a send
-    const r = roundAt(db, p.done); if (!r || projDone[r.n]?.has(p.u)) continue;
-    (projDone[r.n] ??= new Set()).add(p.u); add(p.u, r, 'improve', rulesFor(db, r).improve.achieve, p.id, p.done, 'Reached your project goal');
   }
   for (const n in projDone) for (const u of projDone[n]) st[u].projects++;
   for (const { a, r } of adj) if (a.u) { const p = per(a.u, r.n); const pts = Math.max(a.pts, -CATS.reduce((s, c) => s + p[c.id], p.adj)); p.adj += pts; L.push({ u: a.u, n: r.n, cat: 'adj', pts, max: pts, src: a.id, ts: a.ts, label: `Staff adjustment: ${a.why}`, why: '' }); }

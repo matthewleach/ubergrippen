@@ -15,7 +15,7 @@ export const CATS = [
 export const DEFAULT_RULES = {
   caps: { climb: 250, improve: 200, connect: 250, tech: 200, fit: 225 },
   climb: { bestOf: 5, perRoute: 60, attempt: 20, clean: 40, flash: 50, harder: 10, fall: 5, tryAll: 50, lap: 10, lapWithin: 2, lapAfter: 3, lapMax: 2, openTo: '5.8' }, // harder/fall compare with your flash grade, in week 2 of the session
-  improve: { choose: 25, progress: 50, return: 25, achieve: 100 },
+  improve: { tries: 3, tried: 100, achieve: 100 }, // your project: a bonus after this many tries, send or not, and another for the send
   connect: { first: 50, second: 50 },
   tech: { mentor: 50, highFive: 25 },
   highFive: { perWeek: 3, samePairPerRound: 1 },

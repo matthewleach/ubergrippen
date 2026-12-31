@@ -1,7 +1,7 @@
 // Demo data layer. Every write goes through an action here; scores are never written, only recomputed.
 // In production these actions become Supabase functions (see supabase/23-league.sql), so the screens don't change.
 import { seed, DB_VERSION } from './seed.js';
-import { compute, board, roundAt, latestRules, rulesFor, pair, dayOf, badgesFor, gi, matchTeam, diversity, BOARDS, TH, rname, hiddenGrade, flashGrade, gname, week2, revealAt, weekOf, photoWinners } from './engine.js';
+import { compute, board, roundAt, latestRules, rulesFor, pair, dayOf, badgesFor, gi, matchTeam, diversity, BOARDS, TH, rname, hiddenGrade, flashGrade, projectOf, gname, week2, revealAt, weekOf, photoWinners } from './engine.js';
 import { HOME } from './home.js';
 import { DAY, LAPS } from './rules.js';
 import { list, num } from './ui.js';
@@ -117,17 +117,8 @@ export const lapWhy = a => calc().ledger.find(e => e.src === a.id)?.why || '';
 export const addLap = (u, r, k, g) => { const R = rulesFor(db, round()).climb, s = standing(u, r), L = lapsOf(u); const open = k === 'open'; if (!R.lap || !LAPS[k] || (!open && gi(g) < 0) || db.routes[r]?.lr !== round().n) return no('Pick what you did and the grade.'); if (open && !openOk(u)) return no(`Open holds is for flash grades up to ${R.openTo}.`); if (!open && gi(g) < myFlash(u) - R.lapWithin) return no(`Pick something within ${R.lapWithin} grades of your flash grade, ${gname(myFlash(u))}, or harder.`); if (s.o !== 'attempt') return no('Remixes are for routes you’ve tried and haven’t sent.'); if (s.n < R.lapAfter) return no(`Give it ${R.lapAfter} good tries first.`); if (L.some(a => a.r === r)) return no('You already remixed that route.'); if (L.length >= R.lapMax) return no(`${R.lapMax} remixes count each session.`); return commit(d => { d.acts.push({ id: newId('l'), t: 'lap', u, r, k, g: open ? '' : g, ts: now() }); }); };
 export const dropLap = (u, r) => commit(d => { const a = lapsOf(u).find(a => a.r === r); if (!a) return no('Nothing to undo.'); a.void = true; }, true);
 export const voidAct = (id, by, why) => commit(d => { const a = d.acts.find(a => a.id === id); if (!a) return no('Already removed.'); a.void = true; audit(`Reversed a ${a.t === 'climb' ? 'climb' : 'record'} for ${U(a.u || a.by || a.ids?.[0])?.dn}: ${why}`, by); }, true);
-export const setProject = (u, r, goal) => { const p = project(u), sent = x => /flash|clean/.test(standing(u, x).o); if (p?.r === r) return no('That’s already your project.'); if (sent(r)) return no('You already sent that one. Star something you’re still working on.'); if (p && sent(p.r)) return no('You sent your project! Star a new one next session.'); return commit(d => { d.projects.filter(p => p.u === u && !p.off && d.routes[p.r].lr === d.routes[r].lr).forEach(p => { p.off = true; }); d.projects.push({ id: newId('p'), u, r, goal: goal || '', ts: now(), help: U(u).avail[0] }); }, true); };
-// A suggested project. In week 1 it comes from last session: one step past your hardest send. Once you've climbed into week 2 it follows this set:
-// the closest route you've tried and not sent, or the next one up. Works on route numbers only, so it never hints at a grade.
-export const suggestProject = (u, loc = U(u).loc) => {
-  const L = theEight(round().n, loc).map(r => ({ r, ...standing(u, r.id) })), sent = L.filter(x => /flash|clean/.test(x.o)), top = Math.max(0, ...sent.map(x => x.r.no)), open = L.filter(x => x.o === 'attempt');
-  const now2 = isWeek2() && (sent.length || open.length), old = !now2 && theEight(round().n - 1, loc).map(r => ({ r, ...standing(u, r.id) })).filter(x => x.o !== 'none');
-  if (old?.length) { const t = Math.max(0, ...old.filter(x => x.o !== 'attempt').map(x => x.r.no)), aim = Math.max(t, top) + 1, x = L.find(x => x.r.no >= aim && !/flash|clean/.test(x.o)); return x ? { r: x.r, n: x.n, last: true, first: !t } : null; }
-  if (!now2) return null;
-  const x = open.find(x => x.r.no > top) || L.find(x => x.r.no > top && x.o === 'none') || open.at(-1); return x ? { r: x.r, n: x.n } : null;
-};
-export const project = u => db.projects.find(p => p.u === u && !p.off && db.routes[p.r].lr === round().n);
+// Everyone's project is picked for them (projectOf in engine.js): one of the eight, a touch harder than their flash grade.
+export const project = u => { const r = db.users[u] && projectOf(db, calc().st, u, round().n); return r ? { u, r: r.id, help: U(u).avail[0] } : null; };
 // Checklist: classes and workouts. One tap checks it off, another tap takes it back.
 export const checks = (u, ch) => { const all = db.challenges[ch]?.once, r = round(); return db.acts.filter(a => a.t === 'chal' && a.ch === ch && !a.void && (a.u === u || a.w?.includes(u)) && (all || (a.ts >= r.start && a.ts < r.end))); };
 export const check = (u, ch) => { const C = db.challenges[ch]; if (!C?.on) return no('Staff have turned that one off.'); if (checks(u, ch).length >= C.max) return no(C.once ? 'That one counts once for the whole league.' : 'That’s all that counts this session.'); return commit(d => { d.acts.push({ id: newId('x'), t: 'chal', u, ch, ts: now(), st: 'ok' }); }); };
@@ -193,7 +184,7 @@ export const leaveTeam = u => commit(d => { const t = teamOf(u); if (!t) return 
 
 // ---------- Demo simulator: writes real records, so scores and TVs react on their own ----------
 export const SIM = {
-  jess: ['Jessica stars Route 3 and sends it', () => { if (/flash|clean/.test(standing('u1', `L3${HOME}3`).o)) return no('Jessica already sent it. Reset the demo to see it again.'); if (!project('u1')) setProject('u1', `L3${HOME}3`); return setRoute('u1', `L3${HOME}3`, 'clean', standing('u1', `L3${HOME}3`).n + 1); }],
+  jess: ['Jessica sends her project, Route 3', () => { if (/flash|clean/.test(standing('u1', `L3${HOME}3`).o)) return no('Jessica already sent it. Reset the demo to see it again.'); return setRoute('u1', `L3${HOME}3`, 'clean', standing('u1', `L3${HOME}3`).n + 1); }],
   meet: ['Two members make a new connection', () => { const c = calc(), us = Object.values(db.users).filter(u => u.priv.tv && u.team); for (let i = 0; i < 300; i++) { const a = us[Math.floor(Math.random() * us.length)], b = us[Math.floor(Math.random() * us.length)]; if (a.team === b.team || a.loc !== b.loc || c.met[pair(a.id, b.id)]) continue; return commit(d => { const ph = { id: newId('f'), scene: 'crag', ids: [a.id, b.id], ts: now(), cap: 'Met tonight!', st: 'ok', by: a.id, yes: [a.id, b.id], tv: true, mkt: false, v: i * 7 }; d.photos.unshift(ph); d.acts.push({ id: newId('m'), t: 'meet', ids: [a.id, b.id], by: a.id, k: 'Trade belays with someone new', ts: now(), st: 'ok', ph: ph.id }); return { ok: true, msg: `${a.dn} and ${b.dn} just met` }; }); } return no('Everyone has met!'); }],
   lead: ['A new team takes first place', () => {
     const [a, b] = ranks('teams'), t = T(b.id), rn = round().n, us = Object.values(db.users);
