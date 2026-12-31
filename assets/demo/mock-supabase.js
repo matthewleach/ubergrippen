@@ -74,8 +74,18 @@
       T('public', 'apps').forEach(function (a) { if (a.name === 'Crag Chat') a.name = 'CragChat'; });
       DB.v = 15; save();
     }
-    if (!DB || DB.v !== 15) {
-      DB = window.UGDEMO_SEED(); DB.v = 15;
+    if (DB && DB.v === 15) {   // Dec 31: a League for each crag. Denver starts with the settings League has now; the same people are on
+      var LA = T('public', 'apps'), lg = LA.find(function (a) { return a.id === 'league'; });
+      if (lg && !LA.some(function (a) { return a.id === 'league-den'; })) {
+        var ld = Object.assign({}, lg, { id: 'league-den', url: 'league-den/', locations: ['Denver'], sort: lg.sort + 1 });
+        lg.locations = ['Castle Rock']; LA.push(ld);
+        T('public', 'dashboard_pins').forEach(function (p) { var i = (p.app_ids || []).indexOf('league'); if (i >= 0 && p.app_ids.indexOf('league-den') < 0) p.app_ids.splice(i + 1, 0, 'league-den'); });
+        T('public', 'profiles').forEach(function (p) { if ((p.notify_off || []).indexOf('league') >= 0) p.notify_off.push('league-den'); });
+      }
+      DB.v = 16; save();
+    }
+    if (!DB || DB.v !== 16) {
+      DB = window.UGDEMO_SEED(); DB.v = 16;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }

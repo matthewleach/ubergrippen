@@ -14,8 +14,8 @@ What changed:
 
 - **My Apps dashboard:** a simple app list is now everyone's main dashboard. People see only their home crag's apps, can reorder and hide apps (**Edit my dashboard**), and Coming soon apps always sit at the bottom. Admins get a Castle Rock / Denver toggle. The Accounts, Apps and Profile screens open from the button at the bottom. It fits phones, tablets and laptops. Every app now shows the **‹ Apps** back button.
 - **CragChat** (`/crag-chat-cr/`) is one app for both gyms for now, with channels per gym: "Castle Rock · General", "Denver · Find a partner", and so on. Alerts go to that gym's people, and it opens on your home gym's General.
-- **League** (`/league-cr/`) is one app for both gyms for now.
-- The Denver copies (`crag-chat-den/`, `league-den/`) are in the folder but hidden. They're ready for when each gym gets its own (section 4b).
+- **League** has a separate app for each crag: `/league-cr/` (Castle Rock) and `/league-den/` (Denver), each with its own climbers, teams, routes, rankings and TVs. One Access setting covers both, like Jüggerknots.
+- The Denver copy of CragChat (`crag-chat-den/`) is in the folder but hidden. It's ready for when each gym gets its own (section 4b).
 - **AI Ideas** is renamed **Tasks** (`/tasks/`).
 - **ClimbCoach** is updated to the owner's newest version and uses the same light look as the other apps.
 - **League** is updated to the owner's newest version. Its "Climb tonight" partner board is replaced by a button that opens that gym's CragChat in **Find a partner**, so there's only one place to message.
@@ -60,10 +60,10 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | --- | --- |
 | ÜG Route Setting, ClimbCoach, CragChat, CampGrippen | Free for every climber |
 | Jüggerknots | Off until staff turn a family on after they pay. Then it appears on their home screen, until the end date: **Castle Rock May 16, 2027; Denver May 17, 2027**. After that they can view past scores but can't make changes. Other climbers only find it under Edit, with results to look at |
-| League, Mile High | Off until staff turn a person on after they pay in Redpoint. Now set to end **April 12, 2027** (League, the last day of session 5) and **December 31, 2027** (Mile High, a placeholder) |
+| League, Mile High | Off until staff turn a person on after they pay in Redpoint. Now set to end **April 12, 2027** (League at both crags, the last day of session 5) and **December 31, 2027** (Mile High, a placeholder) |
 
 - **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the apps' end dates and choose which apps are free, season or paid (Apps screen).
-- **End dates:** every paid app has one, under Access → the app → **End date** (Jüggerknots has one per crag). Everyone who's on follows it, so moving the date moves it for all of them.
+- **End dates:** every paid app has one, under Access → the app → **End date** (Jüggerknots and League have one per crag). Everyone who's on follows it, so moving the date moves it for all of them.
 - **Override:** Access → **Edit** next to a person → **Their own date**. They show an **Own date** label, and changes to the app's date don't affect them until you switch them back to **Same as everyone**.
 - **New season:** once an end date has passed, set the new one. You'll be asked whether last season's people come back on, or stay off until they pay.
 - **Categories:** everyone who joins is a **Climber** (this replaces Member) with the free apps. Paid apps turn on by themselves if staff already added that email under Access → **Add people by email**, or can be turned on later. Parent, Staff, Setter, Manager and Admin are only set by an Admin or Manager.
@@ -88,7 +88,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | `juggerknot-cr/`, `juggerknot-den/` | Jüggerknots youth comps, Castle Rock and Denver |
 | `camp-cr/`, `camp-den/` | CampGrippen camp check-in (parents at `/camp-cr/`, staff at `/camp-cr/#admin`) |
 | `crag-chat-cr/` | CragChat for both gyms (for now). `crag-chat-den/` is the Denver copy for later; the two `index.html` files are the same and `config.js` says which gym (blank = both) |
-| `league-cr/` | League (Stronger Together) for both gyms (for now). `league-den/` is the Denver copy for later. Still the owner's demo: data lives in each browser |
+| `league-cr/`, `league-den/` | League (Stronger Together) for Castle Rock and Denver. The code is identical except `js/home.js` and the page title, so change both together. Still the owner's demo: data lives in each browser |
 | `setting/` | ÜG Route Setting |
 | `tasks/` | Tasks (Admins only; formerly AI Ideas; its table is still `ai_ideas`) |
 | `mile-high/` | Mile High Climbing Challenge. Still the owner's demo: data lives in each browser. Built from the owner's `Mile-High` repo |
@@ -171,9 +171,9 @@ Run in Supabase → **SQL Editor**, one file per query, in this order. Every fil
 | `25-mile-high.sql` | Mile High tile |
 | `90-move-tools.sql` | Only for the original move (appendix) |
 
-### 4b. Later: separate CragChat and League per gym
+### 4b. Later: separate CragChat per gym
 
-When you're ready for each gym to have its own CragChat and League:
+League is already split (`live-setup/29-league-per-crag.sql` for the live site). When you're ready for each gym to have its own CragChat (**check the script first: it was written to add Denver's League too**):
 
 1. In `scripts/make-config.js`, change `gym: ''` to `gym: 'Castle Rock'` on the `crag-chat-cr` line.
 2. Run `supabase/later-split-per-gym.sql`. It adds the Denver apps to the dashboard with the same roles, pins and alert settings, and points Denver chat alerts to `/crag-chat-den/`.

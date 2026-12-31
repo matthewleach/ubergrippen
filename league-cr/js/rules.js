@@ -50,7 +50,6 @@ export const CHALLENGES = [
   c('other-team', 'Climb with another team', 'Meet someone new', 'meet', 'Climb with someone from a different team.'),
   c('free-agent', 'Climb with a free agent', 'Meet someone new', 'meet', 'Help someone without a team feel at home.'),
   c('introduce', 'Introduce two climbers', 'Meet someone new', 'meet', 'Bring two people together for a climb.'),
-  c('other-crag', 'Climb with someone from the other ÜG', 'Meet someone new', 'meet', 'Castle Rock meets Denver.'),
   c('joint', 'Organize a joint team climb', 'Meet someone new', 'meet', 'Two or more climbers from each team.'),
   c('reconnect', 'Reconnect with someone you’ve met', 'Meet someone new', 'meet', 'A second climb on a different day.'),
   c('social', 'Attend a league social', 'Meet someone new', 'connect', 'Show up and say hi.', 25, { verify: 'Staff check-in' }),

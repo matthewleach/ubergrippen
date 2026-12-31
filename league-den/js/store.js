@@ -2,10 +2,11 @@
 // In production these actions become Supabase functions (see supabase/23-league.sql), so the screens don't change.
 import { seed, DB_VERSION } from './seed.js';
 import { compute, board, roundAt, latestRules, rulesFor, pair, dayOf, badgesFor, gi, matchTeam, diversity, BOARDS, TH, rname, hiddenGrade, flashGrade, gname, week2, revealAt, weekOf, photoWinners } from './engine.js';
+import { HOME } from './home.js';
 import { DAY, LAPS } from './rules.js';
 import { list, num } from './ui.js';
 
-const KEY = 'ugst-demo-den', chan = 'BroadcastChannel' in self ? new BroadcastChannel(KEY) : null;
+const KEY = HOME === 'D' ? 'ugst-demo-den' : 'ugst-demo', chan = 'BroadcastChannel' in self ? new BroadcastChannel(KEY) : null;
 let memOnly = null, subs = new Set(), cache = {}, calcNow = null, uid = 0;
 const real = () => Date.now();
 const load = () => { try { const d = JSON.parse(localStorage.getItem(KEY)); return d && d.v === DB_VERSION ? d : null; } catch { return null; } };
@@ -34,7 +35,7 @@ export const syncHub = (a, ok) => {
   for (const [yo, n] of [[false, want.a], [true, want.y]]) {
     const L = mine.filter(x => !!x.yo === yo).sort((x, y) => (y.u ? 1 : 0) - (x.u ? 1 : 0)); // people already set up keep their spot first
     L.forEach((x, i) => { const st = i < n ? (x.u ? 'in' : 'open') : 'off'; if (x.st !== st) plan.push(d => { const t = d.access.find(q => q.id === x.id); if (t.u || st !== 'off') t.st = st; else d.access = d.access.filter(q => q !== t); }); });
-    for (let i = L.length; i < n; i++) plan.push(d => d.access.push({ id: newId('a'), email, yo, loc: a.crag === 'Denver' ? 'D' : 'C', st: 'open', u: null, hub: true, ts: now() }));
+    for (let i = L.length; i < n; i++) plan.push(d => d.access.push({ id: newId('a'), email, yo, loc: HOME, st: 'open', u: null, hub: true, ts: now() }));
   }
   if (plan.length) commit(d => { plan.forEach(f => f(d)); }, true);
   return db.access.filter(x => x.email === email && x.st !== 'off');
@@ -192,7 +193,7 @@ export const leaveTeam = u => commit(d => { const t = teamOf(u); if (!t) return 
 
 // ---------- Demo simulator: writes real records, so scores and TVs react on their own ----------
 export const SIM = {
-  jess: ['Jessica stars Route 3 and sends it', () => { if (/flash|clean/.test(standing('u1', 'L3C3').o)) return no('Jessica already sent it. Reset the demo to see it again.'); if (!project('u1')) setProject('u1', 'L3C3'); return setRoute('u1', 'L3C3', 'clean', standing('u1', 'L3C3').n + 1); }],
+  jess: ['Jessica stars Route 3 and sends it', () => { if (/flash|clean/.test(standing('u1', `L3${HOME}3`).o)) return no('Jessica already sent it. Reset the demo to see it again.'); if (!project('u1')) setProject('u1', `L3${HOME}3`); return setRoute('u1', `L3${HOME}3`, 'clean', standing('u1', `L3${HOME}3`).n + 1); }],
   meet: ['Two members make a new connection', () => { const c = calc(), us = Object.values(db.users).filter(u => u.priv.tv && u.team); for (let i = 0; i < 300; i++) { const a = us[Math.floor(Math.random() * us.length)], b = us[Math.floor(Math.random() * us.length)]; if (a.team === b.team || a.loc !== b.loc || c.met[pair(a.id, b.id)]) continue; return commit(d => { const ph = { id: newId('f'), scene: 'crag', ids: [a.id, b.id], ts: now(), cap: 'Met tonight!', st: 'ok', by: a.id, yes: [a.id, b.id], tv: true, mkt: false, v: i * 7 }; d.photos.unshift(ph); d.acts.push({ id: newId('m'), t: 'meet', ids: [a.id, b.id], by: a.id, k: 'Trade belays with someone new', ts: now(), st: 'ok', ph: ph.id }); return { ok: true, msg: `${a.dn} and ${b.dn} just met` }; }); } return no('Everyone has met!'); }],
   lead: ['A new team takes first place', () => {
     const [a, b] = ranks('teams'), t = T(b.id), rn = round().n, us = Object.values(db.users);

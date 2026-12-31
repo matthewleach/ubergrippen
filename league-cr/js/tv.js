@@ -5,6 +5,7 @@ import { DAY, HF } from './rules.js';
 import { gi, badgesFor, latestRules, revealAt, division, pair, diversity } from './engine.js';
 import { avatar, emblem, photo, icon, qr, badge } from './art.js';
 import { mapSVG } from './map.js';
+import { HOME } from './home.js';
 import { esc, num, fDay, fTime, fDate, when, list, pl, ord, LOC, slotS, calm } from './ui.js';
 
 const db = () => S.db, on = u => !!U(u)?.priv.tv && !U(u).yo, // youth are never named or pictured on a TV
@@ -92,7 +93,7 @@ export const SCENES = {
 
   map: { name: 'Connection map', cls: 'sMa', html: () => { const t = calc().totals; return `<canvas width="1920" height="930"></canvas><div class="mc"><h1>This is us</h1><p>Every line is two people who climbed together.</p><p class="mw"></p></div><div class="mn"><div>${count(t.active)}<span>climbers</span></div><div><b class="mk">0</b><span>connections</span></div><div><b class="mx">0</b><span>across teams</span></div></div>`; }, run: (el, c) => drawMap(el, c) },
 };
-const eights = c => S.theEight(round().n, c?.loc || c?.disp?.home || 'C');
+const eights = c => S.theEight(round().n, c?.loc || c?.disp?.home || HOME);
 const dayWord = ts => (Math.floor(ts / DAY) === Math.floor(now() / DAY) ? 'Met today.' : `Met ${fDay(ts)}.`);
 const meets = () => calc().feed.filter(f => f.k === 'meet' && f.cross && f.ids.every(on)).reverse().map(f => ({ ...f, a: db().acts.find(a => a.id === f.src) })).sort((a, b) => !!db().photos.find(p => p.id === b.a?.ph && pic(p)) - !!db().photos.find(p => p.id === a.a?.ph && pic(p)));
 const pbs = () => calc().feed.filter(f => f.k === 'pb' && on(f.u)), hfs = () => db().acts.filter(a => a.t === 'hf' && a.tv && !a.void && a.msg && on(a.u) && on(a.to)), free = () => Object.values(db().users).filter(u => !u.yo && !u.team && u.priv.market && u.priv.tv);

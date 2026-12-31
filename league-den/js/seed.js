@@ -3,10 +3,11 @@
 import { DAY, at, DEFAULT_RULES, ROUNDS, CHALLENGES, SET } from './rules.js';
 import { gi, gname } from './engine.js';
 import { ROPES } from './map.js';
+import { HOME } from './home.js';
 
 export const SESSION1 = at(2027, 3, 4, 18, 15); // Session 3, week 1 (a Thursday)
 export const DEMO_NOW = at(2027, 3, 9, 18, 15); // Session 3, week 2 (a Tuesday)
-export const DB_VERSION = 28;
+export const DB_VERSION = 29;
 
 const FIRST = 'Jessica Marcus Ryan Sarah Theo Priya Elena Dan Maya Chris Nadia Owen Tessa Luis Hannah Kofi Bree Jonah Mei Andre Lena Sam Imani Cole Rosa Finn Aisha Grant Zoe Mateo Kira Ben Talia Hugo Noor Eli Paige Ravi June Drew Sofia Kai Megan Omar Ivy Trent Leila Nick Dana Pavel Quinn Rosie Amir Holly Jude Carmen Wes Yuki Bella Ike Farah Gabe Nina Rhys Olive Tomas Cleo Dev Marta Shane Vera Abel Joy Curtis Anya Reid Lola Miles Greta Niko Tara Boone Selma Ellis Wren Hector Dahlia Seth Mina Knox Fern Rafael Ada Colin Bianca Otis Leigh Emil Skye Tyrell Hope Ansel Rhea Dustin Lark Silas Petra Dominic Opal Vance Celia Arlo Suki Brock Thea Jamal Edie Lars Pilar Gus Maren Tobias Odessa Flynn Inez Rory Calla Stefan Birdie Lionel Esme Quincy Marisol Hollis Juno Bram Saffron Teddy Viola Percy'.split(' ');
 const TEAMS = ['Dyno Might', 'Slab Happy', 'Beta Late Than Never', 'The Send Off', 'Chalk Talk', 'Crux Control', 'Belay It On Me', 'Jug Life', 'Crimp Daddies', 'Off Belay Cafe', 'Smear Campaign', 'High Gravity Day', 'Flash Mob', 'Rope Dopes', 'Edge Case', 'Knot Today', 'Pinch Hitters', 'Sloper Squad', 'Gaston Station', 'Heel Yeah', 'Peak Performance', 'Rock Bottom', 'Hang Time', 'Mantle Pieces', 'The Undercling Crew', 'Arete Franklin', 'Whip It Good', 'Quickdraw Quartet', 'Take! Take! Take!', 'Mostly Harmless'];
@@ -26,7 +27,7 @@ const MSG = {
 // Demo ability numbers are finer than the grade scale: this squeezes them onto it.
 const sc = i => (i < 3 ? 0 : i < 5 ? i - 2 : 3 + Math.floor((i - 5) / 4) * 3 + [0, 1, 1, 2][(i - 5) % 4]);
 
-export function seed(n = 59, sess = 2) {
+export function seed(n = HOME === 'D' ? 77 : 59, sess = 2) { // each crag's league has its own made-up season
   let s = n; // mulberry32
   const rnd = () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const pick = a => a[Math.floor(rnd() * a.length)], int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), chance = p => rnd() < p;
@@ -35,12 +36,12 @@ export function seed(n = 59, sess = 2) {
 
   // ---- Routes: the league's eight, at each crag, for the rounds that have started. Map spots are made up. ----
   const routes = {}, L = {};
-  for (const loc of ['C', 'D']) for (const r of ROUNDS.filter(r => r.start <= DEMO_NOW)) { const got = [], all = Object.entries(ROPES[loc]); while (got.length < 8) { const [k, p] = pick(all); if (got.every(q => Math.hypot(q[1][0] - p[0], q[1][1] - p[1]) > 215)) got.push([+k, p]); } got.forEach(([sta], i) => { const k = `L${r.n}${loc}${i + 1}`; (L[r.n + loc] ??= []).push(routes[k] = { id: k, lr: r.n, no: i + 1, loc, sta, g: SET.grades[i], ft: 40 }); }); }
+  for (const loc of [HOME]) for (const r of ROUNDS.filter(r => r.start <= DEMO_NOW)) { const got = [], all = Object.entries(ROPES[loc]); while (got.length < 8) { const [k, p] = pick(all); if (got.every(q => Math.hypot(q[1][0] - p[0], q[1][1] - p[1]) > 215)) got.push([+k, p]); } got.forEach(([sta], i) => { const k = `L${r.n}${loc}${i + 1}`; (L[r.n + loc] ??= []).push(routes[k] = { id: k, lr: r.n, no: i + 1, loc, sta, g: SET.grades[i], ft: 40 }); }); }
 
   // ---- People ----
   const users = {}, dist = [3, 3, 3, 2, 1, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 10, 11, 12, 13];
   const person = (i, o = {}) => {
-    const u = 'u' + (i + 1), dn = FIRST[i % FIRST.length], idx = o.idx ?? pick(dist), loc = o.loc || 'C', start = gname(sc(idx));
+    const u = 'u' + (i + 1), dn = FIRST[i % FIRST.length], idx = o.idx ?? pick(dist), loc = HOME, start = gname(sc(idx));
     const base = some(SLOTS.filter(x => x.endsWith('eve') || /Sat|Sun/.test(x)), int(2, 5));
     return (users[u] = {
       id: u, first: dn, last: 'ABCDEFGHJKLMNPRSTVW'[int(0, 18)], dn, loc, exp: idx < 4 ? 'New to climbing' : idx < 7 ? '1–2 years' : idx < 10 ? '3–5 years' : 'More than 5 years', start, typ: start, flash: gname(sc(idx - 2)),
@@ -51,7 +52,7 @@ export function seed(n = 59, sess = 2) {
   };
   const teams = {}; const slotsOf = [];
   TEAMS.forEach((name, t) => {
-    const loc = t % 10 < 7 ? 'C' : 'D', slot = some(SLOTS.filter(x => x.endsWith('eve') || /Sat|Sun/.test(x)), 2), m = []; slotsOf.push(slot);
+    const loc = HOME, slot = some(SLOTS.filter(x => x.endsWith('eve') || /Sat|Sun/.test(x)), 2), m = []; slotsOf.push(slot);
     for (let k = 0; k < 4; k++) {
       const i = t * 4 + k, fix = t === 0 ? [{ idx: 3 }, { idx: 5 }, { idx: 11 }, { idx: 7 }][k] : t === 1 && !k ? { idx: 13 } : k === 0 && t % 3 ? { idx: int(2, 4) } : {};
       const u = person(i, { loc, ...fix }); u.avail = [...new Set([...slot, ...u.avail])].slice(0, 5); u.team = 't' + (t + 1); m.push(u.id);
@@ -71,17 +72,17 @@ export function seed(n = 59, sess = 2) {
   // Teams still forming, and free agents
   [['Second Wind', ['Tue-eve', 'Thu-eve'], 3, 'One more climber for Tuesday nights. All levels, really.'], ['Chalk Is Cheap', ['Mon-eve', 'Wed-eve'], 2, 'Two spots open. We’d love a newer climber or two.'], ['Weekend Worriers', ['Sat-day', 'Sun-day'], 3, 'Saturday mornings, then breakfast.']].forEach(([name, slot, n, want], t) => {
     const tid = 't' + (31 + t), m = [];
-    for (let k = 0; k < n; k++) { const u = person(120 + t * 3 + k, { loc: 'C', idx: [6, 8, 12][k] ?? 6 }); u.avail = [...slot]; u.team = tid; m.push(u.id); }
-    teams[tid] = { id: tid, name, loc: 'C', color: TCOL[(t * 4 + 2) % TCOL.length], emblem: (t + 3) % 8, m, cap: m[0], pref: 'Recreational', want, created: at(2027, 3, 2 + t) };
+    for (let k = 0; k < n; k++) { const u = person(120 + t * 3 + k, { idx: [6, 8, 12][k] ?? 6 }); u.avail = [...slot]; u.team = tid; m.push(u.id); }
+    teams[tid] = { id: tid, name, loc: HOME, color: TCOL[(t * 4 + 2) % TCOL.length], emblem: (t + 3) % 8, m, cap: m[0], pref: 'Recreational', want, created: at(2027, 3, 2 + t) };
   });
-  for (let i = 0; i < 11; i++) person(129 + i, { loc: i % 4 === 3 ? 'D' : 'C', idx: [3, 5, 9, 4, 7, 2, 10, 6, 3, 8, 12][i] });
+  for (let i = 0; i < 11; i++) person(129 + i, { idx: [3, 5, 9, 4, 7, 2, 10, 6, 3, 8, 12][i] });
   fix('u130', { bio: 'Just moved here and don’t know anyone yet. Hoping to find a team!', avail: ['Tue-eve', 'Thu-eve', 'Sat-day'], int: ['yoga', 'social'], comp: 0, goal: 'Find my climbing people' });
   const free = Object.values(users).filter(u => !u.team);
 
   // ---- Projects: one of the eight, a little above your level ----
   const projects = [];
   for (const u of Object.values(users)) for (const r of ROUNDS.filter(r => r.start <= DEMO_NOW)) {
-    const op = L[r.n + u.loc].filter(x => gi(x.g) > gi(u.start)).slice(0, 2); if (u.id === 'u1' ? r.n === 3 : (chance(0.72) || u.id <= 'u5') && op.length) projects.push({ id: id('p'), u: u.id, r: u.id === 'u1' ? 'L3C3' : pick(op).id, goal: '', ts: r.start + int(0, 3) * DAY + 12 * 36e5, help: u.avail[0] });
+    const op = L[r.n + u.loc].filter(x => gi(x.g) > gi(u.start)).slice(0, 2); if (u.id === 'u1' ? r.n === 3 : (chance(0.72) || u.id <= 'u5') && op.length) projects.push({ id: id('p'), u: u.id, r: u.id === 'u1' ? `L3${HOME}3` : pick(op).id, goal: '', ts: r.start + int(0, 3) * DAY + 12 * 36e5, help: u.avail[0] });
   }
 
   projects.splice(0, projects.length, ...projects.filter(p => p.u !== 'u1')); // Jessica hasn't starred one yet, so the demo can suggest it
@@ -107,7 +108,7 @@ export function seed(n = 59, sess = 2) {
       for (const u of here) {
         const U = users[u], i = gi(U.start) + skill[u]; if (chance(0.045) && u !== 'u1') skill[u]++;
         const nR = Math.floor(d / 14) + 1, set = L[nR + U.loc], mineP = projects.find(p => p.u === u && routes[p.r].lr === nR && p.ts < t0);
-        const go = r => { const k = u + r.id; if (prog[k] === 'sent' || (u === 'u1' && (nR === 3 || r.no > 2))) return; let [o, n] = outcome(gi(r.g) - i, !prog[k]); if (r.id === 'L3C8' && o !== 'attempt') [o, n] = ['attempt', int(1, 3)]; prog[k] = o === 'attempt' ? 'try' : 'sent'; acts.push({ id: id('c'), t: 'climb', u, r: r.id, o, n, ts: t0 + int(5, 100) * 6e4 }); };
+        const go = r => { const k = u + r.id; if (prog[k] === 'sent' || (u === 'u1' && (nR === 3 || r.no > 2))) return; let [o, n] = outcome(gi(r.g) - i, !prog[k]); if (r.id === `L3${HOME}8` && o !== 'attempt') [o, n] = ['attempt', int(1, 3)]; prog[k] = o === 'attempt' ? 'try' : 'sent'; acts.push({ id: id('c'), t: 'climb', u, r: r.id, o, n, ts: t0 + int(5, 100) * 6e4 }); };
         some(set.filter(r => gi(r.g) <= i + (chance(0.35) ? 6 : 2) && prog[u + r.id] !== 'sent'), int(1, 3)).forEach(go); if (mineP && chance(0.6)) go(routes[mineP.r]);
         if (chance(0.15)) { // meet someone from outside the team
           const o = pick(Object.values(users).filter(x => x.loc === U.loc && x.team !== U.team && !(x.team && teams[x.team].created > day))), ids = [u, o.id], m = chance(0.35) ? ids.reduce((a, b) => (gi(users[a].start) > gi(users[b].start) ? a : b)) : undefined;
@@ -123,7 +124,7 @@ export function seed(n = 59, sess = 2) {
     }
   }
   // Jessica's story: flashed 1, sent 2, and seven goes at Route 3, her first 5.10-
-  [['L3C1', 'flash', 1, 2, 18], ['L3C2', 'clean', 3, 2, 19], ['L3C3', 'attempt', 2, 4, 17], ['L3C3', 'attempt', 2, 6, 15], ['L3C3', 'attempt', 3, 7, 14]].forEach(([r, o, n, d, h]) => acts.push({ id: id('c'), t: 'climb', u: 'u1', r, o, n, ts: at(2027, 3, d, h, 20) }));
+  [[`L3${HOME}1`, 'flash', 1, 2, 18], [`L3${HOME}2`, 'clean', 3, 2, 19], [`L3${HOME}3`, 'attempt', 2, 4, 17], [`L3${HOME}3`, 'attempt', 2, 6, 15], [`L3${HOME}3`, 'attempt', 3, 7, 14]].forEach(([r, o, n, d, h]) => acts.push({ id: id('c'), t: 'climb', u: 'u1', r, o, n, ts: at(2027, 3, d, h, 20) }));
   acts.push({ id: id('h'), t: 'hf', u: 'u1', to: 'u3', k: 'improve', msg: 'I was stuck on Route 3 and Ryan helped me figure out my footwork. So close now!', ts: at(2027, 3, 7, 15), tv: true });
   acts.push({ id: id('h'), t: 'hf', u: 'u3', to: 'u1', k: 'beyond', msg: 'Seven tries and you smile every time. That send is coming.', ts: at(2027, 3, 8, 9, 5), tv: true });
   acts.push({ id: id('m'), t: 'meet', ids: ['u1', 'u3'], by: 'u3', mentor: 'u3', k: 'Help on a teammate’s project', ts: at(2027, 3, 7, 14), st: 'ok' });
@@ -147,8 +148,8 @@ export function seed(n = 59, sess = 2) {
   const YN = 'Nia Otto Pippa Arjun Tilly Caden Luz Emmett Hazel Idris Poppy Soren Winnie Malik Freya Beck Daisy Kenji Mabel Ruben Ivory Oskar Penny Rashad Clover Enzo'.split(' '), YT = ['Gecko Gang', 'Tiny Crimpers', 'Chalk Ness Monsters', 'Send It Squad', 'Sticky Fingers', 'Up and Up'], BAND = ['12 and under', '13 to 15', '16 to 18'];
   YN.forEach((dn, i) => {
     const idx = i ? int(1, 8) : 2, u = 'y' + (i + 1), t = i < 23 ? Math.floor(i / 4) : -1, look = Array.from({ length: 6 }, () => int(0, 999)); if (look[4] % 7 === 2) look[4]++; if (look[3] % 9 === 6) look[3]++;
-    users[u] = { id: u, yo: true, band: t < 0 ? pick(BAND) : BAND[t % 3], guard: { name: 'Demo parent', ok: true }, first: dn, last: 'ABCDEFGHJKLMNPRSTVW'[int(0, 18)], dn, loc: 'C', exp: 'New to climbing', start: gname(sc(idx)), typ: gname(sc(idx)), flash: gname(sc(idx - 2)), rope: 'Top rope', avail: some(SLOTS.filter(x => /eve|Sat|Sun/.test(x)), 3), comp: int(0, 1), int: some(['strength', 'technique', 'projects', 'social'], 2), mentor: false, learn: true, goal: '', bio: '', shirt: pick(['S', 'M', 'L']), team: t < 0 ? null : 'yt' + (t + 1), look, joined: at(2027, 1, 20), priv: { market: true, profile: true, connect: true, tv: false, photo: chance(0.7), mkt: chance(0.3) } };
-    if (t >= 0) (teams['yt' + (t + 1)] ??= { id: 'yt' + (t + 1), yo: true, name: YT[t], loc: 'C', color: TCOL[(t * 3 + 1) % TCOL.length], emblem: (t * 3 + 1) % 8, m: [], cap: u, pref: 'Recreational', want: t === 5 ? 'One more climber, any level.' : '', created: at(2027, 1, 25) }).m.push(u);
+    users[u] = { id: u, yo: true, band: t < 0 ? pick(BAND) : BAND[t % 3], guard: { name: 'Demo parent', ok: true }, first: dn, last: 'ABCDEFGHJKLMNPRSTVW'[int(0, 18)], dn, loc: HOME, exp: 'New to climbing', start: gname(sc(idx)), typ: gname(sc(idx)), flash: gname(sc(idx - 2)), rope: 'Top rope', avail: some(SLOTS.filter(x => /eve|Sat|Sun/.test(x)), 3), comp: int(0, 1), int: some(['strength', 'technique', 'projects', 'social'], 2), mentor: false, learn: true, goal: '', bio: '', shirt: pick(['S', 'M', 'L']), team: t < 0 ? null : 'yt' + (t + 1), look, joined: at(2027, 1, 20), priv: { market: true, profile: true, connect: true, tv: false, photo: chance(0.7), mkt: chance(0.3) } };
+    if (t >= 0) (teams['yt' + (t + 1)] ??= { id: 'yt' + (t + 1), yo: true, name: YT[t], loc: HOME, color: TCOL[(t * 3 + 1) % TCOL.length], emblem: (t * 3 + 1) % 8, m: [], cap: u, pref: 'Recreational', want: t === 5 ? 'One more climber, any level.' : '', created: at(2027, 1, 25) }).m.push(u);
   });
   ['y1', 'y2', 'y3', 'y4'].forEach(u => { users[u].priv.photo = true; }); ['y1', 'y2'].forEach(u => { users[u].priv.mkt = true; });
   const YTM = Object.values(teams).filter(t => t.yo);
@@ -156,7 +157,7 @@ export function seed(n = 59, sess = 2) {
     if (!chance(0.36)) continue; const here = t.m.filter(() => chance(0.75)), t0 = ROUNDS[0].start + d * DAY + 15.5 * 36e5 + int(0, 60) * 6e4, nR = Math.floor(d / 14) + 1; if (!here.length) continue;
     if (here.length > 1) acts.push({ id: id('m'), t: 'meet', ids: here, by: here[0], k: 'Team climb', ts: t0, st: 'ok' });
     for (const u of here) {
-      const i = gi(users[u].start); some(L[nR + 'C'].filter(r => gi(r.g) <= i + 3 && prog[u + r.id] !== 'sent' && !(u === 'y1' && nR === 3 && r.no > 2)), int(1, 2)).forEach(r => { const [o, n] = outcome(gi(r.g) - i, !prog[u + r.id]); prog[u + r.id] = o === 'attempt' ? 'try' : 'sent'; acts.push({ id: id('c'), t: 'climb', u, r: r.id, o, n, ts: t0 + int(5, 80) * 6e4 }); });
+      const i = gi(users[u].start); some(L[nR + HOME].filter(r => gi(r.g) <= i + 3 && prog[u + r.id] !== 'sent' && !(u === 'y1' && nR === 3 && r.no > 2)), int(1, 2)).forEach(r => { const [o, n] = outcome(gi(r.g) - i, !prog[u + r.id]); prog[u + r.id] = o === 'attempt' ? 'try' : 'sent'; acts.push({ id: id('c'), t: 'climb', u, r: r.id, o, n, ts: t0 + int(5, 80) * 6e4 }); });
       if (chance(0.16)) { const o = pick(pick(YTM.filter(x => x !== t)).m); acts.push({ id: id('m'), t: 'meet', ids: [u, o], by: u, k: 'Climb with another team', ts: t0 + int(10, 80) * 6e4, st: 'ok' }); if (chance(0.6)) acts.push({ id: id('h'), t: 'hf', u, to: o, k: pick(['welcome', 'encourage', 'improve']), msg: '', ts: t0 + 2 * 36e5 }); }
       if (chance(0.08)) acts.push({ id: id('x'), t: 'chal', u, ch: 'strength', ts: t0, st: 'ok' });
     }
@@ -164,14 +165,14 @@ export function seed(n = 59, sess = 2) {
   acts.push({ id: id('m'), t: 'meet', ids: ['y5', 'y1'], by: 'y5', k: 'Trade belays with someone new', ts: at(2027, 3, 9, 17, 10), st: 'wait', ok: ['y5'] });
   [[['y1', 'y2'], 3, 'crag', 'We stuck to the wall like geckos.'], [['y1', 'y2', 'y3', 'y4'], 2, 'crag', 'Gecko Gang, assembled.']].forEach(([ids, d, sc, cap]) => { const p = photo(ids, at(2027, 3, d, 17), sc, cap); if (p && ids.length === 4) teams.yt1.photo = p; });
 
-  acts.push({ id: id('c'), t: 'climb', u: 'u1', r: 'L2C3', o: 'attempt', n: 4, ts: at(2027, 2, 25, 18, 30) });
+  acts.push({ id: id('c'), t: 'climb', u: 'u1', r: `L2${HOME}3`, o: 'attempt', n: 4, ts: at(2027, 2, 25, 18, 30) });
   // Challenge laps, for some of the routes people tried hard and couldn't send
   const hard = {}; for (const a of acts) if (a.t === 'climb') { const h = (hard[a.u + a.r] ??= { u: a.u, r: a.r, n: 0 }); h.n += a.n || 1; h.ts = Math.max(h.ts || 0, a.ts); if (a.o !== 'attempt') h.sent = 1; }
   const lapN = {}; Object.values(hard).filter(h => h.n > 2 && !h.sent && !(h.u === 'u1' && routes[h.r].lr === 3)).forEach((h, i) => { const k = h.u + routes[h.r].lr; if ((i % 2 && h.u !== 'u1') || lapN[k] > 1) return; lapN[k] = (lapN[k] || 0) + 1; acts.push({ id: id('l'), t: 'lap', u: h.u, r: h.r, k: i % 4 ? 'short' : 'hover', g: h.u === 'u1' ? '5.9' : gname(Math.max(0, gi(users[h.u].flash) + 1 + (i % 2))), ts: h.ts + 20 * 6e4 }); });
 
   // Who may use the league app. Sales happen in Redpoint; staff add the paid email here. One row = one paid spot.
   const mail = u => (u.yo ? `parent.of.${u.dn}` : `${u.dn}.${u.last}${u.id.slice(1)}`).toLowerCase() + '@example.com';
-  const access = [...Object.values(users).map(u => ({ id: 'a' + u.id, email: mail(u), yo: !!u.yo, loc: u.loc, st: 'in', u: u.id, ts: u.joined })), ...[['newclimber@example.com', false, 'C'], ['parent@example.com', true, 'C'], ['parent@example.com', true, 'C'], ['denver@example.com', false, 'D']].map(([email, yo, loc], i) => ({ id: 'aw' + i, email, yo, loc, st: 'open', u: null, ts: at(2027, 3, 3, 12 + i) }))];
+  const access = [...Object.values(users).map(u => ({ id: 'a' + u.id, email: mail(u), yo: !!u.yo, loc: u.loc, st: 'in', u: u.id, ts: u.joined })), ...[['newclimber@example.com', false], ['parent@example.com', true], ['parent@example.com', true]].map(([email, yo], i) => ({ id: 'aw' + i, email, yo, loc: HOME, st: 'open', u: null, ts: at(2027, 3, 3, 12 + i) }))];
 
   const db = {
     access,
@@ -180,16 +181,16 @@ export function seed(n = 59, sess = 2) {
     challenges: Object.fromEntries(CHALLENGES.map(c => [c.id, { ...c }])), routes, users, teams, projects, acts: acts.filter(a => a.ts <= DEMO_NOW), photos: photos.filter(p => p.ts <= DEMO_NOW),
     invites: [{ id: 'i1', k: 'req', u: 'u133', t: 't31', st: 'open', ts: at(2027, 3, 9, 12) }, { id: 'i2', k: 'inv', u: 'u130', t: 't32', st: 'open', ts: at(2027, 3, 9, 13) }],
     posts: [
-      { id: 'b1', u: 'u10', text: 'Looking for a partner tonight! Happy to climb with beginners.', when: at(2027, 3, 9, 19), len: 2, loc: 'C', type: 'Top rope', lo: '5.8', hi: '5.11-', cap: 2, in: [] },
-      { id: 'b2', u: 'u18', text: 'Easy laps and good company. New climbers welcome.', when: at(2027, 3, 16, 18), len: 2, loc: 'C', type: 'Top rope', lo: '5.7', hi: '5.9', cap: 3, in: ['u22'], rep: 'Every Tuesday' },
-      { id: 'b3', u: 'u7', text: 'Working the hard end of the eight. Could use a patient belayer.', when: at(2027, 3, 11, 18, 30), len: 2, loc: 'C', type: 'Top rope or lead', lo: '5.10', hi: '5.12-', cap: 1, in: [] },
-      { id: 'b4', u: 'u31', text: 'Sunday afternoon climbing in Denver.', when: at(2027, 3, 14, 14), len: 3, loc: 'D', type: 'Top rope', lo: '5.8', hi: '5.10+', cap: 4, in: ['u30'] },
+      { id: 'b1', u: 'u10', text: 'Looking for a partner tonight! Happy to climb with beginners.', when: at(2027, 3, 9, 19), len: 2, loc: HOME, type: 'Top rope', lo: '5.8', hi: '5.11-', cap: 2, in: [] },
+      { id: 'b2', u: 'u18', text: 'Easy laps and good company. New climbers welcome.', when: at(2027, 3, 16, 18), len: 2, loc: HOME, type: 'Top rope', lo: '5.7', hi: '5.9', cap: 3, in: ['u22'], rep: 'Every Tuesday' },
+      { id: 'b3', u: 'u7', text: 'Working the hard end of the eight. Could use a patient belayer.', when: at(2027, 3, 11, 18, 30), len: 2, loc: HOME, type: 'Top rope or lead', lo: '5.10', hi: '5.12-', cap: 1, in: [] },
+      { id: 'b4', u: 'u31', text: 'Sunday afternoon climbing.', when: at(2027, 3, 14, 14), len: 3, loc: HOME, type: 'Top rope', lo: '5.8', hi: '5.10+', cap: 4, in: ['u30'] },
     ],
     sessions: [{ id: 'n1', t: 't1', when: at(2027, 3, 10, 18), in: ['u2', 'u3', 'u4'], text: 'Team night' }, { id: 'n2', t: 't1', when: at(2027, 3, 11, 18), in: ['u1', 'u3'], text: 'Dyno Might climbing night' }],
     events: [{ id: 'e1', name: 'Yoga', when: at(2027, 3, 10, 18), k: 'yoga' }, { id: 'e2', name: 'Climbing Technique Class', when: at(2027, 3, 10, 19), k: 'class' }, { id: 'e3', name: 'Group fitness class', when: at(2027, 3, 11, 17, 30), k: 'fit' }, { id: 'e4', name: 'Ladies’ Climbing Night', when: at(2027, 3, 11, 18), k: 'social' }, { id: 'e5', name: 'Session 4 begins: Better Together', when: at(2027, 3, 16, 6), k: 'round' }],
     notes: [{ id: 'z1', to: 'all', text: 'Session 3 is on: Power & Endurance. It ends Monday, March 15.', ts: at(2027, 3, 2, 8), k: 'round', go: 'climb' }, { id: 'z2', to: 'u1', text: 'Ryan is in for Thursday’s climbing night.', ts: at(2027, 3, 9, 16, 30), k: 'team', go: 'team' }],
     votes, seen: {}, dismiss: {}, blocks: {}, reports: [], announce: [{ id: 'q1', text: 'Meet someone new tonight. It’s worth 50 points each.', on: true }],
-    tv: { displays: [['d1', 'Castle Rock Lobby', 'C'], ['d2', 'Castle Rock Climbing Floor', 'C'], ['d3', 'Castle Rock Fitness Room', 'C'], ['d4', 'Denver Lobby', 'D']].map(([i, name, loc]) => ({ id: i, name, loc: '', home: loc, list: playlist(), paused: false, skip: 0, pin: null, seen: 0, key: true })), queue: [], shown: {}, cool: 20, perHour: 30 },
+    tv: { displays: [['d1', 'Lobby'], ['d2', 'Climbing Floor'], ['d3', 'Fitness Room']].map(([i, name]) => ({ id: i, name: `${HOME === 'D' ? 'Denver' : 'Castle Rock'} ${name}`, loc: '', home: HOME, list: playlist(), paused: false, skip: 0, pin: null, seen: 0, key: true })), queue: [], shown: {}, cool: 20, perHour: 30 },
     audit: [{ ts: at(2027, 1, 15), by: 'Demo admin', text: 'Published season rules, version 1' }],
   };
   return sess === 1 ? rewind(db) : db;

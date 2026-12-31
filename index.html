@@ -387,7 +387,7 @@ const typeTag=t=>`<span class="type" style="--t:${TC[t]||'#62666b'}">${esc(t)}</
 const UGMARK='<img class="ugm" src="assets/ug-mark-white.png" alt="">';
 const PIC={'juggerknot-cr':'juggerknot','juggerknot-den':'juggerknot',setting:'setting',camp:'camp','camp-den':'camp','crag-chat':'crag-chat','crag-chat-den':'crag-chat',league:'league','league-den':'league','mile-high':'mile-high',climbcoach:'climbcoach'};
 const icon=a=>PIC[a.id]?`<div class="ic pic"><img src="assets/app-icons/${PIC[a.id]}.webp" alt="" width="320" height="320"></div>`:`<div class="ic" style="--c:${esc(a.color)};--ci:${a.id==='crag-chat'?'#231f20':'#fff'}">${!I[a.icon]||a.icon==='grid'?UGMARK:I[a.icon]}</div>`;
-const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
+const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp|league)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
 const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
 // ---------- App access (the rule itself is in assets/ug-access.js) ----------
 const R=window.UG_ACCESS_RULE;
@@ -395,7 +395,7 @@ const canAccess=()=>['Admin','Manager','Staff'].includes(S.me?.type);   // the f
 const isCrew=u=>R.STAFF.includes(u.type);
 const gated=()=>{const seen=new Set();return S.apps.filter(a=>(a.access_type||'free')!=='free'&&!seen.has(R.key(a.id))&&seen.add(R.key(a.id))).sort((a,b)=>(!!a.coming_soon-!!b.coming_soon)||(a.sort-b.sort))};
 const rowOf=(rows,uid,key)=>rows.find(x=>x.user_id===uid&&x.app_key===key)||null;
-// Jüggerknots ends on a different day at each crag, so staff lists use the person's home crag
+// Jüggerknots and League have an end date for each crag, so staff lists use the person's home crag
 const cragApp=(u,a)=>S.apps.find(x=>R.key(x.id)===R.key(a.id)&&x.locations.includes(u.home_gym))||a;
 const appRows=k=>S.apps.filter(x=>R.key(x.id)===k).sort((x,y)=>x.sort-y.sort);
 const endsText=k=>{const r=appRows(k);return r.length>1?r.map(x=>`${x.locations[0]} ${x.season_end?R.date(x.season_end):'not set'}`).join(' · '):r[0].season_end?R.date(r[0].season_end):'Not set'};
