@@ -777,7 +777,7 @@ img.medal{display:inline-block;vertical-align:middle;object-fit:contain;filter:d
 </style>
 <!-- Übergrippen apps: back button to My Apps -->
 <link rel="stylesheet" href="../assets/ug-shell.css">
-<script src="../assets/ug-crag.js"></script><script src="../assets/demo/demo-access.js"></script>
+<script src="../assets/ug-access.js"></script><script src="../assets/ug-crag.js"></script><script src="../assets/demo/demo-access.js"></script>
 <script src="../assets/ug-shell.js" data-app="mile" defer></script>
 </head>
 <body>
@@ -2329,7 +2329,33 @@ document.addEventListener('change', e => { const el = e.target.closest('[data-in
 document.addEventListener('input', e => { const el = e.target.closest('[data-in]'); if (el && INP[el.dataset.in] && el.tagName === 'INPUT' && !ON_CHANGE.includes(el.type)) INP[el.dataset.in](el, e); });
 
 function soloAccount() { const pr = db().profiles.find(p => p.first === 'Sarah' && p.last === 'Miller'); return (pr && accountFor(pr.id)) || db().accounts[0]; }
+// One account for every app. My Apps says who this is and whether they're active in Mile High; staff manage that there.
+const HUB = !!window.UG_ACCOUNT;
+function hubClimber(a) {
+  const ch = activeChallenge(); const [first, ...rest] = (a.name || '').trim().split(/\s+/); const last = rest.join(' ');
+  let acc = db().accounts.find(x => x.email === a.email), changed = false;
+  if (!acc) { acc = { id: uid('acc'), email: a.email, phone: a.phone || '', role: 'climber', status: 'active', createdAt: nowLocal() }; db().accounts.push(acc); changed = true; }
+  let prof = profilesFor(acc.id).find(p => p.relationship === 'self') || profilesFor(acc.id)[0];
+  if (!prof) {
+    prof = { id: uid('pro'), birthdate: null, welcomed: false, first: first || 'Climber', last, display: `${first || 'Climber'} ${last ? last[0] + '.' : ''}`.trim(), photo: null, color: AV_COLORS[db().profiles.length % AV_COLORS.length], bio: '', level: 'Beginner', location: a.crag === 'Denver' ? 'loc_dn' : 'loc_cr', public: true, photoPublic: true, minor: false, consent: 'n/a', createdAt: nowLocal() };
+    db().profiles.push(prof); db().access.push({ accountId: acc.id, profileId: prof.id, relationship: 'self', level: 'manage' }); changed = true;
+  }
+  if (!partFor(prof.id, ch.id)) { const part = { id: uid('par'), challengeId: ch.id, profileId: prof.id, regDate: todayStr(), status: 'active', prize: null, flagged: false, regNotes: 'Active in My Apps', setupDone: false }; db().participants.push(part); db().seen[part.id] = []; changed = true; }
+  if (changed) persist();
+  return { acc, prof };
+}
+function hubSession() {
+  const a = window.UG_ACCOUNT(); UIS.adminCh = activeChallenge().id; UIS.hof.season = null; SESSION.signedOut = false; SESSION.guest = false;
+  if (a && ['Admin', 'Manager', 'Staff'].includes(a.type)) {
+    SESSION.role = a.type === 'Staff' ? 'staff' : 'admin'; SESSION.staffId = a.type === 'Staff' ? 'st_desk' : 'st_admin'; UIS.adminPage = a.type === 'Staff' ? 'frontdesk' : 'dashboard'; return;
+  }
+  SESSION.role = 'climber';
+  const x = window.UG_ACCESS('mile-high');
+  if (a && x.ok) { const c = hubClimber(a); SESSION.accountId = c.acc.id; SESSION.profileId = c.prof.id; if (!c.prof.welcomed) UIS.sub = 'welcome'; return; }
+  SESSION.signedOut = true; SIGN.email = a ? a.email : ''; SIGN.ended = x.state === 'expired' ? x.expires : null; SIGN.state = a ? 'unpaid' : 'form';
+}
 function initSession() {
+  if (HUB) return hubSession();
   const acc = soloAccount();
   SESSION.accountId = acc.id; SESSION.profileId = profilesFor(acc.id).find(p => p.relationship === 'self').id;
   UIS.adminCh = activeChallenge().id; UIS.hof.season = null;
@@ -3119,18 +3145,19 @@ function signInHTML() {
   const brand = `<div class="si-brand"><img src="${UG_LOGO}" alt="Übergrippen"><div><div class="t1">ÜBERGRIPPEN</div><div class="t2">MILE HIGH</div></div></div>`;
   if (SIGN.state === 'unpaid') return `<main class="signin">${brand}
     <div class="si-card"><div class="si-ic">🎟️</div><h1>Join the Mile High Challenge</h1>
-      <p>We don’t have a paid sign-up for <b>${esc(SIGN.email)}</b> yet.</p>
-      <p>To set up your own account and track your progress, sign up for <b>${SIGNUP_PRICE}</b> on our website. Your email is then added so you can start logging climbs.</p>
+      <p>${SIGN.ended ? `Your access ended ${esc(window.UG_ACCESS_RULE.date(SIGN.ended))}.` : `<b>${esc(SIGN.email)}</b> isn’t active in Mile High yet.`}</p>
+      <p>To set up your own account and track your progress, sign up for <b>${SIGNUP_PRICE}</b> on our website. Our staff then turn on your account so you can start logging climbs.</p>
       <a class="btn primary block si-go" href="${SIGNUP_URL}" target="_blank" rel="noopener">Sign up for ${SIGNUP_PRICE} ›</a>
       <button class="btn block" data-act="guest">👀 See the Mile High Standing</button>
       <div class="note info si-note">💬 <b>Already signed up and paid?</b> Talk to the front desk. They can add your access right away.</div>
-      <button class="btn block" data-act="siback">Try a different email</button></div>
+      ${HUB ? '' : '<button class="btn block" data-act="siback">Try a different email</button>'}</div>
     ${signInDemoHint()}</main>`;
   return `<main class="signin">${brand}
-    <div class="si-card"><h1>Sign in</h1><p>Use the email you signed up with when you paid for the challenge.</p>
+    ${HUB && !demoOK() ? `<div class="si-card"><h1>Sign in</h1><p>Use your Übergrippen account. It works in all our apps.</p><a class="btn primary block" href="${esc(window.UG_SIGNIN_URL())}">Sign in or create an account ›</a>
+      <p class="si-small">Not signed up yet? <a href="${SIGNUP_URL}" target="_blank" rel="noopener">Join for ${SIGNUP_PRICE}</a>. Paid but can’t get in? Talk to the front desk.</p></div>` : `<div class="si-card"><h1>Sign in</h1><p>Use the email you signed up with when you paid for the challenge.</p>
       <form id="siForm"><label class="field"><span>Email address</span><input class="inp" name="email" type="email" inputmode="email" autocomplete="email" required value="${esc(SIGN.email)}" placeholder="you@example.com" autofocus></label>
       <button class="btn primary block" type="submit" ${SIGN.busy ? 'disabled' : ''}>${SIGN.busy ? 'Checking…' : 'Continue ›'}</button></form>
-      <p class="si-small">Not signed up yet? <a href="${SIGNUP_URL}" target="_blank" rel="noopener">Join for ${SIGNUP_PRICE}</a>. Paid but can’t get in? Talk to the front desk.</p></div>
+      <p class="si-small">Not signed up yet? <a href="${SIGNUP_URL}" target="_blank" rel="noopener">Join for ${SIGNUP_PRICE}</a>. Paid but can’t get in? Talk to the front desk.</p></div>`}
     <button class="si-peek" data-act="guest"><span>👀</span><span><b>Just looking?</b><small>See who’s climbing in the Mile High Standing. No account needed.</small></span><i>›</i></button>
     ${signInDemoHint()}</main>`;
 }
@@ -3141,7 +3168,7 @@ function signInDemoHint() {
 }
 ACT.sifill = el => { SIGN.email = el.dataset.v; SIGN.state = 'form'; render(); };
 ACT.siback = () => { SIGN.state = 'form'; render(); setTimeout(() => { const i = $('#siForm [name=email]'); i && i.select(); }, 20); };
-ACT.signout = () => { SESSION.signedOut = true; SIGN.state = 'form'; SIGN.email = ''; UIS.sub = null; render(); scrollTo(0, 0); };
+ACT.signout = () => { if (HUB && !demoOK()) { window.UG_SIGNOUT(); return; } SESSION.signedOut = true; SIGN.state = 'form'; SIGN.email = ''; UIS.sub = null; render(); scrollTo(0, 0); };
 ACT.siexit = () => { SESSION.signedOut = false; initSession(); render(); scrollTo(0, 0); };
 document.addEventListener('submit', async e => {
   if (e.target.id !== 'siForm') return; e.preventDefault();
@@ -3186,6 +3213,7 @@ const PA = { q: '', source: 'Paid' };
 const paySource = s => /comp/i.test(s || '') ? 'Comp (no charge)' : 'Paid';
 function aAccess() {
   require_('participant.read');
+  if (HUB) return `<div class="ahead"><h1>Paid Access</h1></div><div class="panel" style="max-width:640px"><h3>Managed in My Apps</h3><p>Climbers pay <b>${SIGNUP_PRICE}</b> in Redpoint. Then turn them on in the main app, where you can also set an optional expiration date and paste a whole list of emails.</p><a class="btn primary" href="${esc(window.UG_HOME_URL)}?view=access&app=mile-high">Open App access ›</a></div>`;
   const ch = activeChallenge(); const list = paidList().filter(p => p.chId === ch.id);
   const rows = list.map(p => ({ ...p, joined: joinedFor(p.email, ch.id) }));
   const q = PA.q.trim().toLowerCase(); const view = q ? rows.filter(r => r.email.includes(q)) : rows;
@@ -3219,9 +3247,9 @@ document.addEventListener('submit', async e => {
 function enterGuest() { if (!SESSION.guest) { SESSION._prev = { accountId: SESSION.accountId, profileId: SESSION.profileId }; } SESSION.guest = true; SESSION.accountId = null; SESSION.profileId = null; UIS.sub = null; UIS.tab = 'comm'; }
 function exitGuest() { SESSION.guest = false; const pv = SESSION._prev || {}; SESSION._prev = null; if (pv.profileId) { SESSION.accountId = pv.accountId; SESSION.profileId = pv.profileId; } else initSession(); }
 ACT.guest = () => { enterGuest(); render(); scrollTo(0, 0); };
-ACT.guestsignin = () => { exitGuest(); SESSION.signedOut = true; SIGN.state = 'form'; render(); scrollTo(0, 0); };
+ACT.guestsignin = () => { exitGuest(); if (!HUB) { SESSION.signedOut = true; SIGN.state = 'form'; } render(); scrollTo(0, 0); };
 function guestHTML() {
-  return `<header class="topbar"><div class="logo"><img class="mark-img" src="${UG_LOGO}" alt="Übergrippen"><div><div class="t1">ÜBERGRIPPEN</div><div class="t2">MILE HIGH</div></div></div><button class="demo-pill" data-act="guestsignin" aria-label="Demo: back to sign-in">DEMO</button><button class="btn sm guest-in" data-act="guestsignin">Sign in</button></header>
+  return `<header class="topbar"><div class="logo"><img class="mark-img" src="${UG_LOGO}" alt="Übergrippen"><div><div class="t1">ÜBERGRIPPEN</div><div class="t2">MILE HIGH</div></div></div>${demoOK() ? '<button class="demo-pill" data-act="guestsignin" aria-label="Demo: back to sign-in">DEMO</button>' : ''}<button class="btn sm guest-in" data-act="guestsignin">Sign in</button></header>
     <div class="guest-wrap">${commHTML(null)}</div>
     <div class="guest-cta" role="region" aria-label="Join the challenge"><div><b>Climb your mile</b><small>Log climbs · earn badges · get ranked</small></div><a class="btn primary" href="${SIGNUP_URL}" target="_blank" rel="noopener">Join for ${SIGNUP_PRICE}</a></div>`;
 }

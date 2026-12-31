@@ -14,6 +14,7 @@
   var err = function (m) { return { message: m, code: 'demo', details: '', hint: '' }; };
 
   // ---------- storage ----------
+  var AR = window.UG_ACCESS_RULE;
   var DB;
   function load() {
     try { DB = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { DB = null; }
@@ -37,8 +38,15 @@
       T('public', 'apps').forEach(function (a) { if (/^(setting|juggerknot)/.test(a.id)) a.description = now10.find(function (x) { return x.id === a.id; }).description; });
       DB.v = 10; save();
     }
-    if (!DB || DB.v !== 10) {
-      DB = window.UGDEMO_SEED(); DB.v = 10;
+    if (DB && DB.v === 10) {   // Dec 31: app access. Everyone who already has an account keeps Jüggerknots until June 1, 2027
+      var now11 = window.UGDEMO_SEED().s.public.apps;
+      T('public', 'apps').forEach(function (a) { var f = now11.find(function (x) { return x.id === a.id; }) || { access_type: 'free', season_name: null, season_end: null }; a.access_type = f.access_type; a.season_name = f.season_name; a.season_end = f.season_end; });
+      DB.s.public.access_invites = [];
+      DB.s.public.app_access = T('public', 'profiles').filter(function (p) { return AR.STAFF.indexOf(p.type) < 0; }).map(function (p) { return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: '2027-06-01', adult: true, youth: 0, updated_by: null, created_at: now(), updated_at: now() }; });
+      DB.v = 11; save();
+    }
+    if (!DB || DB.v !== 11) {
+      DB = window.UGDEMO_SEED(); DB.v = 11;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
@@ -123,12 +131,16 @@
     DB.users.push(u);
     T('public', 'profiles').push({ id: u.id, name: u.name || '', email: u.email, phone: u.phone || '', home_gym: u.home_gym || 'Castle Rock',
       type: u.type || 'Member', photo_url: null, must_change_password: false, notify_off: [], created_at: now(), updated_at: now() });
+    // access staff gave to this email before the person had an account
+    var inv = T('public', 'access_invites'), mine = inv.filter(function (x) { return x.email === String(u.email || '').toLowerCase(); });
+    mine.forEach(function (x) { T('public', 'app_access').push({ user_id: u.id, app_key: x.app_key, status: 'on', expires_on: x.expires_on || null, adult: x.adult !== false, youth: x.youth || 0, updated_by: x.updated_by || null, created_at: now(), updated_at: now() }); });
+    DB.s.public.access_invites = inv.filter(function (x) { return mine.indexOf(x) < 0; });
     return u;
   }
 
   // ---------- query builder ----------
   var IDENTITY = { chat_messages: 1, notifications: 1, ai_ideas: 1, backup_log: 1, camp_checkins: 1 };
-  var PK = { profiles: ['id'], app_roles: ['user_id', 'app_id'], app_type_roles: ['app_id', 'type'], dashboard_pins: ['user_id'],
+  var PK = { profiles: ['id'], app_roles: ['user_id', 'app_id'], app_type_roles: ['app_id', 'type'], dashboard_pins: ['user_id'], app_access: ['user_id', 'app_key'], access_invites: ['email', 'app_key'],
     chat_likes: ['message_id', 'user_id'], chat_going: ['message_id', 'user_id'], chat_removed: ['user_id'], camp_enrollments: ['camper_id', 'week_id'],
     camp_contacts: ['phone'], camp_doc_types: ['key'], camp_staff: ['email'], admins: ['user_id'], scores: ['climber_id', 'event_id'],
     camp_checkins: ['camper_id', 'day'], push_subs: ['endpoint'], grade_votes: ['route_id', 'user_id'] };
@@ -251,6 +263,7 @@
           Object.assign(rows[j], upd); if ('updated_at' in rows[j]) rows[j].updated_at = now(); after(this.schema, t, rows[j]); changed.push(rows[j]);
         }
       } else if (this.op === 'delete') {
+        var e3 = accessRule(this.schema, t); if (e3) return { data: null, error: err(e3) };
         rows = this.rows(); var tb = T(this.schema, t);
         rows.forEach(function (r) { tb.splice(tb.indexOf(r), 1); });
         cascade(this.schema, t, rows); changed = rows;
@@ -328,7 +341,17 @@
     if (t === 'apps') { v.hidden = !!v.hidden; v.coming_soon = !!v.coming_soon; }
     return v;
   }
+  function myType() { var p = T('public', 'profiles').find(function (x) { return x.id === uid(); }); return p && p.type; }
+  // The same rules the live database needs (see SETUP-GUIDE, "App access")
+  function accessRule(schema, t) {
+    if (schema === 'public' && (t === 'app_access' || t === 'access_invites') && ['Admin', 'Manager', 'Staff'].indexOf(myType()) < 0) return 'Only staff can change app access';
+    if (/^juggerknot/.test(schema) && (t === 'climbers' || t === 'scores' || t === 'schools') && !jkAdmin(schema)) {
+      var a = window.UG_ACCESS('juggerknot'); if (!a.ok) return a.state === 'expired' ? 'Your Jüggerknots access ended on ' + AR.date(a.expires) + '. You can still see past scores.' : 'Your Jüggerknots access is off. Please ask the front desk.';
+    }
+    return null;
+  }
   function beforeWrite(schema, t, v, old) {
+    var no = accessRule(schema, t); if (no) return no;
     if (t === 'profiles' && old && v.type && v.type !== old.type) {
       var me = T('public', 'profiles').find(function (p) { return p.id === uid(); });
       if (!me || me.type !== 'Admin') return 'Only Admins can change profile types';

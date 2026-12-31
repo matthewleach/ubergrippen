@@ -27,6 +27,18 @@ export const rules = () => rulesFor(db, round());
 // ---------- League access: paid in Redpoint, added here by staff ----------
 const cleanMail = e => String(e || '').trim().toLowerCase(), okMail = e => /^[^\s@,;<>]+@[^\s@,;<>]+\.[a-z]{2,}$/.test(e);
 export const spots = email => db.access.filter(a => a.email === cleanMail(email) && a.st !== 'off');
+// My Apps decides who is in the league and how many adult and youth spots each account has. This keeps the league's own list in step.
+export const syncHub = (a, ok) => {
+  const email = cleanMail(a.email), row = ok.row || {}, want = ok.ok ? { a: row.adult === false ? 0 : 1, y: row.youth || 0 } : { a: 0, y: 0 }, mine = db.access.filter(x => x.email === email);
+  const plan = [];
+  for (const [yo, n] of [[false, want.a], [true, want.y]]) {
+    const L = mine.filter(x => !!x.yo === yo).sort((x, y) => (y.u ? 1 : 0) - (x.u ? 1 : 0)); // people already set up keep their spot first
+    L.forEach((x, i) => { const st = i < n ? (x.u ? 'in' : 'open') : 'off'; if (x.st !== st) plan.push(d => { const t = d.access.find(q => q.id === x.id); if (t.u || st !== 'off') t.st = st; else d.access = d.access.filter(q => q !== t); }); });
+    for (let i = L.length; i < n; i++) plan.push(d => d.access.push({ id: newId('a'), email, yo, loc: a.crag === 'Denver' ? 'D' : 'C', st: 'open', u: null, hub: true, ts: now() }));
+  }
+  if (plan.length) commit(d => { plan.forEach(f => f(d)); }, true);
+  return db.access.filter(x => x.email === email && x.st !== 'off');
+};
 export const lockedOut = u => db.access.some(a => a.u === u) && !db.access.some(a => a.u === u && a.st === 'in');
 export const giveAccess = (text, yo, loc) => {
   const all = String(text || '').split(/[\s,;]+/).map(cleanMail).filter(Boolean), bad = all.filter(e => !okMail(e)); if (!all.length) return no('Paste at least one email.'); if (bad.length) return no(`Check this one: ${bad[0]}`);

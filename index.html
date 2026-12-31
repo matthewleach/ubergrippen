@@ -212,6 +212,15 @@ body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .soonrow .sb{display:flex;gap:6px;flex-wrap:wrap}.soonrow .sb .btn{min-width:44px}@media(max-width:600px){.soonrow{grid-template-columns:auto minmax(0,1fr)}.soonrow .sb{grid-column:1/-1}}
 .csin{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;filter:grayscale(1);opacity:.55}
 .applink.cs.go{pointer-events:auto}.applink.cs em{display:block;margin:4px 0 0 88px;font:600 13px Inter,sans-serif;color:var(--acc)}
+.hm .applink small.accn{color:var(--acc);font-weight:600;font-size:14px}
+.okt{color:var(--ok)}.uacc{display:grid;gap:8px;margin-top:4px;font-weight:400}.uar .ic{width:40px;height:40px;border-radius:10px}
+#layer .scrim{z-index:60}.acd{margin-bottom:10px;padding:0}.acd summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;list-style:none}.acd summary::-webkit-details-marker{display:none}.acd summary span{color:var(--mut);font-size:14px}.acd summary::after{content:"";width:9px;height:9px;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}.acd[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.acd form{display:grid;gap:10px;padding:0 16px 16px}.acd+.bar{margin-top:16px}
+.acr{cursor:default}.acb{display:flex;gap:6px}.acs{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}.acs.on{background:var(--oks);color:light-dark(#11694a,#6fd6ae)}.acs.expired{background:var(--accs);color:light-dark(#8a3d05,#f0a266)}
+.acf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.acq{display:flex;gap:6px;flex-wrap:wrap}.sechoice{display:grid;gap:8px}.sechoice .btn{white-space:normal;text-align:left;padding:12px 14px}
+.acsw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acsw input{position:absolute;opacity:0}.acsw span{display:grid;place-items:center;min-height:48px;border:2px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer}.acsw input:checked+span{border-color:var(--acc);background:var(--accs)}.acsw input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.atype{display:flex;align-items:center;gap:8px}.atype .in{width:auto;min-height:38px;font-size:14px;padding:6px 8px}
+@media(max-width:600px){.acr{grid-template-columns:auto minmax(0,1fr)}.acb{grid-column:1/-1}.acb .btn{flex:1}}
 .edit2{display:inline-flex;align-items:center;gap:9px;border:0;background:none;color:var(--ink);font-weight:500;font-size:17px;min-height:44px;padding:6px 10px;border-radius:12px}.edit2 .nvi{width:26px;height:26px}
 .edit2.on{background:var(--acc);color:#fff;font-weight:600}
 
@@ -256,7 +265,7 @@ body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 <body>
 <div id="app"><div class="loading">Loading…</div></div>
 <div id="layer"></div>
-<script src="assets/demo/seed.js"></script><script src="assets/demo/mock-supabase.js"></script><script src="assets/demo/demo-access.js"></script><script src="assets/demo/demo-bar.js" defer></script>
+<script src="assets/ug-access.js"></script><script src="assets/demo/seed.js"></script><script src="assets/demo/mock-supabase.js"></script><script src="assets/demo/demo-access.js"></script><script src="assets/demo/demo-bar.js" defer></script>
 <script src="config.js"></script>
 <script>
 {
@@ -286,7 +295,7 @@ coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="
 team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.6-.3 4.4 1.2 4.9 4.1"/></svg>',peak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 6 2.5-4L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></svg>',tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>',bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
 grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
 const nv=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-const NV={pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
+const NV={key:nv('<circle cx="8" cy="15" r="4.5"/><path d="M11.5 11.5L20 3M16 7l3 3M13.5 9.5l2 2"/>'),pin:nv('<path d="M12 21c4.5-4.6 7-8 7-11.2A7 7 0 0 0 5 9.8C5 13 7.5 16.4 12 21z"/><circle cx="12" cy="9.8" r="2.5"/>'),down:nv('<path d="M6 9.5l6 6 6-6"/>'),
 edit:nv('<path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="17" cy="18" r="2.5"/>'),
 done:nv('<path d="M4 12.5l5.5 5.5L20 6.5"/>'),prof:nv('<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 3.9-6.5 8-6.5s7.2 2.3 8 6.5"/>'),
 manage:nv('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
@@ -297,7 +306,7 @@ const LHERO=`<div class="lhero"><img class="lh-l" src="assets/ubergrippen-logo.p
 const BRAND=`<div class="brand"><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"><span>My Apps</span></div>`;
 
 try{if(/type=signup/.test(location.hash+location.search))localStorage.setItem('ug_onboard','1')}catch(e){}
-const S={session:null,me:null,apps:[],pins:null,notes:[],roles:{},view:'dash',loc:null,edit:false,people:[],q:'',accLoc:'All',accType:'All',recovery:false,busy:false};
+const S={session:null,me:null,apps:[],pins:null,notes:[],roles:{},view:'dash',loc:null,edit:false,people:[],mine:[],acc:[],inv:[],acApp:'',acF:'all',acOpen:'',q:'',accLoc:'All',accType:'All',recovery:false,busy:false};
 let channel=null,installEvt=null;
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -316,6 +325,17 @@ const PIC={'juggerknot-cr':'juggerknot','juggerknot-den':'juggerknot',setting:'s
 const icon=a=>PIC[a.id]?`<div class="ic pic"><img src="assets/app-icons/${PIC[a.id]}.webp" alt="" width="320" height="320"></div>`:`<div class="ic" style="--c:${esc(a.color)};--ci:${a.id==='crag-chat'?'#231f20':'#fff'}">${!I[a.icon]||a.icon==='grid'?UGMARK:I[a.icon]}</div>`;
 const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&/^(juggerknot|camp)/.test(a.id)?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
 const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
+// ---------- App access (the rule itself is in assets/ug-access.js) ----------
+const R=window.UG_ACCESS_RULE;
+const canAccess=()=>['Admin','Manager','Staff'].includes(S.me?.type);   // the front desk turns people on after a Redpoint sale
+const isCrew=u=>R.STAFF.includes(u.type);
+const gated=()=>{const seen=new Set();return S.apps.filter(a=>(a.access_type||'free')!=='free'&&!seen.has(R.key(a.id))&&seen.add(R.key(a.id))).sort((a,b)=>(!!a.coming_soon-!!b.coming_soon)||(a.sort-b.sort))};
+const rowOf=(rows,uid,key)=>rows.find(x=>x.user_id===uid&&x.app_key===key)||null;
+const accOf=(u,a)=>R.check(a,rowOf(S.acc,u.id,R.key(a.id)),u.type);
+const myAcc=a=>R.check(a,rowOf(S.mine,S.me.id,R.key(a.id)),S.me.type);
+const accText=x=>x.state==='on'?(x.expires?`On until ${R.date(x.expires)}`:'On, no end date'):x.state==='expired'?`Ended ${R.date(x.expires)}`:x.state==='off'?'Off':x.state==='staff'?'Staff, always on':'Free';
+// What a member sees on an app they can't take part in right now
+const accNote=a=>{const x=myAcc(a);return x.ok?'':x.state==='expired'?`Access ended ${R.date(x.expires)}.${R.key(a.id)==='juggerknot'?' You can still view past scores.':''}`:'Not active yet. See the front desk to join.'};
 const curLoc=()=>S.loc||S.me?.home_gym||'Castle Rock';
 // The crag menu: the chosen crag is remembered on this device and is where every app opens (assets/ug-crag.js). Starts at the home crag.
 function setCrag(c){S.loc=LOCS.includes(c)?c:'Castle Rock';try{localStorage.setItem('ug_crag',JSON.stringify({user:S.me.id,crag:S.loc}))}catch(e){}}
@@ -356,14 +376,21 @@ async function load(){
   for(let i=0;i<4&&!p;i++){const r=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();if(r.error)return fail(r.error,'Loading your profile');p=r.data;if(!p)await new Promise(r=>setTimeout(r,700))}
   if(!p){S.me=null;render();return}
   S.me=p;
-  const [apps,pins,notes]=await Promise.all([
+  const [apps,pins,notes,mine]=await Promise.all([
     sb.from('apps').select('*').order('sort'),
     sb.from('dashboard_pins').select('app_ids').eq('user_id',uid).maybeSingle(),
-    sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60)]);
+    sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
+    sb.from('app_access').select('*').eq('user_id',uid)]);
+  S.mine=mine.data||[];
   if(apps.error)return fail(apps.error,'Loading apps');
   startCrag();S.apps=apps.data;S.pins=pins.data?withTwins(pins.data.app_ids):null;S.notes=notes.data||[];
   // Members and parents pick their apps the first time they come in (until they've saved a list)
   S.onboard=S.pins===null&&!isStaff()&&ready().some(a=>a.locations.includes(curLoc()));
+  // Came from an app to sign in: go straight back there. Or a link to one screen here (?view=access&app=mile-high)
+  const qp=new URLSearchParams(location.search),next=qp.get('next');
+  if(next&&!p.must_change_password&&/^[a-z-]+\/(#[\w\/-]*)?$/.test(next)&&S.apps.some(a=>R.key(a.id)===R.key(next.split('/')[0])||String(a.url||'').replace(/^\//,'').startsWith(next.split('/')[0]+'/'))){location.replace(next);return}
+  if(qp.get('view')==='access'&&canAccess()){S.manage=true;S.view='access';S.acApp=R.key(qp.get('app')||'');loadPeople()}
+  if(location.search)history.replaceState(null,'',location.pathname);
   render();
   loadRoles();
   if(!channel){channel=sb.channel('ug-bell').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${uid}`},({new:n})=>{S.notes.unshift(n);render()}).subscribe()}
@@ -394,11 +421,11 @@ function render(){
   try{isAdmin()?localStorage.setItem('ug_dash_ok','1'):localStorage.removeItem('ug_dash_ok')}catch(e){}
   if(S.onboard)return $('#app').innerHTML=onboardView();
   if(!S.manage)return $('#app').innerHTML=previewView();
-  if(S.view==='acc'&&!(isAdmin()||isMgr())||S.view==='apps'&&!isAdmin())S.view='dash';
-  const tab=(v,l)=>`<button data-view="${v}" class="${S.view===v?'on':''}">${NV[{apps:'manage'}[v]||v]}<span>${l}</span></button>`,u=S.me,n=unread();
+  if(S.view==='acc'&&!(isAdmin()||isMgr())||S.view==='apps'&&!isAdmin()||S.view==='access'&&!canAccess())S.view='dash';
+  const tab=(v,l)=>`<button data-view="${v}" class="${S.view===v?'on':''}">${NV[{apps:'manage',access:'key'}[v]||v]}<span>${l}</span></button>`,u=S.me,n=unread();
   $('#app').innerHTML=`<header>${BRAND}<div class="who"><button class="bell" data-act="bell" aria-label="Notifications${n?', '+n+' unread':''}">${BELL}${n?`<span class="bdg">${n>9?'9+':n}</span>`:''}</button>${av(u)}</div></header>
-  <nav>${tab('dash','Dashboard')}${isAdmin()||isMgr()?tab('acc',isAdmin()?'Accounts':'Staff'):''}${isAdmin()?tab('apps','Apps'):''}${tab('prof','Profile')}</nav>
-  ${S.view==='acc'?accView():S.view==='apps'?appsView():S.view==='prof'?profView():dashView()}`;
+  <nav>${tab('dash','Dashboard')}${canAccess()?tab('access','Access'):''}${isAdmin()||isMgr()?tab('acc',isAdmin()?'Accounts':'Staff'):''}${isAdmin()?tab('apps','Apps'):''}${tab('prof','Profile')}</nav>
+  ${S.view==='access'?accessView():S.view==='acc'?accView():S.view==='apps'?appsView():S.view==='prof'?profView():dashView()}`;
   setBadge();
 }
 const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
@@ -430,7 +457,7 @@ function previewView(){
   const list=homeApps().filter(here),ids=new Set(homeApps().map(a=>a.id));
   const add=visible().filter(a=>!a.coming_soon&&!ids.has(a.id)&&here(a)).sort((a,b)=>a.sort-b.sort);
   const soon=S.apps.filter(a=>a.coming_soon&&(isAdmin()||!a.hidden)&&here(a)).sort((a,b)=>a.sort-b.sort);
-  const txt=a=>`${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span>`;
+  const txt=a=>{const n=a.coming_soon?'':accNote(a);return `${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small>${n?`<small class="accn">${esc(n)}</small>`:''}</span>`};
   const row=(a,i)=>ed?`<div class="applink ed" data-id="${esc(a.id)}"><span class="grip" aria-hidden="true">⠿</span>${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
     :`<a class="applink" href="${esc(appUrl(a))}">${txt(a)}</a>`;
   return `<div class="hm">${homeTop()}<main class="hbody">
@@ -439,7 +466,7 @@ function previewView(){
   <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit to add some.</p>'}</div>
   ${ed&&add.length?`<div class="hrow s"><h2>More apps you can add</h2></div><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
   ${soon.length?`<div class="hrow s"><h2>Coming soon</h2>${isAdmin()?'<button class="btn s" data-act="soonedit">Edit this list</button>':''}</div><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
-  <div class="homeacts">${[['edit',ed?'done':'edit',ed?'Done':'Edit my dashboard',ed?'Done':'Edit',ed],['manage',isAdmin()||isMgr()?'manage':'prof',isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile',isAdmin()||isMgr()?'Manage':'Profile'],['out','out','Sign out','Sign out']].map(([act,ic,long,short,on])=>`<button class="btn s${on?' p':''}" data-act="${act}" aria-label="${long}">${NV[ic]}<span class="lg">${long}</span><span class="sh">${short}</span></button>`).join('')}</div></main></div>`;
+  <div class="homeacts">${[['edit',ed?'done':'edit',ed?'Done':'Edit my dashboard',ed?'Done':'Edit',ed],['manage',canAccess()?'manage':'prof',isAdmin()||isMgr()?'Accounts, apps &amp; profile':canAccess()?'App access &amp; profile':'My profile',canAccess()?'Manage':'Profile'],['out','out','Sign out','Sign out']].map(([act,ic,long,short,on])=>`<button class="btn s${on?' p':''}" data-act="${act}" aria-label="${long}">${NV[ic]}<span class="lg">${long}</span><span class="sh">${short}</span></button>`).join('')}</div></main></div>`;
 }
 function onboardView(){
   const home=curLoc(),here=a=>a.locations.includes(home),by=(a,b)=>a.sort-b.sort;
@@ -464,6 +491,51 @@ function dashView(){
   ${S.edit||!p.length?`<div class="drawer"><h2>Add ${esc(L)} apps</h2><p class="sm mut" style="margin:4px 0 6px">No approval needed. Add any app and you're in right away.</p>${rest.length?rest.map(a=>`<div class="add">${icon(a)}<div><b>${title(a,true)}</b><div class="sm mut">${esc(a.description||'')}</div></div><button class="btn s p" data-add="${esc(a.id)}">Add</button></div>`).join(''):`<p class="sm mut" style="margin:0">Every ${esc(L)} app is already on your dashboard.</p>`}</div>`:''}
   ${soonApps(L).filter(a=>!p.includes(a.id)).length?`<div class="soonwrap"><h2>Coming soon</h2><p class="sm mut" style="margin:0 0 10px">Apps we're working on for ${esc(L)}.</p><div class="tiles">${soonApps(L).filter(a=>!p.includes(a.id)).map(a=>`<div class="tile cs${isAdmin()?' adm':''}" style="--c:${esc(a.color)}"><button class="open"${isAdmin()?` data-open="${esc(a.id)}"`:' disabled aria-disabled="true"'}><span class="icw">${icon(a)}</span><div><h3>${title(a,true)}</h3><div class="d">${esc(a.description||'')}</div></div></button></div>`).join('')}</div></div>`:''}
   <p class="note">Tap a tile to open the app. You're already signed in there. The label on each tile is your role inside that app.</p></main>`;
+}
+function accessView(){
+  const apps=gated();if(!apps.length)return `<section class="hero"><h1>App access</h1><p>Every app is free for members right now.</p></section><main></main>`;
+  const a=apps.find(x=>R.key(x.id)===S.acApp)||apps[0],key=S.acApp=R.key(a.id),paid=a.access_type==='paid',t=S.q.toLowerCase();
+  const all=S.people.filter(u=>!isCrew(u)&&(S.accLoc==='All'||u.home_gym===S.accLoc)).map(u=>({u,x:accOf(u,a)}));
+  const F=S.acF,n=k=>all.filter(p=>p.x.state===k).length;
+  const list=all.filter(p=>(F==='all'||p.x.state===F)&&(!t||[p.u.name,p.u.email,p.u.phone].join(' ').toLowerCase().includes(t)));
+  const inv=S.inv.filter(i=>i.app_key===key),adm=isAdmin();
+  return `<section class="hero"><h1>App access</h1><p>${paid?`Members pay for ${esc(a.name)} in Redpoint. Turn them on here once they’ve paid.`:`${esc(a.name)} is on for everyone until the season ends. After that, people can view past scores but can’t make changes.`}</p>
+  <div class="seg" role="group" aria-label="App">${apps.map(x=>`<button data-acapp="${R.key(x.id)}" class="${x===a?'on':''}" aria-pressed="${x===a}">${esc(x.name)}</button>`).join('')}</div></section>
+  <main><details class="card acd" data-acd="se"${S.acOpen==='se'?' open':''}><summary><b>Season</b><span>${esc(a.season_name||'')}${a.season_name&&a.season_end?' · ':''}${a.season_end?'last day '+R.date(a.season_end):a.season_name?'':'Not set'}</span></summary><form id="sef" data-key="${key}" novalidate>
+  <div class="two"><label class="l">Season name<input class="in" name="name" value="${esc(a.season_name||'')}" placeholder="e.g. 2026–27" maxlength="40"${adm?'':' disabled'}></label><label class="l">${paid?'Expiration date for new sign-ups (optional)':'Last day of access'}<input class="in" name="end" type="date" value="${esc(a.season_end||'')}"${adm?'':' disabled'}></label></div>
+  ${adm?`<p class="sm mut" style="margin:0">For a new season, change the name and date, then save. You’ll choose whether to renew everyone.</p><div class="err" id="seerr"></div><div><button class="btn p" type="submit">Save season</button></div>`:'<p class="sm mut" style="margin:0">An Admin sets the season dates.</p>'}</form></details>
+  <details class="card acd" data-acd="em"${S.acOpen==='em'?' open':''}><summary><b>Turn people on by email</b><span>Paste a list from Redpoint</span></summary><form id="emf" data-key="${key}" novalidate><label class="l">Emails (paste one or many from Redpoint)<textarea class="in" name="emails" rows="2" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></textarea></label>
+  <label class="l">Expiration date (optional)<input class="in" name="end" type="date" value="${esc(a.season_end||'')}"></label><p class="sm mut" style="margin:0">No account yet? Access is saved for that email and starts when they create one.</p><div class="err" id="emerr"></div><div><button class="btn p" type="submit">Turn on</button></div></form></details>
+  <div class="bar"><input class="in" id="q" type="search" placeholder="Search name, email or phone" value="${esc(S.q)}" style="flex:1 1 220px;width:auto"><select class="in" id="acl" style="width:auto" aria-label="Crag">${['All',...LOCS].map(l=>`<option value="${l}"${l===S.accLoc?' selected':''}>${l==='All'?'Both crags':l}</option>`).join('')}</select></div>
+  <div class="acf" role="group" aria-label="Show">${[['all','Everyone',all.length],['on','On',n('on')],['expired','Ended',n('expired')],['off','Off',n('off')]].map(([k,l,c])=>`<button class="btn s ${F===k?'on':''}" data-acf="${k}" aria-pressed="${F===k}">${l} (${c})</button>`).join('')}</div>
+  <div class="list">${list.map(({u,x})=>`<div class="urow acr">${av(u)}<div><b>${esc(u.name)}</b> <span class="acs ${x.state}">${accText(x)}</span><div class="sm mut">${esc(u.home_gym)} · ${esc(u.email||'')}</div></div><span class="acb"><button class="btn s ${x.ok?'':'p'}" data-acset="${u.id}" data-on="${x.ok?'':'1'}" aria-label="${x.ok?'Turn off':x.state==='expired'?'Renew':'Turn on'} ${esc(u.name)}">${x.ok?'Turn off':x.state==='expired'?'Renew':'Turn on'}</button><button class="btn s" data-acedit="${u.id}|${key}" aria-label="Edit access for ${esc(u.name)}">Edit</button></span></div>`).join('')||'<div class="empty">No one matches.</div>'}</div>
+  ${inv.length?`<div class="card" style="margin-top:16px"><h2>Waiting for an account</h2>${inv.map(i=>`<div class="perm"><b style="overflow-wrap:anywhere">${esc(i.email)}</b><span class="sm r">${i.expires_on?'Until '+R.date(i.expires_on):'No end date'} <button class="btn s" data-invrm="${esc(i.email)}">Remove</button></span></div>`).join('')}</div>`:''}
+  <p class="sm mut">Admins, managers, setters and staff always have access, so they aren’t listed.</p></main>`;
+}
+// Change several people at once: [[user_id, changes], …]
+async function saveAccess(key,list,msg){
+  if(!list.length)return true;
+  const rows=list.map(([id,p])=>({adult:true,youth:0,...(rowOf(S.acc,id,key)||{}),...p,user_id:id,app_key:key,updated_by:S.me.id,updated_at:new Date().toISOString()}));
+  const {error}=await sb.from('app_access').upsert(rows,{onConflict:'user_id,app_key'});if(error){fail(error,'Not saved');loadPeople();return false}
+  rows.forEach(x=>{S.acc=S.acc.filter(y=>!(y.user_id===x.user_id&&y.app_key===key));S.acc.push(x)});S.mine=S.acc.filter(x=>x.user_id===S.me.id);if(msg)toast(msg);render();return true;
+}
+const byKey=k=>S.apps.find(a=>R.key(a.id)===k);
+function accessForm(uid,key){
+  const u=S.people.find(x=>x.id===uid),a=byKey(key),x=accOf(u,a),row=rowOf(S.acc,uid,key),lg=key==='league',end=row?row.expires_on||'':a.season_end||'';
+  modal(`<h2>${esc(a.name)} access</h2><form class="form" id="acform" data-id="${uid}" data-key="${key}" novalidate><p style="margin:0"><b>${esc(u.name)}</b><br><span class="sm mut">${esc(u.email||'')} · ${accText(x)}</span></p>
+  <div class="acsw" role="radiogroup" aria-label="Access"><label><input type="radio" name="st" value="on"${x.state==='off'?'':' checked'}><span>${a.access_type==='paid'?'Active':'Access on'}</span></label><label><input type="radio" name="st" value="off"${x.state==='off'?' checked':''}><span>Off</span></label></div>
+  <label class="l">Expiration date (optional)<input class="in" name="end" type="date" value="${esc(end)}"></label>
+  <div class="acq">${a.season_end?`<button type="button" class="btn s" data-setend="${a.season_end}">Season end, ${R.date(a.season_end)}</button>`:''}<button type="button" class="btn s" data-setend="">No end date</button></div>
+  ${lg?`<div class="two"><label class="l">Adult spot<select class="in" name="adult"><option value="1"${row&&row.adult===false?'':' selected'}>Yes</option><option value="0"${row&&row.adult===false?' selected':''}>No</option></select></label><label class="l">Youth spots (18 and under)<select class="in" name="youth">${[0,1,2,3,4,5].map(n=>`<option${n===((row&&row.youth)||0)?' selected':''}>${n}</option>`).join('')}</select></label></div>`:''}
+  <p class="sm mut" style="margin:0">They keep access through the expiration date.</p><div class="err" id="acerr"></div>
+  <div class="acts"><div style="display:flex;gap:8px"><button class="btn p" type="submit">Save</button><button class="btn" type="button" data-close>Cancel</button></div></div></form>`);
+}
+async function saveSeason(key,patch,renew){
+  const a=byKey(key),old=a.season_end,ppl=S.people.filter(u=>!isCrew(u)).map(u=>({u,x:accOf(u,a),row:rowOf(S.acc,u.id,key)})),live=ppl.filter(p=>p.x.state==='on'||p.x.state==='expired');
+  // People with no setting of their own follow the season date, so keep their old date unless they're being renewed
+  const list=renew?live.map(p=>[p.u.id,{status:'on',expires_on:patch.season_end}]):live.filter(p=>!p.row&&old).map(p=>[p.u.id,{status:'on',expires_on:old}]);
+  close();if(!await saveAccess(key,list))return;
+  await patchApps(S.apps.filter(x=>R.key(x.id)===key).map(x=>[x.id,patch]));toast(renew?`Season saved. ${live.length} ${live.length===1?'person':'people'} renewed.`:'Season saved');
 }
 function accView(){
   const admin=isAdmin(),t=S.q.toLowerCase(),inLoc=u=>S.accLoc==='All'||u.home_gym===S.accLoc;
@@ -493,11 +565,11 @@ function appsView(){
   <main>${soonPanel()}<div class="bar"><h2>${S.apps.filter(a=>!a.hidden).length} of ${S.apps.length} apps showing to everyone</h2><button class="btn p" data-act="newapp">Add an app</button></div>
   <div class="list">${S.apps.map(a=>`<div class="urow ro" style="grid-template-columns:auto minmax(0,1fr)">${icon(a)}<div style="display:grid;gap:6px"><div><b>${title(a)}</b><div class="sm mut">${esc(a.description||'')} · ${esc(a.url||'no link')}</div></div>
   <div class="checks">${LOCS.map(l=>`<label class="sm"><input type="checkbox" data-appl="${esc(a.id)}" value="${l}"${a.locations.includes(l)?' checked':''}> ${l}</label>`).join('')}</div>
-  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s ${a.hidden?'':'on'}" data-toggle="${esc(a.id)}" aria-pressed="${!a.hidden}">${a.hidden?'Admins only · show to everyone':'Everyone · make Admins only'}</button><button class="btn s ${a.coming_soon?'on':''}" data-soontoggle="${esc(a.id)}" aria-pressed="${!!a.coming_soon}">${a.coming_soon?'Coming soon · mark ready':'Ready · mark Coming soon'}</button><button class="btn s x" data-delapp="${esc(a.id)}">Delete app</button></div></div></div>`).join('')}</div></main>`;
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s ${a.hidden?'':'on'}" data-toggle="${esc(a.id)}" aria-pressed="${!a.hidden}">${a.hidden?'Admins only · show to everyone':'Everyone · make Admins only'}</button><button class="btn s ${a.coming_soon?'on':''}" data-soontoggle="${esc(a.id)}" aria-pressed="${!!a.coming_soon}">${a.coming_soon?'Coming soon · mark ready':'Ready · mark Coming soon'}</button><label class="sm atype">Who can use it <select class="in" data-atype="${esc(R.key(a.id))}">${[['free','Free for every member'],['season','Season: on until the end date'],['paid','Paid: staff turn it on']].map(([v,l])=>`<option value="${v}"${(a.access_type||'free')===v?' selected':''}>${l}</option>`).join('')}</select></label><button class="btn s x" data-delapp="${esc(a.id)}">Delete app</button></div></div></div>`).join('')}</div></main>`;
 }
 function profView(){
   const u=S.me,perm=('Notification' in window)?Notification.permission:'unsupported';
-  const access=visible().map(a=>`<div class="perm">${icon(a)}<b>${title(a)}</b><span class="sm r">${esc(roleOf(a)||'—')}</span></div>`).join('');
+  const access=visible().map(a=>`<div class="perm">${icon(a)}<b>${title(a)}</b><span class="sm r">${esc((a.access_type||'free')!=='free'&&!isCrew(u)?accText(myAcc(a)):roleOf(a)||'—')}</span></div>`).join('');
   return `<section class="hero"><h1>${esc(u.name)}</h1><p>${esc(u.type)} · ${esc(u.home_gym)}</p></section>
   <main style="display:grid;gap:14px;max-width:760px">
   <div class="card"><h2>Profile picture</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${av(u,'xl')}<div style="display:grid;gap:8px"><p class="sm" style="margin:0">One photo for every Übergrippen app.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn p s">${u.photo_url?'Change photo':'Upload photo'}<input type="file" id="photo" accept="image/*"></label>${u.photo_url?'<button class="btn s" data-act="nophoto">Remove</button>':''}</div></div></div></div>
@@ -510,7 +582,7 @@ function profView(){
   <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
   <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
   <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap. It stays signed in.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
-  <div class="card"><h2>Your role in each app</h2>${access}</div>
+  <div class="card"><h2>Your apps and access</h2>${access}</div>
   <div class="acts"><button class="btn d" data-act="out">Sign out</button></div></main>`;
 }
 function notePanel(){
@@ -538,10 +610,11 @@ function userForm(u){
   <div class="two"><label class="l">Home crag<select class="in" name="home_gym">${LOCS.map(c=>`<option${c===u.home_gym?' selected':''}>${c}</option>`).join('')}</select></label>
   <label class="l">Profile type<select class="in" name="type"${self?' disabled':''}>${types.map(x=>`<option${x===u.type?' selected':''}>${x}</option>`).join('')}</select></label></div>
   ${self?'':`<label class="l">${isNew?'Temporary password (8+ characters). They choose their own when they first sign in.':'Give a temporary password (optional, 8+ characters). They\'ll be asked to pick their own when they sign in.'}<input class="in" name="temp" type="text" autocomplete="off" placeholder="e.g. Climb-2026"></label>`}
+  ${isNew||isCrew(u)?'':`<div class="l">App access<div class="uacc">${gated().map(a=>{const x=accOf(u,a);return `<button type="button" class="urow uar" data-acedit="${u.id}|${R.key(a.id)}">${icon(a)}<div><b>${esc(a.name)}</b><div class="sm ${x.ok?'okt':'mut'}">${accText(x)}</div></div><span class="mut sm">Change</span></button>`}).join('')}</div></div>`}
   <div class="err" id="uerr"></div>
   <div class="acts"><div style="display:flex;gap:8px"><button class="btn p" type="submit">${isNew?'Add':'Save'}</button><button class="btn" type="button" data-close>Cancel</button></div>${canRemove?`<button class="btn x" type="button" data-del="${u.id}">Remove</button>`:''}</div></form>`);
 }
-async function loadPeople(){const {data,error}=await sb.from('profiles').select('*').order('name');if(error)return fail(error,'Loading accounts');S.people=data;render()}
+async function loadPeople(){const [p,a,i]=await Promise.all([sb.from('profiles').select('*').order('name'),sb.from('app_access').select('*'),sb.from('access_invites').select('*')]);if(p.error)return fail(p.error,'Loading accounts');S.people=p.data;S.acc=a.data||[];S.inv=i.data||[];render()}
 function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=320,c=document.createElement('canvas');c.width=c.height=s;const k=Math.max(s/img.width,s/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(s-w)/2,(s-h)/2,w,h);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res(b):rej(new Error('Could not read photo')),'image/jpeg',.85)};img.onerror=()=>rej(new Error("That file isn't a photo this browser can read"));img.src=URL.createObjectURL(file)})}
 async function savePins(p){p=withTwins(p);S.pins=p;render();const {error}=await sb.from('dashboard_pins').upsert({user_id:S.me.id,app_ids:p,updated_at:new Date().toISOString()});if(error)fail(error,'Not saved')}
 async function patchApp(id,patch){const a=A(id);Object.assign(a,patch);render();const {error}=await sb.from('apps').update(patch).eq('id',id);if(error){fail(error,'Not saved');load()}}
@@ -564,7 +637,7 @@ document.addEventListener('click',async e=>{
   if(t.matches('.scrim')&&e.target!==t)return;
   const d=t.dataset;
   if('close' in d){close();return}
-  if(d.view){if(d.view==='dash'){S.manage=false}S.view=d.view;S.edit=false;if(d.view==='acc')loadPeople();render();return}
+  if(d.view){if(d.view==='dash'){S.manage=false}S.view=d.view;S.edit=false;if(d.view==='acc'||d.view==='access')loadPeople();render();return}
   if(d.loc){const had=[...document.querySelectorAll('#obf input:checked')].map(x=>x.value),crag=!!t.closest('.cragl');setCrag(d.loc);render();
     had.forEach(id=>{const x=document.querySelector(`#obf input[value="${id}"]`)||document.querySelector(`#obf input[value="${twin(id)}"]`);if(x)x.checked=true});if(crag)$('.cragb')?.focus();return}
   if(d.accloc){S.accLoc=d.accloc;render();return}
@@ -588,6 +661,18 @@ document.addEventListener('click',async e=>{
     const i=+d.smv,j=i+ +d.dir,slots=rows.map(g=>g[0].sort);[rows[i],rows[j]]=[rows[j],rows[i]];
     const up=[];rows.forEach((g,k)=>g.forEach((a,n)=>{const sort=slots[k]+n;if(a.sort!==sort)up.push([a.id,{sort}])}));
     const id=rows[j][0].id;patchApps(up);const row=document.querySelector(`[data-soonrow="${id}"]`),b=row&&(row.querySelector(`[data-dir="${d.dir}"]:not([disabled])`)||row.querySelector('[data-smv]:not([disabled])'));if(b)b.focus();return}
+  if(d.acapp){S.acApp=d.acapp;S.acF='all';render();return}
+  if(d.acf){S.acF=d.acf;render();return}
+  if(d.acedit){const [id,k]=d.acedit.split('|');accessForm(id,k);return}
+  if('setend' in d){t.closest('form').end.value=d.setend;return}
+  if(d.acset){const a=byKey(S.acApp),u=S.people.find(x=>x.id===d.acset),on=!!d.on,row=rowOf(S.acc,u.id,S.acApp);
+    if(!on)return saveAccess(S.acApp,[[u.id,{status:'off',expires_on:accOf(u,a).expires}]],`${u.name} is off`);
+    // Turning on: keep a date that's still ahead, else use the season's date, else no end date
+    const today=R.today(),end=row&&row.expires_on>=today?row.expires_on:a.season_end&&a.season_end>=today?a.season_end:null;
+    if(!end&&a.access_type==='season'){accessForm(u.id,S.acApp);$('#acerr').textContent='The season has ended. Pick a new date, or set the new season first.';return}
+    return saveAccess(S.acApp,[[u.id,{status:'on',expires_on:end}]],`${u.name} is on${end?' until '+R.date(end):''}`)}
+  if(d.invrm){const {error}=await sb.from('access_invites').delete().eq('email',d.invrm).eq('app_key',S.acApp);if(error)return fail(error,'Not removed');S.inv=S.inv.filter(i=>!(i.email===d.invrm&&i.app_key===S.acApp));render();return}
+  if(d.seago){const k=S.pend;S.pend=null;if(k)return saveSeason(k.key,k.patch,d.seago==='renew');return}
   if(d.toggle){const a=A(d.toggle);patchApp(a.id,{hidden:!a.hidden});return}
   if(d.soontoggle){const a=A(d.soontoggle);patchApp(a.id,{coming_soon:!a.coming_soon});return}
   if(d.delapp){const a=S.apps.find(x=>x.id===d.delapp)||{name:d.delapp};if(!confirm(`Delete ${a.name} from the dashboard?\n\nIt disappears for everyone, and its role settings here (who is Admin, Head Setter, etc. in this app) are removed. The app's own data (routes, scores, check-ins) is NOT deleted.${BUILTIN.includes(d.delapp)?'\n\nThis is one of the main apps. To bring it back, add it again under Add an app with the same address, then set its roles again.':''}`))return;const {error}=await sb.from('apps').delete().eq('id',d.delapp);if(error)return fail(error,'Not deleted');S.apps=S.apps.filter(a=>a.id!==d.delapp);render();return}
@@ -606,13 +691,15 @@ document.addEventListener('click',async e=>{
     case'crag':if(cragOpen($('#cragl').hidden))$('#cragl').querySelector('.on')?.focus();break;
     case'myprof':S.manage=true;S.view='prof';S.edit=false;render();scrollTo(0,0);break;
     case'soonedit':S.manage=true;S.view='apps';S.edit=false;render();scrollTo(0,0);break;
-    case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':'prof';if(S.view==='acc')loadPeople();render();break;
+    case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':canAccess()?'access':'prof';if(S.view!=='prof')loadPeople();render();break;
     case'out':await sb.auth.signOut();S.recovery=false;S.manage=false;break;
   }
 });
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='tf'){S.accType=t.value;render()}
+  if(t.id==='acl'){S.accLoc=t.value;render()}
+  if(t.dataset.atype){patchApps(S.apps.filter(a=>R.key(a.id)===t.dataset.atype).map(a=>[a.id,{access_type:t.value}]));toast('Saved')}
   if(t.id==='photo'&&t.files[0]){try{const blob=await resizePhoto(t.files[0]),path=`${S.me.id}/avatar.jpg`;
     const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;
     const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
@@ -620,6 +707,7 @@ document.addEventListener('change',async e=>{
   if(t.dataset.appl){const a=A(t.dataset.appl),l=new Set(a.locations);t.checked?l.add(t.value):l.delete(t.value);if(!l.size){t.checked=true;return toast('An app needs at least one gym')}patchApp(a.id,{locations:LOCS.filter(x=>l.has(x))})}
 });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches?.('.acd')){if(d.open)S.acOpen=d.dataset.acd;else if(S.acOpen===d.dataset.acd)S.acOpen=''}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();if(cragOpen(false))$('.cragb').focus()}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cragm'))cragOpen(false)});
 document.addEventListener('focusin',e=>{if(!e.target.closest('.cragm'))cragOpen(false)});
@@ -637,6 +725,19 @@ document.addEventListener('submit',async e=>{
     if(S.me?.must_change_password){await sb.from('profiles').update({must_change_password:false}).eq('id',S.me.id);S.me.must_change_password=false}
     S.recovery=false;f.reset();toast('Password changed');if(!S.me&&S.session)load();else render();return}
   if(f.id==='pf'){if(!g('name'))return toast('Name is required');const patch={name:g('name'),phone:g('phone')||null,home_gym:g('home_gym')};const {error}=await sb.from('profiles').update(patch).eq('id',S.me.id);if(error)return fail(error,'Not saved');if(patch.home_gym!==S.me.home_gym)setCrag(patch.home_gym);Object.assign(S.me,patch);render();toast('Saved');return}
+  if(f.id==='acform'){const on=g('st')==='on',end=g('end')||null,p={status:on?'on':'off',expires_on:end};if(f.adult){p.adult=g('adult')==='1';p.youth=+g('youth');if(on&&!p.adult&&!p.youth)return err('acerr','Give them an adult spot or at least one youth spot.')}
+    const u=S.people.find(x=>x.id===f.dataset.id);if(await saveAccess(f.dataset.key,[[u.id,p]],'Saved'))close();return}
+  if(f.id==='sef'){const key=f.dataset.key,a=byKey(key),end=g('end')||null,patch={season_name:g('name')||null,season_end:end};
+    if(!end&&a.access_type==='season')return err('seerr','Pick the last day of access.');
+    const live=S.people.filter(u=>!isCrew(u)&&['on','expired'].includes(accOf(u,a).state)).length;
+    if(end===a.season_end||!end||!live)return saveSeason(key,patch,false);
+    S.pend={key,patch};modal(`<h2>${esc(patch.season_name||a.name)}: ends ${R.date(end)}</h2><p style="margin:0">${live} ${live===1?'person has':'people have'} ${esc(a.name)} access now or had it last season. What should happen to their dates?</p><div class="sechoice"><button class="btn p" data-seago="renew">Renew everyone until ${R.date(end)}</button><button class="btn" data-seago="keep">Keep their current dates; I’ll renew people one at a time</button><button class="btn" data-close>Cancel</button></div>`);return}
+  if(f.id==='emf'){const key=f.dataset.key,end=g('end')||null,em=[...new Set(g('emails').toLowerCase().split(/[\s,;]+/).filter(Boolean))],bad=em.find(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+    if(!em.length)return err('emerr','Enter at least one email.');if(bad)return err('emerr','Check this one: '+bad);if(end&&end<R.today())return err('emerr','That expiration date has already passed.');
+    const hit=[],miss=[];em.forEach(x=>{const u=S.people.find(p=>String(p.email||'').toLowerCase()===x);u?hit.push(u):miss.push(x)});
+    if(miss.length){const rows=miss.map(email=>({email,app_key:key,expires_on:end,adult:true,youth:0,updated_by:S.me.id})),{error}=await sb.from('access_invites').upsert(rows,{onConflict:'email,app_key'});if(error)return fail(error,'Not saved');S.inv=S.inv.filter(i=>!(i.app_key===key&&miss.includes(i.email))).concat(rows)}
+    const ppl=hit.filter(u=>!isCrew(u));if(!await saveAccess(key,ppl.map(u=>[u.id,{status:'on',expires_on:end}])))return;render();
+    toast([ppl.length?`${ppl.length} turned on`:'',miss.length?`${miss.length} saved for when they sign up`:'',hit.length>ppl.length?`${hit.length-ppl.length} already on as staff`:''].filter(Boolean).join(', '));return}
   if(f.id==='uf'){if(!g('name'))return err('uerr','Name is required.');const temp=g('temp');if(temp&&temp.length<8)return err('uerr','Temporary password needs 8 or more characters.');
     try{
       if(!f.dataset.id){if(!temp)return err('uerr','Give them a temporary password.');

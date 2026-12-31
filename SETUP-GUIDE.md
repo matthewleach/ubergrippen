@@ -52,6 +52,25 @@ update public.apps a set sort = v.sort from (values ('setting',10),('league',40)
 
 ---
 
+### Dec 31: one account for every app, and app access
+
+Everyone signs in once, on My Apps. **Manage → Access** is where staff decide who can use the season and paid apps.
+
+| App | Who can use it |
+| --- | --- |
+| ÜG Route Setting, ClimbCoach, Crag Chat, CampGrippen | Free for every member |
+| Jüggerknots | On for everyone until the season's last day (now June 1, 2027). After that, families can view past scores but can't make changes |
+| League, Mile High | Off until staff turn a person on after they pay in Redpoint. The expiration date is optional |
+
+- **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the season dates and choose which apps are free, season or paid (Apps screen).
+- **New season:** Access → the app → **Season**, change the name and last day, then **Save season**. Choose to renew everyone or keep their dates and renew people one at a time.
+- An email with no account yet waits in the list and starts when that person signs up.
+- The rule is in `assets/ug-access.js`.
+
+**Before this goes live:** run a backup, then `live-setup/26-app-access.sql` in Supabase. It adds the tables, gives everyone who already has an account Jüggerknots until June 1, 2027, and makes the database itself refuse Jüggerknots changes after access ends. It has **not been run or tested on the live project yet**, so try it on a copy first. League, Mile High and ClimbCoach still keep their data in each browser; they need their own tables before access can protect them on the live site.
+
+---
+
 ## 2. What's in the folder
 
 | Folder / file | What it is |

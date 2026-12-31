@@ -231,6 +231,13 @@ async function refreshAuth(session) {
     state.isAdmin = !!data;
   }
 }
+// App access is managed in My Apps. When it has ended (or is off), families can look at everything but not change it.
+const access = () => (state.isAdmin || !window.UG_ACCESS ? { ok: true } : window.UG_ACCESS('juggerknot'));
+const canChange = () => access().ok;
+function accessNote() {
+  const a = access(); if (a.ok) return '';
+  return `<div class="warnbox" style="margin-bottom:14px"><strong>${a.state === 'expired' ? `Your access ended ${esc(window.UG_ACCESS_RULE.date(a.expires))}.` : 'Your Jüggerknots access is off.'}</strong> You can still see all past scores and results. To sign up or enter scores, please ask the front desk.</div>`;
+}
 function requireLogin() {
   if (state.session) return true;
   sessionStorage.setItem('jk_next', location.hash);
@@ -330,6 +337,7 @@ async function pageHome() {
 
   view(`
     <h1>My climbers</h1>
+    ${accessNote()}
     ${climbers.length ? Object.entries(bySeason).map(([name, list]) => `
       <div class="card">
         <div class="row between"><h3 style="margin:0">${esc(name)} season</h3></div>
@@ -344,7 +352,7 @@ async function pageHome() {
             </li>`).join('')}
         </ul>
       </div>`).join('') : `<div class="card"><p>No climber profiles on this account yet.</p></div>`}
-    ${open.map((s) => `
+    ${!canChange() ? '' : open.map((s) => `
       <a class="btn accent block" style="margin-bottom:10px" href="#/join/${s.id}">
         ${climbers.some((c) => c.season_id === s.id) ? '+ Add another climber to' : 'Sign up for'} ${esc(s.name)}
       </a>`).join('')}
@@ -628,6 +636,8 @@ async function pageProfileForm({ seasonId, climberId }) {
     return;
   }
 
+  if (!canChange()) { view(`<h1>${esc(season.name)} season</h1>${accessNote()}<a class="btn" href="${climber ? `#/climber/${climber.id}` : '#/'}">Back</a>`); return; }
+
   const back = climber ? `#/climber/${climber.id}` : '#/';
   view(`
     <a href="${back}" class="small">← Back</a>
@@ -809,8 +819,9 @@ async function pageClimber(id) {
         </div>
         ${badge(c.category)}
       </div>
-      <div class="row" style="margin-top:12px"><a class="btn ghost sm" href="#/climber/${c.id}/edit">Edit profile</a></div>
+      ${canChange() ? `<div class="row" style="margin-top:12px"><a class="btn ghost sm" href="#/climber/${c.id}/edit">Edit profile</a></div>` : ''}
     </div>
+    ${accessNote()}
     <div class="card">
       <h2>Comps</h2>
       <ul class="eventlist">
@@ -818,7 +829,7 @@ async function pageClimber(id) {
           const s = byEvent[e.id];
           const locked = e.locked || s?.locked;
           const open = entryIsOpen(e);
-          const canEdit = state.isAdmin || (open && !locked);
+          const canEdit = state.isAdmin || (canChange() && open && !locked);
           const st = entryState(e);
           let status;
           if (s) status = `<span class="badge ok">Submitted · ${s.total}</span>${locked ? ' <span class="badge lock">Locked</span>' : ''}`;
@@ -1045,7 +1056,7 @@ async function pageScoreEntry(climberId, eventId) {
   const season = c.season;
   const locked = e.locked || existing?.locked;
   const closed = !entryIsOpen(e);
-  const readOnly = !state.isAdmin && (locked || closed);
+  const readOnly = !state.isAdmin && (locked || closed || !canChange());
 
   view(`
     <a href="#/climber/${c.id}" class="small">← ${esc(fullName(c))}</a>
@@ -1057,7 +1068,7 @@ async function pageScoreEntry(climberId, eventId) {
       <div class="who">${esc(entryLine(e))}</div>
     </div>
     ${existing ? `<div class="okbox small" style="margin-bottom:14px">Scores submitted${existing.admin_edited ? ' (corrected by staff)' : ''}. Last updated ${esc(fmtTime(existing.updated_at))}.${readOnly ? '' : ' Saving again replaces them.'}</div>` : ''}
-    ${readOnly ? `<div class="warnbox" style="margin-bottom:14px">${locked ? 'Results for this comp are locked.' : esc(entryLine(e)) + '.'} Ask staff if something needs fixing.</div>` : ''}
+    ${!canChange() ? accessNote() : readOnly ? `<div class="warnbox" style="margin-bottom:14px">${locked ? 'Results for this comp are locked.' : esc(entryLine(e)) + '.'} Ask staff if something needs fixing.</div>` : ''}
     ${state.isAdmin && (locked || closed) ? `<div class="warnbox" style="margin-bottom:14px">Admin edit: entry is ${locked ? 'locked' : 'closed'} for climbers, but you can still correct it.</div>` : ''}
     <form id="f" class="card" novalidate>
       ${scoreFieldsHTML(c.category, existing, readOnly, season.flash_bonus, e.kind === 'championship', climbs)}

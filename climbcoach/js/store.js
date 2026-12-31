@@ -109,6 +109,17 @@
       db.session = u.id; save(); return u;
     },
     signOut() { load().session = null; save(); },
+    // One account for every app: sign in as the person who is signed in to My Apps, making their climber profile the first time
+    hub(a) {
+      const db = load(); let u = db.users.find(x => x.email === a.email); const [first, ...rest] = String(a.name || '').trim().split(/\s+/);
+      if (!u) { u = { id: uid(), email: a.email, pw: '', createdAt: today() }; db.users.push(u); }
+      if (!db.profiles[u.id]) db.profiles[u.id] = { firstName: first || 'Climber', lastName: rest.join(' '), gymId: 'ubergrippen', ageRange: null, photo: null, createdAt: today(), notifications: { inApp: true, email: false } };
+      if (!db.climbers[u.id]) db.climbers[u.id] = blankClimber();
+      const r = db.staff.find(x => x.userId === u.id && x.gymId === 'ubergrippen');
+      if (a.type === 'Admin' && !r) db.staff.push({ userId: u.id, gymId: 'ubergrippen', role: 'admin' });
+      if (a.type !== 'Admin' && r && r.role === 'admin') db.staff = db.staff.filter(x => x !== r);
+      db.session = u.id; save(); return u;
+    },
     requestPasswordReset(email) { return { demo: true, message: `In the live app, a reset link is emailed to ${email}.` }; }
   };
   function blankClimber() { return { answers: null, answersHistory: [], prefs: { answers: {}, skipped: [], askedOn: {}, level: null }, enrollment: null, logs: [], lessonProgress: {}, checkins: [], assessments: [], benchmarks: [], earned: {}, notifications: [], privacy: { shareProgressWithStaff: true } }; }

@@ -37,7 +37,13 @@ window.UGDEMO_SEED = function () {
     ['mile-high', 'Mile High', '132 climbs, one vertical mile: the Mile High Climbing Challenge', 'mile-high/', ['Castle Rock', 'Denver'], '#db6f1f', 'peak', 60],
     ['climbcoach', 'ClimbCoach', 'Your 90-day climbing journey: lessons, practice and progress', 'climbcoach/', ['Castle Rock', 'Denver'], '#00586F', 'coach', 50],
     ['ai-ideas', 'Tasks', 'To-dos with due dates, progress and priority', 'tasks/', ['Castle Rock', 'Denver'], '#6a4fd0', 'tasks', 90]
-  ].map(function (a) { return { id: a[0], name: a[1], description: a[2], url: a[3], locations: a[4], color: a[5], icon: a[6], sort: a[7], hidden: a[0] === 'ai-ideas', coming_soon: !/^(juggerknot|setting)/.test(a[0]), created_at: iso(now) }; });
+  ].map(function (a) { return { id: a[0], name: a[1], description: a[2], url: a[3], locations: a[4], color: a[5], icon: a[6], sort: a[7], hidden: a[0] === 'ai-ideas', coming_soon: !/^(juggerknot|setting)/.test(a[0]), created_at: iso(now),
+    access_type: /^juggerknot/.test(a[0]) ? 'season' : a[0] === 'league' || a[0] === 'mile-high' ? 'paid' : 'free',
+    season_name: /^juggerknot/.test(a[0]) ? '2026–27' : null, season_end: /^juggerknot/.test(a[0]) ? '2027-06-01' : null }; });
+
+  // ---- who can use the season and paid apps. Everyone who already has an account: Jüggerknots on until June 1, 2027 ----
+  var access = profiles.filter(function (p) { return p.type === 'Member' || p.type === 'Parent'; }).map(function (p) {
+    return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: '2027-06-01', adult: true, youth: 0, updated_by: null, created_at: iso(now), updated_at: iso(now) }; });
 
   var atr = [];
   var std = { Admin: 'Admin', Manager: 'Admin', Setter: 'Staff', Staff: 'Staff' };
@@ -150,7 +156,7 @@ window.UGDEMO_SEED = function () {
     users: users, media: {},
     s: {
       'public': { profiles: profiles, apps: apps, app_type_roles: atr.map(function (x) { return { app_id: x[0], type: x[1], role: x[2] }; }), app_roles: [],
-        dashboard_pins: [], notifications: notes, chat_groups: groups, chat_messages: chat, chat_likes: likes, chat_going: going, chat_removed: [], ai_ideas: ideas },
+        dashboard_pins: [], app_access: access, access_invites: [], notifications: notes, chat_groups: groups, chat_messages: chat, chat_likes: likes, chat_going: going, chat_removed: [], ai_ideas: ideas },
       camp: campCR, camp_den: campDen, juggerknot_cr: jkCR, juggerknot_den: jkDen,
       setting: { profiles: [['admin', 'admin'], ['manager', 'head'], ['setter', 'setter'], ['staff', 'staff']].map(function (x) { return { id: U[x[0]], role: x[1], disabled: false }; }) }
     }

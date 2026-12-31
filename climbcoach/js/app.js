@@ -52,8 +52,12 @@
   }
 
   /* ---------- shell ---------- */
+  // Accounts live in My Apps. An admin trying a demo account here keeps it (for this tab) until they sign out.
+  const hubMe = () => (root.UG_ACCOUNT ? root.UG_ACCOUNT() : null);
+  const demoTab = (v) => { try { if (v === undefined) return sessionStorage.getItem('cj-demo'); v ? sessionStorage.setItem('cj-demo', v) : sessionStorage.removeItem('cj-demo'); } catch (e) { /* ignore */ } return null; };
+  function hubSignIn() { if (!root.UG_ACCOUNT) return; const a = hubMe(); if (!a) { S.auth.signOut(); return; } if (demoTab() !== a.id) { demoTab(null); S.auth.hub(a); } }
   function start() {
-    root.CJ.Content.load().then(c => { C = c; editsBar(); window.addEventListener('hashchange', onHashChange); navStack.push(location.hash.slice(1) || 'home'); route = location.hash.slice(1) || 'home'; if (S.auth.session() && !S.me.staffRoles().length) sync(true); render(); })
+    root.CJ.Content.load().then(c => { C = c; editsBar(); window.addEventListener('hashchange', onHashChange); navStack.push(location.hash.slice(1) || 'home'); route = location.hash.slice(1) || 'home'; hubSignIn(); if (S.auth.session() && !S.me.staffRoles().length) sync(true); render(); })
       .catch(e => { app().innerHTML = `<div class="shell"><div class="card" style="margin-top:40px"><h2>Couldn't load lesson content</h2><p class="muted">${esc(e.message)}</p><p class="small">The app reads its lessons and settings from the /content folder, so it needs to be served over http (for example on Netlify, or with <code>npx serve</code>), not opened as a file.</p></div></div>`; });
   }
   // Admin lesson manager edits that haven't been sent to GitHub yet are previewed in this browser only. Say so.
@@ -168,9 +172,17 @@
   }
   // Demo accounts and demo tools are for admins only: a My Apps Admin, or a ClimbCoach crag admin.
   const demoOK = () => !!(root.UGDEMO_ADMIN && root.UGDEMO_ADMIN()) || S.me.staffRoles().some(r => r.role === 'admin');
+  const DEMO_PEOPLE = [['new@demo.ugclimbing.com', 'New climber', 'Starts fresh every time: welcome questions, climbing plan and first SHOW UP', true], ['linda@demo.ugclimbing.com', 'Linda', 'Day 38, climbs 3 days a week'], ['ray@demo.ugclimbing.com', 'Ray', 'Finished Day 90 without ever entering a grade'], ['casey@demo.ugclimbing.com', 'Casey', 'Missed last week (shows the welcome-back week)'], ['jordan@demo.ugclimbing.com', 'Jordan', 'Übergrippen crag admin'], ['alex@demo.granitepeak.example', 'Alex', 'Admin at a second, fictional gym']];
   function renderAuth() {
+    if (root.UG_ACCOUNT) {
+      const a = hubMe();
+      app().innerHTML = `<div class="shell" style="padding-top:20px"><div class="hero-wall card brand welcome" style="padding:0"><img class="wallimg" src="assets/welcome-wall.webp" alt="" width="1100" height="431"><div style="padding:16px 20px 22px">${ccLogo('authlogo', true)}<div class="muted small" style="color:rgb(255 255 255/.8)">Übergrippen Indoor Climbing Crag</div><h1 style="color:#fff">Better With Every Climb</h1><p style="margin:0;font-size:18px">Climb smarter. Move better. Build confidence. Enjoy the journey.</p></div></div>
+        <div class="card"><h2 style="margin-top:0">${a ? `Continue as ${esc(a.name)}` : 'Sign in'}</h2><p>ClimbCoach is free for members and uses your Übergrippen account.</p>${a ? '<button class="btn block" data-act="hub-in">Continue</button>' : `<a class="btn block" href="${esc(root.UG_SIGNIN_URL())}">Sign in or create an account</a>`}</div>
+        ${demoOK() ? `<div class="card flat"><h3>Try a demo account</h3>${DEMO_PEOPLE.map(([e, n, d, fresh]) => `<button class="opt" data-act="demo-login" data-e="${esc(e)}"${fresh ? ' data-fresh="1"' : ''}><span class="pill">${esc(n)}</span><span class="small">${esc(d)}</span></button>`).join('')}</div>` : ''}<p class="tiny muted" style="text-align:center">Powered by CraftClimbing</p></div>`;
+      return;
+    }
     const mode = draft.authMode || 'signin';
-    const demo = [['new@demo.ugclimbing.com', 'New climber', 'Starts fresh every time: welcome questions, climbing plan and first SHOW UP', true], ['linda@demo.ugclimbing.com', 'Linda', 'Day 38, climbs 3 days a week'], ['ray@demo.ugclimbing.com', 'Ray', 'Finished Day 90 without ever entering a grade'], ['casey@demo.ugclimbing.com', 'Casey', 'Missed last week (shows the welcome-back week)'], ['jordan@demo.ugclimbing.com', 'Jordan', 'Übergrippen crag admin'], ['alex@demo.granitepeak.example', 'Alex', 'Admin at a second, fictional gym']];
+    const demo = DEMO_PEOPLE;
     app().innerHTML = `<div class="shell" style="padding-top:20px">
       <div class="hero-wall card brand welcome" style="padding:0"><img class="wallimg" src="assets/welcome-wall.webp" alt="" width="1100" height="431"><div style="padding:16px 20px 22px">${ccLogo('authlogo', true)}<div class="muted small" style="color:rgb(255 255 255/.8)">Übergrippen Indoor Climbing Crag</div><h1 style="color:#fff">Better With Every Climb</h1><p style="margin:0;font-size:18px">Climb smarter. Move better. Build confidence. Enjoy the journey.</p></div></div>
       <div class="card">
@@ -199,7 +211,8 @@
     };
   }
   H['auth-mode'] = (el) => { draft.authMode = el.dataset.m; renderAuth(); };
-  H['demo-login'] = (el) => { if (el.dataset.fresh) { S.resetNewDemo(); } S.auth.signIn(el.dataset.e, 'climbing1'); draft = {}; if (!S.me.staffRoles().length) sync(true); go('home'); render(); };
+  H['hub-in'] = () => { hubSignIn(); draft = {}; if (!S.me.staffRoles().length) sync(true); go('home'); render(); };
+  H['demo-login'] = (el) => { const a = hubMe(); if (a) demoTab(a.id); if (el.dataset.fresh) { S.resetNewDemo(); } S.auth.signIn(el.dataset.e, 'climbing1'); draft = {}; if (!S.me.staffRoles().length) sync(true); go('home'); render(); };
   H.forgot = () => { const e = $('#em').value || 'your email address'; sheet('Reset your password', `<p>${esc(S.auth.requestPasswordReset(e).message)}</p><button class="btn" data-act="close-sheet">OK</button>`); };
 
   /* ---------- onboarding: four questions, all skippable ---------- */
@@ -1637,7 +1650,9 @@
   H.time = (el) => { const d = Number(el.dataset.d); S.settings.set({ demoOffset: d === 0 ? 0 : (S.settings.get().demoOffset || 0) + d }); sync(); render(); };
   H['content-check'] = () => sheet('Content check', C.problems.length ? `<p>${C.problems.length} issue${C.problems.length > 1 ? 's' : ''} found in /content:</p>${C.problems.map(p => `<p class="small"><b>${esc(p.file)}</b>: ${esc(p.msg)}</p>`).join('')}` : `<p>All ${C.lessons.length + (C.trackLessons || []).length} lessons, questions, achievements and settings loaded and passed validation.</p><p class="small muted">${C.lessons.filter(l => l && l.reviewStatus === 'draft').length} lessons are still marked draft, awaiting staff review.</p>`);
   H['reset-demo'] = () => UI.confirmDialog('Reset the demo?', 'This clears everything saved in this browser and restores the sample accounts.', 'Reset', () => { S.settings.resetDemo(); draft = {}; location.hash = ''; render(); toast('Demo data reset'); }, true);
-  H.signout = () => { setStaffView('console'); S.auth.signOut(); draft = {}; location.hash = ''; render(); };
+  // Everyone signs out of all the apps together. Admins get the demo accounts first, to switch between them.
+  function signOutAll() { demoTab(null); S.auth.signOut(); if (root.UG_SIGNOUT && !(root.UGDEMO_ADMIN && root.UGDEMO_ADMIN())) { root.UG_SIGNOUT(); return true; } return false; }
+  H.signout = () => { setStaffView('console'); if (signOutAll()) return; draft = {}; location.hash = ''; render(); };
 
-  root.CJ.App = { start, render, sync, reloadContent };
+  root.CJ.App = { start, render, sync, reloadContent, signOutAll };
 })(window);

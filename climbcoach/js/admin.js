@@ -293,7 +293,7 @@
   H['coach-test'] = () => run(async () => { const j = await api('POST', '/admin/test'); toast(`Test email accepted for ${plural(j.recipients, 'address', 'addresses')}. Check the inbox.`); await loadSettings(); });
   H['adm-tab'] = (el) => { tab = el.dataset.t; render(env); };
   H['adm-filter'] = (el) => { filter = el.dataset.f; render(env); };
-  H['adm-signout'] = () => { try { sessionStorage.removeItem('cj-staff-view'); } catch (e) { /* ignore */ } S.auth.signOut(); tab = 'overview'; location.hash = ''; root.CJ.App.render(); };
+  H['adm-signout'] = () => { try { sessionStorage.removeItem('cj-staff-view'); } catch (e) { /* ignore */ } if (root.CJ.App.signOutAll()) return; tab = 'overview'; location.hash = ''; root.CJ.App.render(); };
   H['adm-csv'] = () => { const { C, roles } = env; const today = S.today(); const list = S.admin.climbers(roles[0].gymId); const M = metrics(C, list, today);
     const cell = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) || /^[=+\-@]/.test(s) ? `"${s.replace(/^([=+\-@])/, "'$1").replace(/"/g, '""')}"` : s; };
     const csv = ['first_name,last_name,email,start_date,program_day,last_activity,climbing_sessions,weeks_showed_up,weeks,lessons_completed,status', ...rows(C, list, M, today).map(x => [x.m.firstName, x.m.lastName, x.m.email, x.m.enrollment ? x.m.enrollment.startDate : '', x.day, x.last, x.sessions, x.weeksMet, x.weeks, x.lessons, x.status].map(cell).join(','))].join('\n');

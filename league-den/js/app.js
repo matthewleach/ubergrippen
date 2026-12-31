@@ -3,7 +3,7 @@ import * as S from './store.js';
 import * as M from './member.js';
 import { V, VIEWS, ACT } from './member.js';
 import { avatar, badge, icon } from './art.js';
-import { esc, num, calm, demoOK, staffOK } from './ui.js';
+import { esc, num, calm, demoOK, staffOK, hub } from './ui.js';
 import * as Admin from './admin.js';
 import { mountTV } from './tv.js';
 
@@ -26,6 +26,7 @@ function draw(what) {
   else {
     Admin.leave();
     if (!S.U(V.me)) V.me = 'u1';
+    const h = hub(); if (h.on && !h.crew && (!h.x.ok || (V.pickWho && v !== 'onboarding'))) { document.title = 'ÜG Stronger Together'; app.innerHTML = `<div class="shell"><div></div><div class="col"><header class="top"><img class="logo" src="assets/ubergrippen-logo-light.png" alt="Übergrippen"></header><main>${h.x.ok ? VIEWS.signin[1]() : M.gatePage()}</main></div><div></div></div>`; if (!same) scrollTo(0, 0); return; }
     const [title, fn] = VIEWS[v] || VIEWS.home, tab = NAV.some(n => n[0] === v), u = S.U(V.me), n = M.unread();
     document.title = (title ? title + ' | ' : '') + 'ÜG Stronger Together';
     app.innerHTML = `<div class="shell"><aside class="side"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen" width="190" style="margin-bottom:18px">${demoOK() ? `<h2>Demo league</h2><p>Every person, team and score here is fictional. Changes stay in this browser.</p>${M.PERSONAS.map(([id, l]) => `<button class="who ${V.me === id ? 'on' : ''}" data-a="be" data-x="${id}">${avatar(S.U(id))}<span><b>${esc(S.U(id).dn)}</b><small>${l}</small></span></button>`).join('')}` : ''}<button class="btn p" data-a="go" data-x="live">${icon('tv')}League Live TV</button>${staffOK() ? `<button class="btn" data-a="go" data-x="admin">${icon('cog')}Admin</button>` : ''}</aside>
@@ -60,6 +61,7 @@ document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === 
 document.addEventListener('input', e => { const t = e.target, d = t.dataset; if (d.f) { V[d.f] = d.f === 'div' ? (t.value === '' ? null : +t.value) : t.value; draw(); } else if (d.s) { V.sheet[d.s] = t.value; if (d.s === 'cap') { const v = document.getElementById('capv'); if (v) v.textContent = t.value || 'Your caption here'; } if (d.s === 'q' || t.tagName === 'SELECT') drawSheet(); } else if (d.o) V.od[d.o] = t.value; else Admin.input(t); });
 document.addEventListener('change', async e => { const k = e.target.dataset.file, f = e.target.files?.[0]; if (!k || !f) return; try { if (k === 'pic') { V.od.pic = await M.shrink(f, 'face'); V.od.pth = await M.shrink(f, 'icon'); draw(); } else { V.sheet.src = await M.shrink(f); V.sheet.th = await M.shrink(f, 'small'); drawSheet(); } } catch { const { toast } = await import('./ui.js'); toast('That picture couldn’t be opened. Try a JPG or PNG.', 'bad'); } });
 addEventListener('hashchange', () => { V.sheet = null; if (sheet.innerHTML) drawSheet(); draw(); });
+M.hubStart();
 S.subscribe(k => { if (view() !== 'live' && !(k === 'remote' && /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))) { draw(); if (V.sheet && k === 'local') drawSheet(); } });
 draw();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/claude|usercontent/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => {});

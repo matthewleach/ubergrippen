@@ -16,6 +16,8 @@ export const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 export const crag = () => (window.UG_CRAG ? window.UG_CRAG.code() : '');
 // Demo controls are for My Apps Admins only. The league admin dashboard is for all crag staff (assets/demo/demo-access.js).
 export const demoOK = () => !!(window.UGDEMO_ADMIN && window.UGDEMO_ADMIN());
+// The person signed in to My Apps, and whether they're in the league. Staff see the app through a sample climber.
+export const hub = () => { const a = window.UG_ACCOUNT ? window.UG_ACCOUNT() : null; return { on: !!window.UG_ACCOUNT, a, x: a ? window.UG_ACCESS('league') : { ok: false, state: 'signedout' }, crew: !!a && window.UG_ACCESS_RULE.STAFF.includes(a.type) || demoOK() }; };
 export const staffOK = () => !!(window.UGDEMO_STAFF && window.UGDEMO_STAFF());
 export function toast(text, kind = '') { const t = document.createElement('div'); t.className = 'toast ' + kind; t.setAttribute('role', 'status'); t.textContent = text; const box = document.getElementById('toasts'); while (box.children.length > 1) box.firstChild.remove(); box.append(t); setTimeout(() => t.remove(), 3800); }
 export const ring = (v, max, big, small, cls = '') => { const p = Math.min(1, v / max), c = 2 * Math.PI * 52; return `<div class="ring ${cls}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle class="v" cx="60" cy="60" r="52" stroke-dasharray="${c * p} ${c}" transform="rotate(-90 60 60)"/></svg><div><b>${big}</b><span>${small}</span></div></div>`; };
