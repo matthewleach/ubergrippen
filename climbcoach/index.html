@@ -2,14 +2,14 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Climbing Journey</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#06414F">
-<script>try{var t='light';/* family theme: always light */if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>try{var t=localStorage.getItem('cj-theme')||'dark';if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -367,9 +367,8 @@ input.datefull{width:100%;min-height:52px;font-size:18px}
 .hero-wall.welcome{background:linear-gradient(180deg,#09363B 0%,#03272F 100%);border:1px solid rgba(120,200,210,.16)}
 .wallimg{display:block;width:100%;height:auto;aspect-ratio:1100/431;object-fit:cover;border-bottom:1px solid rgba(120,200,210,.22)}
 </style>
-<style>html{touch-action:manipulation}/* no accidental double-tap zoom */</style>
+<!-- Übergrippen apps: back button to My Apps -->
 <link rel="stylesheet" href="../assets/ug-shell.css">
-<link rel="stylesheet" href="css/ug-family.css">
 <script src="../assets/ug-shell.js" data-app="coach" defer></script>
 </head>
 <body>
