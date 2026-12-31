@@ -230,7 +230,7 @@ const access = () => (state.isAdmin || !window.UG_ACCESS ? { ok: true } : window
 const canChange = () => access().ok;
 function accessNote() {
   const a = access(); if (a.ok) return '';
-  return `<div class="warnbox" style="margin-bottom:14px"><strong>${a.state === 'expired' ? `Your access ended ${esc(window.UG_ACCESS_RULE.date(a.expires))}.` : 'Your Jüggerknots access is off.'}</strong> You can still see all past scores and results. To sign up or enter scores, please ask the front desk.</div>`;
+  return `<div class="warnbox" style="margin-bottom:14px">${a.state === 'expired' ? `<strong>Your access ended ${esc(window.UG_ACCESS_RULE.date(a.expires))}.</strong> You can still see all past scores and results. To sign up or enter scores, please ask the front desk.` : '<strong>Jüggerknots is our youth climbing competition series.</strong> Once you’ve paid for your child, our staff turn on your account so you can sign them up. Anyone can look at the results.'}</div>`;
 }
 function requireLogin() {
   if (state.session) return true;
@@ -332,7 +332,7 @@ async function pageHome() {
   view(`
     <h1>My climbers</h1>
     ${accessNote()}
-    ${climbers.length ? Object.entries(bySeason).map(([name, list]) => `
+    ${!climbers.length && !canChange() ? '<a class="btn" href="#/leaderboards">See results</a>' : climbers.length ? Object.entries(bySeason).map(([name, list]) => `
       <div class="card">
         <div class="row between"><h3 style="margin:0">${esc(name)} season</h3></div>
         <ul class="eventlist">
@@ -350,7 +350,7 @@ async function pageHome() {
       <a class="btn accent block" style="margin-bottom:10px" href="#/join/${s.id}">
         ${climbers.some((c) => c.season_id === s.id) ? '+ Add another climber to' : 'Sign up for'} ${esc(s.name)}
       </a>`).join('')}
-    ${!open.length ? '<p class="muted small">Season signup is closed right now.</p>' : ''}
+    ${!open.length && canChange() ? '<p class="muted small">Season signup is closed right now.</p>' : ''}
   `);
 }
 

@@ -41,8 +41,8 @@ window.UGDEMO_SEED = function () {
     access_type: /^juggerknot/.test(a[0]) ? 'season' : a[0] === 'league' || a[0] === 'mile-high' ? 'paid' : 'free',
     season_name: /^juggerknot/.test(a[0]) ? '2026–27' : null, season_end: /^juggerknot/.test(a[0]) ? '2027-06-01' : null }; });
 
-  // ---- who can use the season and paid apps. Everyone who already has an account: Jüggerknots on until June 1, 2027 ----
-  var access = profiles.filter(function (p) { return p.type === 'Climber' || p.type === 'Parent'; }).map(function (p) {
+  // ---- who can use the season and paid apps. Families with climbers in Jüggerknots: on until June 1, 2027 ----
+  var access = profiles.filter(function (p) { return p.id === U.parent || p.id === U.m2; }).map(function (p) {
     return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: '2027-06-01', adult: true, youth: 0, updated_by: null, created_at: iso(now), updated_at: iso(now) }; });
 
   var atr = [];

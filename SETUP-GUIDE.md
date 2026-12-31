@@ -35,7 +35,7 @@ Steps, in this order:
 
 ### Dec 31: app names and Coming soon
 
-Members and parents pick their apps the first time they sign in. Only Jüggerknots and ÜG Route Setting are available; every other app is a grayed-out Coming soon tile. Staff (Admin, Manager, Setter, Staff) can still open those to see the progress; members and parents can't. The demo already has this. For the live site, run this once in Supabase → **SQL Editor** when the new `index.html` goes live:
+Climbers pick their apps the first time they sign in, once there's more than one to choose from. Only Jüggerknots and ÜG Route Setting are available; every other app is a grayed-out Coming soon tile. Staff (Admin, Manager, Setter, Staff) can still open those to see the progress; members and parents can't. The demo already has this. For the live site, run this once in Supabase → **SQL Editor** when the new `index.html` goes live:
 
 ```sql
 update public.apps set name = 'Jüggerknots' where id in ('juggerknot-cr', 'juggerknot-den');
@@ -59,7 +59,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | App | Who can use it |
 | --- | --- |
 | ÜG Route Setting, ClimbCoach, Crag Chat, CampGrippen | Free for every climber |
-| Jüggerknots | On for everyone until the season's last day (now June 1, 2027). After that, families can view past scores but can't make changes |
+| Jüggerknots | Off until staff turn a family on after they pay. Then it appears on their home screen, until the season's last day (now June 1, 2027). After that they can view past scores but can't make changes. Other climbers only find it under Edit, with results to look at |
 | League, Mile High | Off until staff turn a person on after they pay in Redpoint. The expiration date is optional |
 
 - **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the season dates and choose which apps are free, season or paid (Apps screen).
@@ -70,7 +70,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.
 
-**Before this goes live:** run a backup, then `live-setup/26-app-access.sql` in Supabase. It adds the tables, gives everyone who already has an account Jüggerknots until June 1, 2027, and makes the database itself refuse Jüggerknots changes after access ends. It has **not been run or tested on the live project yet**, so try it on a copy first. League, Mile High and ClimbCoach still keep their data in each browser; they need their own tables before access can protect them on the live site.
+**Before this goes live:** run a backup, then `live-setup/26-app-access.sql` in Supabase. It adds the tables, gives families who have climbers in Jüggerknots access until June 1, 2027, and makes the database itself refuse Jüggerknots changes after access ends. It has **not been run or tested on the live project yet**, so try it on a copy first. League, Mile High and ClimbCoach still keep their data in each browser; they need their own tables before access can protect them on the live site.
 
 ---
 

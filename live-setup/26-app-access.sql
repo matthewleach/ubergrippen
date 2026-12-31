@@ -29,11 +29,10 @@ create or replace function public.ug_has_access(p_app text) returns boolean lang
     when auth.uid() is null then false
     when public.ug_type() in ('Admin','Manager','Setter','Staff') then true
     when a.access_type = 'free' then true
-    when x.user_id is null and a.access_type = 'paid' then false
-    when x.user_id is not null and x.status <> 'on' then false
-    else coalesce(case when x.user_id is null then a.season_end else x.expires_on end, 'infinity'::date) >= (now() at time zone 'America/Denver')::date
+    when x.user_id is null or x.status <> 'on' then false
+    else coalesce(x.expires_on, 'infinity'::date) >= (now() at time zone 'America/Denver')::date
   end
-  from (select access_type, season_end from public.apps where regexp_replace(id, '-(cr|den)$', '') = p_app order by id limit 1) a
+  from (select access_type from public.apps where regexp_replace(id, '-(cr|den)$', '') = p_app order by id limit 1) a
   left join public.app_access x on x.user_id = auth.uid() and x.app_key = p_app $$;
 
 alter table public.app_access enable row level security;
@@ -70,7 +69,8 @@ alter table public.profiles alter column type set default 'Climber';
 update public.apps set access_type = 'season', season_name = '2026–27', season_end = '2027-06-01' where id in ('juggerknot-cr','juggerknot-den') and season_end is null;
 update public.apps set access_type = 'paid' where id in ('league','league-den','mile-high') and access_type = 'free';
 insert into public.app_access (user_id, app_key, status, expires_on)
-  select id, 'juggerknot', 'on', '2027-06-01' from public.profiles where type in ('Climber','Parent') on conflict do nothing;
+  -- only families who have climbers in it
+  select id, 'juggerknot', 'on', '2027-06-01' from public.profiles where id in (select owner_id from juggerknot_cr.climbers union select owner_id from juggerknot_den.climbers) on conflict do nothing;
 
 -- Jüggerknots: after access ends, families can read but not change anything. These add to the existing rules.
 do $$ declare s text; t text; c text; begin

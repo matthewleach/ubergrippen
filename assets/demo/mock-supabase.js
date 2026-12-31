@@ -50,8 +50,13 @@
       T('public', 'app_type_roles').forEach(function (r) { if (r.type === 'Member') r.type = 'Climber'; });
       DB.v = 12; save();
     }
-    if (!DB || DB.v !== 12) {
-      DB = window.UGDEMO_SEED(); DB.v = 12;
+    if (DB && DB.v === 12) {   // Dec 31: Jüggerknots is only on for families who have climbers in it (or whom staff turned on)
+      var fam = T('juggerknot_cr', 'climbers').concat(T('juggerknot_den', 'climbers')).map(function (c) { return c.owner_id; });
+      DB.s.public.app_access = T('public', 'app_access').filter(function (r) { return r.app_key !== 'juggerknot' || r.updated_by || fam.indexOf(r.user_id) >= 0; });
+      DB.v = 13; save();
+    }
+    if (!DB || DB.v !== 13) {
+      DB = window.UGDEMO_SEED(); DB.v = 13;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
