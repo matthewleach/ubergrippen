@@ -416,7 +416,7 @@ async function load(){
   let p=null;
   for(let i=0;i<4&&!p;i++){const r=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();if(r.error)return fail(r.error,'Loading your profile');p=r.data;if(!p)await new Promise(r=>setTimeout(r,700))}
   if(!p){S.me=null;render();return}
-  S.me=p;
+  S.me=p;LS('ug_been','1'); // this device has signed in before: the sign-in page says "Welcome back!"
   // Remember (never the password itself) whether it's still the phone number, so we can protect it
   if(S.pwTry!==undefined){const is=S.pwTry.length===10&&S.pwTry===digits(p.phone);S.pwTry=undefined;if(!!p.pw_is_phone!==is){p.pw_is_phone=is;const patch={pw_is_phone:is};if(is&&p.show_phone)patch.show_phone=p.show_phone=false;sb.from('profiles').update(patch).eq('id',uid).then(r=>r.error&&console.error(r.error))}}
   const [apps,pins,notes,mine]=await Promise.all([
@@ -478,7 +478,7 @@ function render(){
 const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
 const pwScreen=(h,p)=>`<div class="login">${LHERO}<form class="lcard" id="cpf" data-forced="1" novalidate>${BRAND}<h1>${h}</h1><p class="sm" style="margin:0">${p}</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
 function loginView(){
-  return `<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div><form class="lcard" id="lf" novalidate><div><h1>Welcome back!</h1><p class="sisub">One login for all your ÜG apps.</p></div>
+  return `<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div><form class="lcard" id="lf" novalidate><div><h1>${LS('ug_been')?'Welcome back!':'Welcome!'}</h1><p class="sisub">One login for all your ÜG apps.</p></div>
   <label class="l">Email<span class="sif">${NV.mail}<input class="in" name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="username" required></span></label>
   <div class="sipw"><label class="l" for="lpw">Password</label><button type="button" class="link" data-act="forgot">Forgot password?</button>
   <span class="sif pw">${NV.lock}<input class="in" id="lpw" name="password" type="password" autocomplete="current-password" required><button type="button" class="pweye" aria-label="Show password" aria-pressed="false">${NV.eye}</button></span></div>
