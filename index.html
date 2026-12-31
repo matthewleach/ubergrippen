@@ -278,6 +278,7 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 .login.si .btn.p{background:#c95f14;border-color:#c95f14;color:#fff;font-weight:700;font-size:18px;min-height:56px}
 .sinew{display:grid;gap:12px;text-align:center;border-top:1px solid var(--line);padding-top:20px}.sinew b{font-size:17px}.sinew .btn{border:1.5px solid light-dark(#00536a,#6cc3d8);color:light-dark(#00536a,#8fd3e4);background:none;font-weight:700}
 /* ---------- Save to phone ---------- */
+.snb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.snote .ic{border:1px solid var(--line)}
 .savehd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}.savehd img{width:64px;height:64px;border-radius:15px;border:1px solid var(--line)}#savesheet .btn{width:100%;min-height:52px}#savesheet .ikey .nvi{width:17px;height:17px;vertical-align:-3px}
 /* admins: keep the DEMO button off the logo */
 @media(max-width:760px){body:has(.hh,#app>header) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh,#app>header) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh,#app>header) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
@@ -334,7 +335,7 @@ let channel=null,installEvt=null;
 const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if($('#savesheet'))saveSheet()});
-addEventListener('appinstalled',()=>{installEvt=null;try{localStorage.setItem('ug_installed','1');localStorage.removeItem('ug_ask_install')}catch(e){}if($('#savesheet'))close()});
+addEventListener('appinstalled',()=>{installEvt=null;try{localStorage.setItem('ug_installed','1');localStorage.setItem('ug_save','done');localStorage.removeItem('ug_ask_install')}catch(e){}if($('#savesheet'))close();if(S.me)render()});
 // Ask the browser to keep this device's sign-in rather than clear it when space runs low
 if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 // Opened without a connection: finish loading when it's back, still signed in
@@ -397,7 +398,7 @@ const isActive=a=>!!a&&!a.coming_soon&&visible().includes(a)&&myAcc(a).ok;
 const notesOn=a=>isActive(a)&&!(S.me.notify_off||[]).some(id=>R.key(id)===R.key(a.id));
 const activeApps=()=>{const L=curLoc(),seen=new Set();return visible().filter(isActive).sort((a,b)=>(b.locations.includes(L)-a.locations.includes(L))||(a.sort-b.sort)).filter(a=>!seen.has(R.key(a.id))&&seen.add(R.key(a.id))).sort((a,b)=>a.sort-b.sort)};
 const notes=()=>S.notes.filter(n=>{const a=A(n.app_id);return !a||notesOn(a)});
-const unread=app=>notes().filter(n=>!n.read_at&&(!app||n.app_id===app)).length;
+const unread=app=>notes().filter(n=>!n.read_at&&(!app||n.app_id===app)).length+(!app&&saveNote()==='remind'?1:0);
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`};
 const appUrl=a=>(a.id==='camp'||a.id==='camp-den')?(S.roles[a.id]==='Parent'?a.url:a.url+'#admin'):a.url||'#';
 function setBadge(){try{const n=unread();if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
@@ -492,13 +493,23 @@ function loginView(){
 // Asked after signing in on a phone (not in the saved app). Android can save with one tap; iPhones only allow it from the Share menu.
 const isPhone=isIOS||/Android/i.test(UA),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const askInstallNext=()=>{if(isPhone&&!standalone()&&!LS('ug_installed'))LS('ug_ask_install','1')};
-function maybeAskInstall(){if(!LS('ug_ask_install')||!S.me||S.onboard||S.me.must_change_password||S.recovery||standalone())return;LS('ug_ask_install',null);saveSheet()}
+// First sign-in on this phone: suggest saving, with the steps. If they didn't, a reminder waits in the bell from their next sign-in
+// (or next day, since people stay signed in) until they save the app or dismiss it. ug_save: asked:<day> → remind → seen → done
+const today=()=>new Date().toDateString();
+const saveNote=()=>isPhone&&!standalone()&&!LS('ug_installed')&&/^(remind|seen)$/.test(LS('ug_save')||'')?LS('ug_save'):'';
+function maybeAskInstall(){
+  if(!isPhone||!S.me||S.onboard||S.me.must_change_password||S.recovery||standalone()||LS('ug_installed'))return;
+  const signedIn=LS('ug_ask_install'),st=LS('ug_save')||'';LS('ug_ask_install',null);
+  if(!st){if(signedIn){LS('ug_save','asked:'+today());saveSheet()}}
+  else if(st.startsWith('asked:')&&(signedIn||st!=='asked:'+today())){LS('ug_save','remind');render()}
+}
+const saveDone=msg=>{LS('ug_save','done');LS('ug_ask_install',null);close();render();toast(msg)};
 function saveSheet(){
   const steps=isIOS?['Tap <b>Share</b> <span class="ikey">'+NV.share+'</span> in your browser. If you don’t see it, tap <b>•••</b> first.','Choose <b>Add to Home Screen</b>','Tap <b>Add</b>']:['Tap the <span class="ikey">&#8942;</span> menu in your browser','Choose <b>Install app</b> or <b>Add to Home screen</b>'];
   $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet" id="savesheet" role="dialog" aria-modal="true" aria-label="Save the app to your phone"><div class="grab"></div>
   <div class="savehd"><img src="setting/icon-192.png" alt=""><div><h2>Save the app to your phone?</h2><p class="mut" style="margin:4px 0 0">Open it with one tap, like any other app.</p></div></div>
   ${installEvt?'<button class="btn p" data-act="install">Save to my phone</button>':`<ol class="isteps">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>${isIOS?'<p class="sm mut" style="margin:0">The first time you open the saved app, it may ask you to sign in once more.</p>':''}`}
-  <button class="btn" data-close>Not now</button></div></div>`;
+  ${installEvt?'':'<button class="btn p" data-act="saved">I’ve added it</button>'}<button class="btn" data-close>Not now</button></div></div>`;
 }
 const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
 // The app list below is now everyone's main dashboard; the tabbed screens open from its "Accounts, apps & profile" / "My profile" button.
@@ -657,7 +668,8 @@ function profView(){
 }
 function notePanel(){
   $('#layer').innerHTML=`<div class="scrim clear" data-close><div class="npanel" role="dialog" aria-label="Notifications"><div class="nhd"><h2>Notifications</h2>${unread()?'<button class="link" data-act="readall">Mark all read</button>':''}</div>
-  ${notes().length?notes().map(n=>{const a=A(n.app_id)||{name:'Übergrippen',color:'#62666b',icon:'grid',locations:[]};return `<button class="note${n.read_at?'':' new'}" data-note="${n.id}">${icon(a)}<span><span class="nap">${title(a)}</span><b>${esc(n.title)}</b><span class="nb">${esc(n.body||'')}</span><span class="nt">${ago(n.created_at)}</span></span></button>`}).join(''):'<p class="mut sm" style="margin:8px 4px">No notifications yet.</p>'}
+  ${saveNote()?`<div class="note snote${saveNote()==='remind'?' new':''}"><img class="ic" src="setting/icon-192.png" alt=""><span><span class="nap">My Apps</span><b>Save the app to your phone</b><span class="nb">It only takes a few taps, and then it opens like any other app.</span><span class="snb"><button class="btn s p" data-act="savehow">Show me how</button><button class="btn s" data-act="savedismiss">Dismiss</button></span></span></div>`:''}
+  ${notes().length?notes().map(n=>{const a=A(n.app_id)||{name:'Übergrippen',color:'#62666b',icon:'grid',locations:[]};return `<button class="note${n.read_at?'':' new'}" data-note="${n.id}">${icon(a)}<span><span class="nap">${title(a)}</span><b>${esc(n.title)}</b><span class="nb">${esc(n.body||'')}</span><span class="nt">${ago(n.created_at)}</span></span></button>`}).join(''):saveNote()?'':'<p class="mut sm" style="margin:8px 4px">No notifications yet.</p>'}
   <p class="sm mut" style="margin:8px 4px 2px">Choose which apps notify you in Profile.</p></div></div>`;
 }
 function installSheet(){
@@ -757,8 +769,11 @@ document.addEventListener('click',async e=>{
   if(d.delapp){const a=S.apps.find(x=>x.id===d.delapp)||{name:d.delapp};if(!confirm(`Delete ${a.name} from the dashboard?\n\nIt disappears for everyone, and its role settings here (who is Admin, Head Setter, etc. in this app) are removed. The app's own data (routes, scores, check-ins) is NOT deleted.${BUILTIN.includes(d.delapp)?'\n\nThis is one of the main apps. To bring it back, add it again under Add an app with the same address, then set its roles again.':''}`))return;const {error}=await sb.from('apps').delete().eq('id',d.delapp);if(error)return fail(error,'Not deleted');S.apps=S.apps.filter(a=>a.id!==d.delapp);render();return}
   switch(d.act){
     case'edit':S.edit=!S.edit;render();break;
+    case'savehow':if(saveNote())LS('ug_save','seen');render();saveSheet();break;
+    case'savedismiss':LS('ug_save','done');render();notePanel();break;
+    case'saved':saveDone('Great! Open it from your home screen next time');break;
     case'bell':notePanel();break;
-    case'readall':{const list=notes(),ids=list.filter(n=>!n.read_at).map(n=>n.id),now=new Date().toISOString();list.forEach(n=>n.read_at=n.read_at||now);notePanel();render();if(ids.length)await sb.from('notifications').update({read_at:now}).in('id',ids);break}
+    case'readall':{if(saveNote())LS('ug_save','seen');const list=notes(),ids=list.filter(n=>!n.read_at).map(n=>n.id),now=new Date().toISOString();list.forEach(n=>n.read_at=n.read_at||now);notePanel();render();if(ids.length)await sb.from('notifications').update({read_at:now}).in('id',ids);break}
     case'allow':if('Notification' in window)Notification.requestPermission().then(()=>render());break;
     case'isheet':installSheet();break;
     case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;close()})}break;
