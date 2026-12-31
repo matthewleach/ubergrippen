@@ -64,6 +64,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 
 - **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the season dates and choose which apps are free, season or paid (Apps screen).
 - **New season:** Access → the app → **Season**, change the name and last day, then **Save season**. Choose to renew everyone or keep their dates and renew people one at a time.
+- **League and Mile High end date:** Access → the app → **End date**. Leave it empty to stay open, or set, change or remove a date any time.
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.
 
