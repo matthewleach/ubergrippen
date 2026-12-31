@@ -4,7 +4,7 @@ export const SUPABASE_URL = 'https://demo.invalid';  // written by scripts/make-
 export const SUPABASE_ANON_KEY = 'demo';  // written by scripts/make-config.js on deploy
 
 export const GYM_NAME = 'Übergrippen';
-export const COMP_NAME = 'Juggerknot';
+export const COMP_NAME = 'Jüggerknots';
 // Time zone used to show score-entry open/close times (should match the season setting in Supabase).
 export const GYM_TIMEZONE = 'America/Denver';
 // Login style:

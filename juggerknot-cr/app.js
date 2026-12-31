@@ -297,7 +297,7 @@ async function pageHome() {
   if (!state.session) {
     view(`
       <section class="hero">
-        <h1 class="herologo"><img src="img/Juggerknot%20Logo.png" alt="Juggerknot"></h1>
+        <h1 class="herologo"><img src="img/Juggerknot%20Logo.png" alt="Jüggerknots"></h1>
         <p>Übergrippen's youth climbing competition series. Sign up for the season, then log your scores at each comp right from your phone.</p>
         <div class="row" style="margin-top:14px; position:relative; z-index:1">
           <a class="btn accent" href="#/login">${PASSWORD_LOGIN ? (ALLOW_SIGNUP ? 'Log in or create account' : 'Log in') : 'Sign up or log in'}</a>
@@ -369,7 +369,7 @@ function pageSignup() {
         <label><input type="radio" name="mode" value="signup" checked><span>Create account</span></label>
       </div>
       <h2>Create account</h2>
-      <p class="muted">New to Juggerknot? Make an account with your email. Your phone number is your password. If the gym already set up an account for you, use <strong>Log in</strong> instead.</p>
+      <p class="muted">New to Jüggerknots? Make an account with your email. Your phone number is your password. If the gym already set up an account for you, use <strong>Log in</strong> instead.</p>
       <form id="f" class="stack" novalidate>
         <label class="field"><span>Email</span>
           <input id="em" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="parent@example.com" required></label>
@@ -1259,7 +1259,7 @@ async function pageTV(isSeason, id) {
     if (location.hash !== myHash) return;
     const head = `
       <header class="tvhead">
-        <img class="tvlogo" src="img/Juggerknot%20Logo.png" alt="Juggerknot">
+        <img class="tvlogo" src="img/Juggerknot%20Logo.png" alt="Jüggerknots">
         <div class="tvtitle">${e ? `<div class="tvseason">${esc(e.season.name)} season · ${esc(fmtDate(e.event_date, { month: 'long', day: 'numeric' }))}</div><h1>${esc(e.name)}</h1>` : '<h1>Scoreboard</h1>'}</div>
         <div class="tvmeta">
           ${e && entryIsOpen(e) ? '<span class="badge live">LIVE</span>' : ''}
@@ -2159,7 +2159,7 @@ async function pageAdminEvent(eventId) {
         </tbody></table>` : '<p>No entries.</p>'}</section>`;
     })).join('');
     document.getElementById('print').innerHTML = `
-      <h1>Juggerknot · ${esc(e.season.name)} · ${esc(e.name)}</h1>
+      <h1>Jüggerknots · ${esc(e.season.name)} · ${esc(e.name)}</h1>
       <p>${esc(fmtDate(e.event_date))} · Übergrippen Youth Climbing · Printed ${esc(new Date().toLocaleString())}</p>
       <p><em>Total = five scores + flash bonus (F = flashed in 1 attempt, +${e.season.flash_bonus} each); R/B = route/problem number; (n) = attempts. Higher total ranks first; same total → fewer falls${champ ? ' → better average monthly place' : ''}; still tied → shared place. Top three in bold.</em></p>${sections}`;
     if (window.__JK_DEMO) {

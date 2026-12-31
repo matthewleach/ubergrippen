@@ -17,8 +17,13 @@
   var DB;
   function load() {
     try { DB = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { DB = null; }
-    if (!DB || DB.v !== 6) {
-      DB = window.UGDEMO_SEED(); DB.v = 6;
+    if (DB && DB.v === 6) {   // Dec 31: new app names and Coming soon list, keeping everything else saved in this browser
+      var fresh = window.UGDEMO_SEED().s.public.apps;
+      T('public', 'apps').forEach(function (a) { var f = fresh.find(function (x) { return x.id === a.id; }); if (f) { a.name = f.name; a.coming_soon = f.coming_soon; } });
+      DB.v = 7; save();
+    }
+    if (!DB || DB.v !== 7) {
+      DB = window.UGDEMO_SEED(); DB.v = 7;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
@@ -79,7 +84,7 @@
         if (DB.users.some(function (x) { return x.email === e; })) return bad('User already registered');
         var md = (o.options && o.options.data) || {};
         var u = addUser({ email: e, name: md.name || md.display_name || e.split('@')[0], phone: md.phone || '', home_gym: md.home_gym || 'Castle Rock', type: 'Member' });
-        endPreview(); setSession(u); save(); setTimeout(function () { fire('SIGNED_IN'); }, 0); return ok(sessionObj());
+        endPreview(); setSession(u); save(); setTimeout(function () { fire('SIGNED_IN'); }, 0); var so = sessionObj(); return ok({ session: so, user: so.user });
       },
       signOut: function () { endPreview(); localStorage.removeItem(SKEY); setTimeout(function () { fire('SIGNED_OUT'); }, 0); return ok(null); },
       updateUser: function (o) {
@@ -334,7 +339,7 @@
     T(schema, 'season_grades').push({ id: uuid(), season_id: se.id, label: 'Kindergarten', category: 'elementary', sort_order: 0 });
     for (g = 1; g <= 12; g++) T(schema, 'season_grades').push({ id: uuid(), season_id: se.id, label: g + (g === 1 ? 'st' : g === 2 ? 'nd' : g === 3 ? 'rd' : 'th'), category: g <= 5 ? 'elementary' : g <= 8 ? 'middle' : 'high', sort_order: g });
   }
-  // Juggerknot: points come from the route numbers (number x 100), flashes add the season bonus
+  // Jüggerknots: points come from the route numbers (number x 100), flashes add the season bonus
   function scoreCalc(schema, full, v) {
     var c = T(schema, 'climbers').find(function (x) { return x.id === full.climber_id; }) || {};
     var e = T(schema, 'events').find(function (x) { return x.id === full.event_id; }) || {};

@@ -24,7 +24,7 @@ html { touch-action: manipulation; }
 /* Crag Chat's own "My Apps" link only shows when the dashboard is open to this person */
 html[data-ug-app=chat] .app > nav a { display: none; } /* the shared back button covers it */
 
-/* ---------- Juggerknot (Castle Rock + Denver) ---------- */
+/* ---------- Jüggerknots (Castle Rock + Denver) ---------- */
 html[data-ug-app=jk] .topbar { gap: 8px; }
 @media screen and (max-width: 899px) {
   html[data-ug-app=jk] .topbar { padding-left: 12px; padding-right: 12px; }
@@ -49,7 +49,7 @@ html[data-ug-app=jk] .topbar { gap: 8px; }
   html[data-ug-app=jk] body.tvmode .nav { display: none; }
 }
 
-/* ---------- Route Setting ---------- */
+/* ---------- ÜG Route Setting ---------- */
 /* Its header is already fixed and phones already get a bottom tab bar. */
 @media screen and (max-width: 760px) {
   html[data-ug-app=setting] .top > .ug-lead { flex: 1 1 auto; }

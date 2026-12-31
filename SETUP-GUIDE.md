@@ -20,7 +20,7 @@ What changed:
 - **ClimbCoach** is updated to the owner's newest version and uses the same light look as the other apps.
 - **League** is updated to the owner's newest version. Its "Climb tonight" partner board is replaced by a button that opens that gym's Crag Chat in **Find a partner**, so there's only one place to message.
 - **Mile High** (`/mile-high/`), the Mile High Climbing Challenge, is added for both gyms. It starts as Admins only + Coming soon, like League, and uses the family look with an orange accent.
-- **Route Setting:** the zoom buttons on the wall map are gone. Pinch to zoom on phones; on a laptop, pinch the trackpad or hold ⌘/Ctrl and scroll.
+- **ÜG Route Setting:** the zoom buttons on the wall map are gone. Pinch to zoom on phones; on a laptop, pinch the trackpad or hold ⌘/Ctrl and scroll.
 - **Weekly backup fix:** the backup now really runs on Sunday at midnight. Before this fix, the scheduled runs were skipped.
 - Old links (`/crag-chat/`, `/league/`, `/ai-ideas/`) still work and forward to the right place.
 
@@ -33,16 +33,30 @@ Steps, in this order:
 
 ---
 
+### Dec 31: app names and Coming soon
+
+Members and parents pick their apps the first time they sign in. Only Jüggerknots and ÜG Route Setting are available; every other app is a grayed-out Coming soon tile. The demo already has this. For the live site, run this once in Supabase → **SQL Editor** when the new `index.html` goes live:
+
+```sql
+update public.apps set name = 'Jüggerknots' where id in ('juggerknot-cr', 'juggerknot-den');
+update public.apps set name = 'ÜG Route Setting' where id = 'setting';
+update public.apps set coming_soon = id not in ('juggerknot-cr', 'juggerknot-den', 'setting');
+```
+
+To open an app to everyone later: My Apps → **Accounts, apps & profile** → **Apps** → **Coming soon · mark ready**.
+
+---
+
 ## 2. What's in the folder
 
 | Folder / file | What it is |
 | --- | --- |
 | `index.html` | My Apps dashboard: sign-in, app list, Edit my dashboard, Accounts, Apps, Profile, bell |
-| `juggerknot-cr/`, `juggerknot-den/` | Juggerknot youth comps, Castle Rock and Denver |
+| `juggerknot-cr/`, `juggerknot-den/` | Jüggerknots youth comps, Castle Rock and Denver |
 | `camp-cr/`, `camp-den/` | Campgrippen camp check-in (parents at `/camp-cr/`, staff at `/camp-cr/#admin`) |
 | `crag-chat-cr/` | Crag Chat for both gyms (for now). `crag-chat-den/` is the Denver copy for later; the two `index.html` files are the same and `config.js` says which gym (blank = both) |
 | `league-cr/` | League (Stronger Together) for both gyms (for now). `league-den/` is the Denver copy for later. Still the owner's demo: data lives in each browser |
-| `setting/` | UG Route Setting |
+| `setting/` | ÜG Route Setting |
 | `tasks/` | Tasks (Admins only; formerly AI Ideas; its table is still `ai_ideas`) |
 | `mile-high/` | Mile High Climbing Challenge. Still the owner's demo: data lives in each browser. Built from the owner's `Mile-High` repo |
 | `climbcoach/` | ClimbCoach (My Climbing Journey). Its lessons and its own guide are in `climbcoach/README.md` |
@@ -51,7 +65,7 @@ Steps, in this order:
 | `scripts/make-config.js` | Netlify runs this on each deploy to write every app's `config.js` from two variables |
 | `scripts/backup/`, `.github/workflows/` | Weekly encrypted backup to Google Drive, plus the nightly Crag Chat photo copy |
 | `scripts/move-app.sh` | Only for the original move from the old Supabase projects (appendix) |
-| `netlify/functions/` | Route Setting notifications, the Back Up Now button, ClimbCoach's Ask a Coach |
+| `netlify/functions/` | ÜG Route Setting notifications, the Back Up Now button, ClimbCoach's Ask a Coach |
 | `redirect-old-sites/` | Forwarding pages for the old Netlify sites (appendix) |
 | `demos/` | Older single-page demos. The **UG Apps Demo** folder (section 8) replaces them |
 
@@ -75,8 +89,8 @@ Steps, in this order:
 | --- | --- | --- |
 | `SUPABASE_URL` | Supabase → Project Settings → API Keys → Project URL | every app |
 | `SUPABASE_ANON_KEY` | the **publishable** (anon) key | every app |
-| `SUPABASE_SERVICE_ROLE_KEY` | the **secret** key (tick "Contains secret values") | Route Setting notifications |
-| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | made in Route Setting → Admin → Notifications (section 6) | Route Setting notifications |
+| `SUPABASE_SERVICE_ROLE_KEY` | the **secret** key (tick "Contains secret values") | ÜG Route Setting notifications |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | made in ÜG Route Setting → Admin → Notifications (section 6) | ÜG Route Setting notifications |
 | `GITHUB_BACKUP_TOKEN`, `GITHUB_REPO` | fine-grained token with **Actions: Read and write** on `ugapps` only; repo as `username/ugapps` | Back Up Now button |
 | `RESEND_API_KEY`, `COACH_FROM_EMAIL`, `COACH_ADMIN_KEY` | Resend email key, sender address, a long random admin key | ClimbCoach's Ask a Coach |
 
@@ -94,7 +108,7 @@ Steps, in this order:
 **Supabase** (UG-Apps project):
 
 - **Exposed schemas** (Integrations → Data API → Settings): `public`, `camp`, `camp_den`, `juggerknot_cr`, `juggerknot_den`, `setting`. Never add `migrate`.
-- **Sign-in** (Authentication → Sign In / Providers): Email on, Confirm email off, new sign-ups on, password minimum 8 or less with no required characters (Juggerknot families use their 10-digit phone number), Phone off.
+- **Sign-in** (Authentication → Sign In / Providers): Email on, Confirm email off, new sign-ups on, password minimum 8 or less with no required characters (Jüggerknots families use their 10-digit phone number), Phone off.
 - **URL Configuration:** Site URL `https://ubergrippen.netlify.app`, Redirect URLs `https://ubergrippen.netlify.app/**`.
 - **Extensions:** `pg_cron` and `pg_net` on.
 - **Email (optional):** Authentication → Emails → SMTP, using Brevo (`smtp-relay.brevo.com`, port 587, sender `no-reply@ugclimbing.com`). Without it, give people a temporary password instead (Accounts → a person).
@@ -111,9 +125,9 @@ Run in Supabase → **SQL Editor**, one file per query, in this order. Every fil
 | `02-crag-chat.sql` | Crag Chat |
 | `03-schedule-cleanup.sql` | Deletes chat photos and videos after 7 days. Needs the `expire-chat-media` function first (below) |
 | `10-camp.sql`, `16-camp-denver.sql`, `17-camp-cr-link.sql` | Campgrippen Castle Rock and Denver |
-| `11-juggerknot-cr.sql`, `12-juggerknot-den.sql` | Juggerknot |
-| `13-setting.sql`, `22-setting-ambassadors.sql` | Route Setting, and its Ambassador role |
-| `14-setting-starting-routes.sql` | **Only** for a brand-new Route Setting with no data |
+| `11-juggerknot-cr.sql`, `12-juggerknot-den.sql` | Jüggerknots |
+| `13-setting.sql`, `22-setting-ambassadors.sql` | ÜG Route Setting, and its Ambassador role |
+| `14-setting-starting-routes.sql` | **Only** for a brand-new ÜG Route Setting with no data |
 | `15-ai-ideas.sql` | Tasks (formerly AI Ideas) |
 | `18-coming-soon.sql` | "Coming soon" tiles |
 | `19-climbcoach.sql` | ClimbCoach tile |
@@ -160,7 +174,7 @@ UG Apps Backups/
 5. Make sure both workflow files are on GitHub: `.github/workflows/backup.yml` and `.github/workflows/chat-media.yml`. Drag-and-drop can skip folders starting with a dot. If they're missing, use **Add file → Create new file**, type the name with the slashes, and paste in the file's contents.
 6. **Actions → Weekly backup → Run workflow** (manual). Wait about 5 minutes for a green check; if it's red, the last red line says why. Check Drive for **UG Apps Backups**. Then run it again with **restore-test**: it should end with **Restore test passed.**
 7. Optional: for healthchecks.io, set the check's Period to **7 days** and Grace to **6 hours**.
-8. Optional **Back Up Now** button in Route Setting → Admin: add `GITHUB_BACKUP_TOKEN` and `GITHUB_REPO` in Netlify, then redeploy.
+8. Optional **Back Up Now** button in ÜG Route Setting → Admin: add `GITHUB_BACKUP_TOKEN` and `GITHUB_REPO` in Netlify, then redeploy.
 
 **Before any database change** (a new SQL file): run a manual backup first and wait for the green check.
 
@@ -173,12 +187,12 @@ UG Apps Backups/
 
 ---
 
-## 6. Route Setting notifications
+## 6. ÜG Route Setting notifications
 
 New climbs go to everyone except guests (for the crags they pick). Reports go to setters, Head Setters and admins. Ambassadors get new climbs first.
 
 1. Add `SUPABASE_SERVICE_ROLE_KEY` to Netlify.
-2. Route Setting → **Admin → Notifications → Make notification keys**. Add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (`mailto:you@ugclimbing.com`) to Netlify, then redeploy. The card then says **Set up ✓**. Don't change these keys later: everyone would have to turn notifications on again.
+2. ÜG Route Setting → **Admin → Notifications → Make notification keys**. Add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` and `VAPID_SUBJECT` (`mailto:you@ugclimbing.com`) to Netlify, then redeploy. The card then says **Set up ✓**. Don't change these keys later: everyone would have to turn notifications on again.
 3. Each person, on each device:
    - **iPhone or iPad:** add the app to the Home Screen and open it from there (iOS 16.4 or newer), then **Account → Notifications → Turn on → Allow**.
    - **Android or a computer:** open the app in the browser, then **Account → Notifications → Turn on → Allow**.
@@ -201,8 +215,8 @@ Use one account of each kind, on a phone and a computer.
 - [ ] Staff: Campgrippen opens on its admin page (`#admin`).
 - [ ] Crag Chat at each gym shows only that gym's channels. A post shows up live for someone else and rings their bell.
 - [ ] Old links `/crag-chat/`, `/league/` and `/ai-ideas/` land in the right place.
-- [ ] Route Setting: walls and maps; pinch to zoom on a phone.
-- [ ] Juggerknot: a family signs in with email + phone number. Campgrippen: a parent's phone number works.
+- [ ] ÜG Route Setting: walls and maps; pinch to zoom on a phone.
+- [ ] Jüggerknots: a family signs in with email + phone number. Campgrippen: a parent's phone number works.
 - [ ] Tasks: add a task. ClimbCoach looks light like the rest.
 - [ ] A Staff account can't open Accounts. A Manager can't edit an Admin.
 
@@ -216,7 +230,7 @@ A play copy of every app with made-up people and data, saved only in your browse
 - **On your phone:** use the "On your phone" address the window shows (same Wi-Fi), and click **Allow** if the Mac asks about python3. Each device keeps its own demo data.
 - **Demo options are for Admins only.** Sign in to My Apps as an Admin (`admin@ug.demo`, any password) to see them. Everyone else sees the apps with no demo buttons, demo accounts or demo controls. The League admin dashboard is open to all staff (Admin, Manager, Setter, Staff), without the demo buttons inside it. The rule is in `assets/demo/demo-access.js`.
 - **The DEMO button** at the top of the page lets an Admin be someone else (Adam Admin, Maya Manager, Sam Setter, Fiona Front Desk, Pat Parent, Mel Member and two more), sign out, or **Reset demo data**. The button stays while an Admin previews another person, with **Back to** at the top. Any password works.
-- **Try:** Campgrippen with phone **303-555-0144**. Juggerknot as Pat Parent (kids Ava and Leo) or Adam Admin. Route Setting has its own demo accounts (password **climb**).
+- **Try:** Campgrippen with phone **303-555-0144**. Jüggerknots as Pat Parent (kids Ava and Leo) or Adam Admin. ÜG Route Setting has its own demo accounts (password **climb**).
 - **How it works:** `assets/demo/mock-supabase.js` stands in for Supabase and `assets/demo/seed.js` holds the made-up data. Push notifications, emails and Google sign-in are off.
 
 **Put the demo online with GitHub Pages** (free; open it on any phone, anywhere):
@@ -236,8 +250,8 @@ All the demo's links are relative, so it works at that address. After copying up
 
 Start with the smallest fix. Before restoring anything into the live database, make a fresh manual backup.
 
-1. **A route or comment was deleted in the last 30 days:** Route Setting → Admin → **Recently deleted → Restore**.
-2. **Just need to look something up:** Route Setting → Admin → **Export All Data (CSV)**, or an app's folder in **UG Apps Backups**.
+1. **A route or comment was deleted in the last 30 days:** ÜG Route Setting → Admin → **Recently deleted → Restore**.
+2. **Just need to look something up:** ÜG Route Setting → Admin → **Export All Data (CSV)**, or an app's folder in **UG Apps Backups**.
 3. **Data is wrong or missing:** restore into a **new, empty** Supabase project first. Never restore on top of the live one.
    - Once, on the Mac: `brew install postgresql@17 gnupg`
    - Download the backup from **Everything/Weekly**. Make a new Supabase project and copy its **Connect → Session pooler** URI. Then, in the UG Apps folder:
@@ -255,4 +269,4 @@ To open a single backup file by hand: `gpg -d file.sql.gz.gpg | gunzip > file.sq
 
 ## Appendix: the original move to one project (done Nov 2026)
 
-Kept for reference. Each old app's users and data were moved into UG-Apps with `scripts/move-app.sh` (Route Setting, then Juggerknot CR, Juggerknot Denver, Campgrippen), followed by `select migrate.finish()`. Each old Netlify site got the matching folder from `redirect-old-sites/` dragged onto **Deploys**, so old links and the printed camp QR code forward to ubergrippen.netlify.app. After 30 days, the old Supabase projects can be downloaded one last time and then paused.
+Kept for reference. Each old app's users and data were moved into UG-Apps with `scripts/move-app.sh` (ÜG Route Setting, then Jüggerknots CR, Jüggerknots Denver, Campgrippen), followed by `select migrate.finish()`. Each old Netlify site got the matching folder from `redirect-old-sites/` dragged onto **Deploys**, so old links and the printed camp QR code forward to ubergrippen.netlify.app. After 30 days, the old Supabase projects can be downloaded one last time and then paused.

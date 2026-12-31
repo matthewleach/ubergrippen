@@ -27,9 +27,9 @@ window.UGDEMO_SEED = function () {
 
   // ---- dashboard apps ----
   var apps = [
-    ['juggerknot-cr', 'Juggerknot', 'Youth comp signup, scores and leaderboards', 'juggerknot-cr/', ['Castle Rock'], '#c93c1a', 'trophy', 10],
-    ['juggerknot-den', 'Juggerknot', 'Youth comp signup, scores and school rankings', 'juggerknot-den/', ['Denver'], '#c93c1a', 'trophy', 20],
-    ['setting', 'UG Route Setting', 'Routes, grades, walls and route reports', 'setting/', ['Castle Rock', 'Denver'], '#b3403c', 'hold', 30],
+    ['juggerknot-cr', 'Jüggerknots', 'Youth comp signup, scores and leaderboards', 'juggerknot-cr/', ['Castle Rock'], '#c93c1a', 'trophy', 10],
+    ['juggerknot-den', 'Jüggerknots', 'Youth comp signup, scores and school rankings', 'juggerknot-den/', ['Denver'], '#c93c1a', 'trophy', 20],
+    ['setting', 'ÜG Route Setting', 'Routes, grades, walls and route reports', 'setting/', ['Castle Rock', 'Denver'], '#b3403c', 'hold', 30],
     ['camp', 'Campgrippen', 'Camp check-in and check-out by week', 'camp-cr/', ['Castle Rock'], '#2f7d5b', 'tent', 40],
     ['camp-den', 'Campgrippen', 'Camp check-in and check-out by week', 'camp-den/', ['Denver'], '#2f7d5b', 'tent', 45],
     ['crag-chat', 'Crag Chat', 'Talk with members and find climbing partners. Photos and videos clear after 7 days', 'crag-chat-cr/', ['Castle Rock', 'Denver'], '#e3ad2f', 'chat', 50],
@@ -37,7 +37,7 @@ window.UGDEMO_SEED = function () {
     ['mile-high', 'Mile High', '132 climbs, one vertical mile: the Mile High Climbing Challenge', 'mile-high/', ['Castle Rock', 'Denver'], '#db6f1f', 'peak', 57],
     ['climbcoach', 'ClimbCoach', 'Your 90-day climbing journey: lessons, practice and progress', 'climbcoach/', ['Castle Rock', 'Denver'], '#00586F', 'coach', 58],
     ['ai-ideas', 'Tasks', 'To-dos with due dates, progress and priority', 'tasks/', ['Castle Rock', 'Denver'], '#6a4fd0', 'tasks', 60]
-  ].map(function (a) { return { id: a[0], name: a[1], description: a[2], url: a[3], locations: a[4], color: a[5], icon: a[6], sort: a[7], hidden: a[0] === 'ai-ideas', coming_soon: false, created_at: iso(now) }; });
+  ].map(function (a) { return { id: a[0], name: a[1], description: a[2], url: a[3], locations: a[4], color: a[5], icon: a[6], sort: a[7], hidden: a[0] === 'ai-ideas', coming_soon: !/^(juggerknot|setting)/.test(a[0]), created_at: iso(now) }; });
 
   var atr = [];
   var std = { Admin: 'Admin', Manager: 'Admin', Setter: 'Staff', Staff: 'Staff' };
@@ -107,7 +107,7 @@ window.UGDEMO_SEED = function () {
   var campCR = camp('cr', [['Ava Parent', '3035550144', 'Peanut allergy', true], ['Leo Parent', '3035550144', '', true], ['Mia Chen', '3035550200', '', true], ['Noah Diaz', '3035550201', 'Needs sunscreen', false], ['Zoe Patel', '3035550202', '', true]], '3035550133');
   var campDen = camp('dn', [['Eli Brooks', '3035550210', '', true], ['Ivy Nguyen', '3035550211', '', true], ['Owen Ford', '3035550144', '', true]], '3035550133');
 
-  // ---- Juggerknot (one schema per gym) ----
+  // ---- Jüggerknots (one schema per gym) ----
   function jk(gym, schools) {
     var season = { id: id('j' + gym), name: '2026–27', signup_open: true, archived: false, score_min: 0, score_max: 1500, public_name_format: 'last_initial', flash_bonus: 20,
       entry_open_time: '12:00', entry_close_days: 1, entry_close_time: '20:00', timezone: 'America/Denver', created_at: iso(now - 90 * day) };
