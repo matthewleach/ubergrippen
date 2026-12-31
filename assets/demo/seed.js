@@ -13,9 +13,9 @@ window.UGDEMO_SEED = function () {
     ['setter', 'Sam Setter', 'setter@ug.demo', '3035550122', 'Castle Rock', 'Setter'],
     ['staff', 'Fiona Front Desk', 'staff@ug.demo', '3035550133', 'Castle Rock', 'Staff'],
     ['parent', 'Pat Parent', 'parent@ug.demo', '3035550144', 'Castle Rock', 'Parent'],
-    ['member', 'Mel Member', 'member@ug.demo', '3035550155', 'Denver', 'Member'],
-    ['m2', 'Jordan Rivers', 'jordan@ug.demo', '3035550166', 'Castle Rock', 'Member'],
-    ['m3', 'Riley Stone', 'riley@ug.demo', '3035550177', 'Denver', 'Member']
+    ['member', 'Mel Member', 'member@ug.demo', '3035550155', 'Denver', 'Climber'],
+    ['m2', 'Jordan Rivers', 'jordan@ug.demo', '3035550166', 'Castle Rock', 'Climber'],
+    ['m3', 'Riley Stone', 'riley@ug.demo', '3035550177', 'Denver', 'Climber']
   ];
   var U = {}, users = [], profiles = [];
   people.forEach(function (p, i) {
@@ -42,20 +42,20 @@ window.UGDEMO_SEED = function () {
     season_name: /^juggerknot/.test(a[0]) ? '2026–27' : null, season_end: /^juggerknot/.test(a[0]) ? '2027-06-01' : null }; });
 
   // ---- who can use the season and paid apps. Everyone who already has an account: Jüggerknots on until June 1, 2027 ----
-  var access = profiles.filter(function (p) { return p.type === 'Member' || p.type === 'Parent'; }).map(function (p) {
+  var access = profiles.filter(function (p) { return p.type === 'Climber' || p.type === 'Parent'; }).map(function (p) {
     return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: '2027-06-01', adult: true, youth: 0, updated_by: null, created_at: iso(now), updated_at: iso(now) }; });
 
   var atr = [];
   var std = { Admin: 'Admin', Manager: 'Admin', Setter: 'Staff', Staff: 'Staff' };
-  ['juggerknot-cr', 'juggerknot-den'].forEach(function (a) { Object.keys(std).forEach(function (t) { atr.push([a, t, std[t]]); }); atr.push([a, 'Parent', 'Family'], [a, 'Member', 'Family']); });
-  ['camp', 'camp-den'].forEach(function (a) { Object.keys(std).forEach(function (t) { atr.push([a, t, std[t]]); }); atr.push([a, 'Parent', 'Parent'], [a, 'Member', 'Parent']); });
-  atr.push(['setting', 'Admin', 'Admin'], ['setting', 'Manager', 'Staff'], ['setting', 'Setter', 'Setter'], ['setting', 'Staff', 'Staff'], ['setting', 'Parent', 'Member'], ['setting', 'Member', 'Member']);
-  atr.push(['crag-chat', 'Admin', 'Admin'], ['crag-chat', 'Manager', 'Admin'], ['crag-chat', 'Setter', 'Member'], ['crag-chat', 'Staff', 'Member'], ['crag-chat', 'Parent', 'Member'], ['crag-chat', 'Member', 'Member']);
-  atr.push(['league', 'Admin', 'Admin'], ['league', 'Manager', 'Admin'], ['league', 'Setter', 'Member'], ['league', 'Staff', 'Member'], ['league', 'Parent', 'Member'], ['league', 'Member', 'Member']);
+  ['juggerknot-cr', 'juggerknot-den'].forEach(function (a) { Object.keys(std).forEach(function (t) { atr.push([a, t, std[t]]); }); atr.push([a, 'Parent', 'Family'], [a, 'Climber', 'Family']); });
+  ['camp', 'camp-den'].forEach(function (a) { Object.keys(std).forEach(function (t) { atr.push([a, t, std[t]]); }); atr.push([a, 'Parent', 'Parent'], [a, 'Climber', 'Parent']); });
+  atr.push(['setting', 'Admin', 'Admin'], ['setting', 'Manager', 'Staff'], ['setting', 'Setter', 'Setter'], ['setting', 'Staff', 'Staff'], ['setting', 'Parent', 'Member'], ['setting', 'Climber', 'Member']);
+  atr.push(['crag-chat', 'Admin', 'Admin'], ['crag-chat', 'Manager', 'Admin'], ['crag-chat', 'Setter', 'Member'], ['crag-chat', 'Staff', 'Member'], ['crag-chat', 'Parent', 'Member'], ['crag-chat', 'Climber', 'Member']);
+  atr.push(['league', 'Admin', 'Admin'], ['league', 'Manager', 'Admin'], ['league', 'Setter', 'Member'], ['league', 'Staff', 'Member'], ['league', 'Parent', 'Member'], ['league', 'Climber', 'Member']);
   ['crag-chat-den', 'league-den'].forEach(function (a) { var src = a.replace('-den', ''); atr.filter(function (x) { return x[0] === src; }).slice().forEach(function (x) { atr.push([a, x[1], x[2]]); }); });
   atr.push(['ai-ideas', 'Admin', 'Admin']);
-  ['Admin', 'Manager', 'Setter', 'Staff', 'Parent', 'Member'].forEach(function (t) { atr.push(['mile-high', t, t === 'Admin' || t === 'Manager' ? 'Admin' : 'Member']); });
-  ['Admin', 'Manager', 'Setter', 'Staff', 'Parent', 'Member'].forEach(function (t) { atr.push(['climbcoach', t, t === 'Admin' ? 'Admin' : 'Member']); });
+  ['Admin', 'Manager', 'Setter', 'Staff', 'Parent', 'Climber'].forEach(function (t) { atr.push(['mile-high', t, t === 'Admin' || t === 'Manager' ? 'Admin' : 'Member']); });
+  ['Admin', 'Manager', 'Setter', 'Staff', 'Parent', 'Climber'].forEach(function (t) { atr.push(['climbcoach', t, t === 'Admin' ? 'Admin' : 'Member']); });
 
   // ---- Crag Chat ----
   var groups = [

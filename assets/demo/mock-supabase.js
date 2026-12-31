@@ -45,8 +45,13 @@
       DB.s.public.app_access = T('public', 'profiles').filter(function (p) { return AR.STAFF.indexOf(p.type) < 0; }).map(function (p) { return { user_id: p.id, app_key: 'juggerknot', status: 'on', expires_on: '2027-06-01', adult: true, youth: 0, updated_by: null, created_at: now(), updated_at: now() }; });
       DB.v = 11; save();
     }
-    if (!DB || DB.v !== 11) {
-      DB = window.UGDEMO_SEED(); DB.v = 11;
+    if (DB && DB.v === 11) {   // Dec 31: the Member category is now called Climber
+      T('public', 'profiles').concat(DB.users).forEach(function (p) { if (p.type === 'Member') p.type = 'Climber'; });
+      T('public', 'app_type_roles').forEach(function (r) { if (r.type === 'Member') r.type = 'Climber'; });
+      DB.v = 12; save();
+    }
+    if (!DB || DB.v !== 12) {
+      DB = window.UGDEMO_SEED(); DB.v = 12;
       ['juggerknot_cr', 'juggerknot_den'].forEach(function (sc) { T(sc, 'scores').forEach(function (r) { scoreCalc(sc, r, r); }); });
       save();
     }
@@ -106,7 +111,7 @@
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return bad('Enter a valid email address');
         if (DB.users.some(function (x) { return x.email === e; })) return bad('User already registered');
         var md = (o.options && o.options.data) || {};
-        var u = addUser({ email: e, name: md.name || md.display_name || e.split('@')[0], phone: md.phone || '', home_gym: md.home_gym || 'Castle Rock', type: 'Member' });
+        var u = addUser({ email: e, name: md.name || md.display_name || e.split('@')[0], phone: md.phone || '', home_gym: md.home_gym || 'Castle Rock', type: 'Climber' });
         endPreview(); setSession(u); save(); setTimeout(function () { fire('SIGNED_IN'); }, 0); var so = sessionObj(); return ok({ session: so, user: so.user });
       },
       signOut: function () { endPreview(); localStorage.removeItem(SKEY); setTimeout(function () { fire('SIGNED_OUT'); }, 0); return ok(null); },
@@ -130,7 +135,7 @@
     var u = Object.assign({ id: uuid(), created_at: now(), disabled: false }, o);
     DB.users.push(u);
     T('public', 'profiles').push({ id: u.id, name: u.name || '', email: u.email, phone: u.phone || '', home_gym: u.home_gym || 'Castle Rock',
-      type: u.type || 'Member', photo_url: null, must_change_password: false, notify_off: [], created_at: now(), updated_at: now() });
+      type: u.type || 'Climber', photo_url: null, must_change_password: false, notify_off: [], created_at: now(), updated_at: now() });
     // access staff gave to this email before the person had an account
     var inv = T('public', 'access_invites'), mine = inv.filter(function (x) { return x.email === String(u.email || '').toLowerCase(); });
     mine.forEach(function (x) { T('public', 'app_access').push({ user_id: u.id, app_key: x.app_key, status: 'on', expires_on: x.expires_on || null, adult: x.adult !== false, youth: x.youth || 0, updated_by: x.updated_by || null, created_at: now(), updated_at: now() }); });
@@ -535,7 +540,7 @@
       chat_is_admin: function () { return appRole('crag-chat', uid()) === 'Admin'; },
       set_temp_password: function (a) { var p = T('public', 'profiles').find(function (x) { return (x.email || '').toLowerCase() === String(a.p_email).trim().toLowerCase(); }); if (!p) throw new Error('No account with that email'); if (String(a.p_temp || '').length < 8) throw new Error('Temporary password needs 8 or more characters'); p.must_change_password = true; return null; },
       ug_create_account: function (a) {
-        var me = prof(); if (!me || !(me.type === 'Admin' || (me.type === 'Manager' && /Staff|Member|Parent/.test(a.p_type)))) throw new Error('You are not allowed to create this kind of account');
+        var me = prof(); if (!me || !(me.type === 'Admin' || (me.type === 'Manager' && /Staff|Climber|Parent/.test(a.p_type)))) throw new Error('You are not allowed to create this kind of account');
         var e = String(a.p_email || '').trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) throw new Error('Enter a valid email address');
         if (String(a.p_temp_password || '').length < 8) throw new Error('Temporary password needs 8 or more characters');
         if (DB.users.some(function (u) { return u.email === e; })) throw new Error('That email already has an account');

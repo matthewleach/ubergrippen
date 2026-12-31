@@ -59,11 +59,18 @@ end $$;
 drop trigger if exists ug_claim_access on public.profiles;
 create trigger ug_claim_access after insert on public.profiles for each row execute function public.ug_claim_access();
 
+-- The Member category is now Climber, and it's the default for everyone who joins.
+-- Look first: if profiles.type has a check constraint or is an enum, allow 'Climber' there before running this,
+-- and make sure the function that creates a profile at sign-up always uses 'Climber' (never a type sent by the browser).
+update public.profiles set type = 'Climber' where type = 'Member';
+update public.app_type_roles set type = 'Climber' where type = 'Member';
+alter table public.profiles alter column type set default 'Climber';
+
 -- Starting settings. Only fills in what isn't set yet, so running it again won't undo later changes.
 update public.apps set access_type = 'season', season_name = '2026–27', season_end = '2027-06-01' where id in ('juggerknot-cr','juggerknot-den') and season_end is null;
 update public.apps set access_type = 'paid' where id in ('league','league-den','mile-high') and access_type = 'free';
 insert into public.app_access (user_id, app_key, status, expires_on)
-  select id, 'juggerknot', 'on', '2027-06-01' from public.profiles where type in ('Member','Parent') on conflict do nothing;
+  select id, 'juggerknot', 'on', '2027-06-01' from public.profiles where type in ('Climber','Parent') on conflict do nothing;
 
 -- Jüggerknots: after access ends, families can read but not change anything. These add to the existing rules.
 do $$ declare s text; t text; c text; begin

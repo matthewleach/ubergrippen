@@ -58,13 +58,14 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 
 | App | Who can use it |
 | --- | --- |
-| ÜG Route Setting, ClimbCoach, Crag Chat, CampGrippen | Free for every member |
+| ÜG Route Setting, ClimbCoach, Crag Chat, CampGrippen | Free for every climber |
 | Jüggerknots | On for everyone until the season's last day (now June 1, 2027). After that, families can view past scores but can't make changes |
 | League, Mile High | Off until staff turn a person on after they pay in Redpoint. The expiration date is optional |
 
 - **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the season dates and choose which apps are free, season or paid (Apps screen).
 - **New season:** Access → the app → **Season**, change the name and last day, then **Save season**. Choose to renew everyone or keep their dates and renew people one at a time.
 - **League and Mile High end date:** Access → the app → **End date**. Leave it empty to stay open, or set, change or remove a date any time.
+- **Categories:** everyone who joins is a **Climber** (this replaces Member) with the free apps. Paid apps turn on by themselves if staff already added that email under Access → **Add people by email**, or can be turned on later. Parent, Staff, Setter, Manager and Admin are only set by an Admin or Manager.
 - **Notifications** are on for every active app unless someone turns that app off in their Profile. Coming soon apps, and apps a person can't use, don't show any.
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.
@@ -256,7 +257,7 @@ A play copy of every app with made-up people and data, saved only in your browse
 - **Start it:** double-click **Start Demo.command**, and your browser opens http://localhost:8123. The first time, if macOS blocks it, right-click → Open.
 - **On your phone:** use the "On your phone" address the window shows (same Wi-Fi), and click **Allow** if the Mac asks about python3. Each device keeps its own demo data.
 - **Demo options are for Admins only.** Sign in to My Apps as an Admin (`admin@ug.demo`, any password) to see them. Everyone else sees the apps with no demo buttons, demo accounts or demo controls. The League admin dashboard is open to all staff (Admin, Manager, Setter, Staff), without the demo buttons inside it. The rule is in `assets/demo/demo-access.js`.
-- **The DEMO button** at the top of the page lets an Admin be someone else (Adam Admin, Maya Manager, Sam Setter, Fiona Front Desk, Pat Parent, Mel Member and two more), sign out, or **Reset demo data**. The button stays while an Admin previews another person, with **Back to** at the top. Any password works.
+- **The DEMO button** at the top of the page lets an Admin be someone else (Adam Admin, Maya Manager, Sam Setter, Fiona Front Desk, Pat Parent, Mel Member (a climber) and two more), sign out, or **Reset demo data**. The button stays while an Admin previews another person, with **Back to** at the top. Any password works.
 - **Try:** CampGrippen with phone **303-555-0144**. Jüggerknots as Pat Parent (kids Ava and Leo) or Adam Admin. ÜG Route Setting has its own demo accounts (password **climb**).
 - **How it works:** `assets/demo/mock-supabase.js` stands in for Supabase and `assets/demo/seed.js` holds the made-up data. Push notifications, emails and Google sign-in are off.
 

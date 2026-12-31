@@ -213,6 +213,9 @@ html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-in
 .csin{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;filter:grayscale(1);opacity:.55}
 .applink.cs.go{pointer-events:auto}.applink.cs em{display:block;margin:4px 0 0 88px;font:600 13px Inter,sans-serif;color:var(--acc)}
 .hm .applink small.accn{color:var(--acc);font-weight:600;font-size:14px}
+.okapps{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}.okapps[hidden]{display:none}.okapps legend{padding:0;margin-bottom:6px;font-size:14px;font-weight:600}.okapps label{display:flex;align-items:center;gap:8px;min-height:36px}.okapps input{width:20px;height:20px;accent-color:var(--acc)}
+.login .lfor{justify-self:center;font-size:15px}.lnew{display:grid;gap:4px;justify-items:center;text-align:center;border-top:1px solid var(--line);padding-top:16px}.lnew b{font:800 18px Archivo,Inter,sans-serif}.lnew span{color:var(--mut);font-size:15px;margin-bottom:6px}.lnew .btn{width:100%}
+.paidon{display:flex;align-items:center;gap:8px;color:var(--ok)}.paidon span{color:var(--ink)}
 .okt{color:var(--ok)}.uacc{display:grid;gap:8px;margin-top:4px;font-weight:400}.uar .ic{width:40px;height:40px;border-radius:10px}
 #layer .scrim{z-index:60}.perm.nt1{grid-template-columns:auto minmax(0,1fr) auto}.nt1 .btn{min-width:64px}.acd{margin-bottom:10px;padding:0}.acd summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;list-style:none}.acd summary::-webkit-details-marker{display:none}.acd summary span{color:var(--mut);font-size:14px}.acd summary::after{content:"";width:9px;height:9px;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}.acd[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .acd form{display:grid;gap:10px;padding:0 16px 16px}.acd+.bar{margin-top:16px}
@@ -280,11 +283,11 @@ if(!window.supabase||!CFG.supabaseUrl){
 const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 
 const LOCS=['Castle Rock','Denver'];
-const TYPES=['Admin','Manager','Setter','Staff','Parent','Member'];
-const MGR_TYPES=['Staff','Member','Parent'];
-const TC={Admin:'#231f20',Manager:'#dc6f20',Setter:'#c23b3b',Staff:'#2f6fd6',Parent:'#1f8a70',Member:'#62666b'};
-const TD={Admin:'Runs everything: all accounts, all apps, and which apps are on the dashboard.',Manager:'Adds and removes staff. Can\'t edit Admin or Manager accounts or change which apps are on the dashboard.',Setter:'Route setter. Can\'t see or edit other accounts.',Staff:'Front desk and coaches. Can\'t see or edit other accounts.',Parent:'Signs kids up for comps and camps. Can only edit their own profile.',Member:'Climber. Can only edit their own profile.'};
-const DEFPINS={Member:['setting','crag-chat'],Parent:['juggerknot-cr','juggerknot-den','camp','setting','crag-chat']};
+const TYPES=['Admin','Manager','Setter','Staff','Parent','Climber'];
+const MGR_TYPES=['Staff','Climber','Parent'];
+const TC={Admin:'#231f20',Manager:'#dc6f20',Setter:'#c23b3b',Staff:'#2f6fd6',Parent:'#1f8a70',Climber:'#62666b'};
+const TD={Admin:'Runs everything: all accounts, all apps, and which apps are on the dashboard.',Manager:'Adds and removes staff. Can\'t edit Admin or Manager accounts or change which apps are on the dashboard.',Setter:'Route setter. Can\'t see or edit other accounts.',Staff:'Front desk and coaches. Can\'t see or edit other accounts.',Parent:'Signs kids up for comps and camps. Can only edit their own profile.',Climber:'The default for everyone who joins. Gets the free apps, plus any paid apps staff have turned on for them. Can only edit their own profile.'};
+const DEFPINS={Climber:['setting','crag-chat'],Parent:['juggerknot-cr','juggerknot-den','camp','setting','crag-chat']};
 const BUILTIN=['juggerknot-cr','juggerknot-den','setting','camp','crag-chat'];
 const I={
 trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
@@ -404,19 +407,19 @@ async function load(){
 // Each app keeps its own roles. Ask each one what this person is there.
 async function loadRoles(){
   const uid=S.session.user.id,R={};
-  const SET={admin:'Admin',head:'Head Setter',setter:'Setter',staff:'Staff',member:'Member',guest:'Guest'};
+  const SET={admin:'Admin',head:'Head Setter',setter:'Setter',staff:'Staff',member:'Climber',guest:'Guest'};
   const tries=[
-    ['setting',sb.schema('setting').from('profiles').select('role,disabled').eq('id',uid).maybeSingle().then(r=>r.error?null:r.data?(r.data.disabled?'Turned off':SET[r.data.role]||r.data.role):'Member')],
+    ['setting',sb.schema('setting').from('profiles').select('role,disabled').eq('id',uid).maybeSingle().then(r=>r.error?null:r.data?(r.data.disabled?'Turned off':SET[r.data.role]||r.data.role):'Climber')],
     ['juggerknot-cr',sb.schema('juggerknot_cr').rpc('is_admin').then(r=>r.error?null:r.data?'Admin':'Family')],
     ['juggerknot-den',sb.schema('juggerknot_den').rpc('is_admin').then(r=>r.error?null:r.data?'Admin':'Family')],
     ['camp',sb.schema('camp').rpc('camp_my_role').then(r=>r.error?null:r.data==='admin'?'Admin':r.data==='staff'?'Staff':'Parent')],
     ['camp-den',sb.schema('camp_den').rpc('camp_my_role').then(r=>r.error?null:r.data==='admin'?'Admin':r.data==='staff'?'Staff':'Parent')],
     ['crag-chat',sb.rpc('app_role',{p_app:'crag-chat'}).then(r=>r.error?null:r.data)]];
   const res=await Promise.allSettled(tries.map(t=>t[1]));
-  res.forEach((r,i)=>{R[tries[i][0]]=r.status==='fulfilled'?r.value:null});
+  res.forEach((r,i)=>{R[tries[i][0]]=r.status==='fulfilled'?(r.value==='Member'?'Climber':r.value):null});
   S.roles=R;render();
 }
-const roleOf=a=>S.roles[a.id]||(BUILTIN.includes(a.id)?'':(isAdmin()?'Admin':['Manager','Setter','Staff'].includes(S.me.type)?'Staff':'Member'));
+const roleOf=a=>S.roles[a.id]||(BUILTIN.includes(a.id)?'':(isAdmin()?'Admin':['Manager','Setter','Staff'].includes(S.me.type)?'Staff':'Climber'));
 
 // ---------- Views ----------
 function render(){
@@ -437,12 +440,12 @@ function render(){
 const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
 const pwScreen=(h,p)=>`<div class="login">${LHERO}<form class="lcard" id="cpf" data-forced="1" novalidate>${BRAND}<h1>${h}</h1><p class="sm" style="margin:0">${p}</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
 function loginView(){
-  return `<div class="login">${LHERO}<form class="lcard" id="lf" novalidate>${BRAND}<h1>Sign in once, use every crag app</h1>
+  return `<div class="login">${LHERO}<form class="lcard" id="lf" novalidate>${BRAND}<h1>Sign in</h1><p class="sm" style="margin:-6px 0 0">One account for every Übergrippen app.</p>
   <label class="l">Email<input class="in" name="email" type="email" autocomplete="username" required></label>
   <label class="l">Password<span class="pw"><input class="in" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwshow" aria-label="Show password">Show</button></span></label>
   <p class="sm mut" style="margin:0">Jüggerknots families: your password is your phone number (10 digits) unless you've changed it.</p>
-  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in</button>
-  <p class="sm" style="margin:0"><button type="button" class="link" data-act="signup">Create an account</button> · <button type="button" class="link" data-act="forgot">Forgot password?</button></p></form></div>`;
+  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in</button><button type="button" class="link lfor" data-act="forgot">Forgot password?</button>
+  <div class="lnew"><b>New here?</b><span>Join as a climber. It’s free.</span><button type="button" class="btn" data-act="signup">Create an account</button></div></form></div>`;
 }
 const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
 // The app list below is now everyone's main dashboard; the tabbed screens open from its "Accounts, apps & profile" / "My profile" button.
@@ -478,10 +481,11 @@ function onboardView(){
   const home=curLoc(),here=a=>a.locations.includes(home),by=(a,b)=>a.sort-b.sort;
   let fresh=false;try{fresh=localStorage.getItem('ug_onboard')==='1'}catch(e){}
   const card=a=>`<label class="pick"><input type="checkbox" name="app" value="${esc(a.id)}">${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span><span class="tick" aria-hidden="true"></span></label>`;
-  const soon=soonApps(home).sort(by);
+  const soon=soonApps(home).sort(by),paidOn=gated().filter(a=>a.access_type==='paid'&&myAcc(a).state==='on');
   return `<div class="hm">${homeTop('<p>Tap the apps you want on your home screen. You can add the others any time with <b>Edit</b>.</p>')}<form class="hbody" id="obf" novalidate>
   <div class="hrow"><h2>Pick your apps</h2>${fresh?'<p class="step">Step 2 of 2</p>':''}</div>
   <div class="picks">${ready().filter(here).sort(by).map(card).join('')}</div>
+  ${paidOn.length?`<p class="sm paidon">${NV.done}<span><b>Already paid and active:</b> ${paidOn.map(a=>esc(a.name)).join(' and ')}</span></p>`:''}
   <div class="err" id="oberr" role="alert"></div><button class="btn p big" type="submit">Add to my dashboard</button>
   ${soon.length?`<div class="hrow s"><h2>Coming soon</h2></div><div class="applinks">${soon.map(soonCard).join('')}</div>`:''}
   <button class="btn big" type="button" data-act="out">Sign out</button></form></div>`;
@@ -510,8 +514,9 @@ function accessView(){
   <main><details class="card acd" data-acd="se"${S.acOpen==='se'?' open':''}><summary><b>${paid?'End date':'Season'}</b><span>${[a.season_name,a.season_end?(paid?'':'last day ')+R.date(a.season_end):paid?'None, stays open':'Not set'].filter(Boolean).map(esc).join(' · ')}</span></summary><form id="sef" data-key="${key}" novalidate>
   <div class="two"><label class="l">Season name${paid?' (optional)':''}<input class="in" name="name" value="${esc(a.season_name||'')}" placeholder="e.g. 2026–27" maxlength="40"${adm?'':' disabled'}></label><label class="l">${paid?'End date (optional)':'Last day of access'}<input class="in" name="end" type="date" value="${esc(a.season_end||'')}"${adm?'':' disabled'}></label></div>
   ${adm?`<p class="sm mut" style="margin:0">${paid?'Leave it empty to keep access open until staff turn someone off. With a date, everyone turned on from now on gets it, and you’ll choose what happens to people who are already on. You can change or remove it any time.':'For a new season, change the name and date, then save. You’ll choose whether to renew everyone.'}</p><div class="err" id="seerr"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p" type="submit">${paid?'Save':'Save season'}</button>${paid&&a.season_end?'<button class="btn" type="submit" name="clear" value="1">Remove end date</button>':''}</div>`:'<p class="sm mut" style="margin:0">An Admin sets the season dates.</p>'}</form></details>
-  <details class="card acd" data-acd="em"${S.acOpen==='em'?' open':''}><summary><b>Turn people on by email</b><span>Paste a list from Redpoint</span></summary><form id="emf" data-key="${key}" novalidate><label class="l">Emails (paste one or many from Redpoint)<textarea class="in" name="emails" rows="2" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></textarea></label>
-  <label class="l">Expiration date (optional)<input class="in" name="end" type="date" value="${esc(a.season_end||'')}"></label><p class="sm mut" style="margin:0">No account yet? Access is saved for that email and starts when they create one.</p><div class="err" id="emerr"></div><div><button class="btn p" type="submit">Turn on</button></div></form></details>
+  <details class="card acd" data-acd="em"${S.acOpen==='em'?' open':''}><summary><b>Add people by email</b><span>OK their paid apps</span></summary><form id="emf" data-key="${key}" novalidate><label class="l">Emails (paste one or many from Redpoint)<textarea class="in" name="emails" rows="2" autocapitalize="none" spellcheck="false" placeholder="name@example.com"></textarea></label>
+  <fieldset class="okapps"><legend>Turn on</legend>${apps.map(x=>`<label><input type="checkbox" name="apps" value="${R.key(x.id)}"${x===a?' checked':''}> ${esc(x.name)}</label>`).join('')}</fieldset>
+  <label class="l">End date (optional)<input class="in" name="end" type="date"></label><p class="sm mut" style="margin:0">Leave the date empty to use each app’s own end date. If someone hasn’t joined yet, their apps turn on when they create an account with that email. Everyone else who joins is a climber with the free apps.</p><div class="err" id="emerr"></div><div><button class="btn p" type="submit">Turn on</button></div></form></details>
   <div class="bar"><input class="in" id="q" type="search" placeholder="Search name, email or phone" value="${esc(S.q)}" style="flex:1 1 220px;width:auto"><select class="in" id="acl" style="width:auto" aria-label="Crag">${['All',...LOCS].map(l=>`<option value="${l}"${l===S.accLoc?' selected':''}>${l==='All'?'Both crags':l}</option>`).join('')}</select></div>
   <div class="acf" role="group" aria-label="Show">${[['all','Everyone',all.length],['on','On',n('on')],['expired','Ended',n('expired')],['off','Off',n('off')]].map(([k,l,c])=>`<button class="btn s ${F===k?'on':''}" data-acf="${k}" aria-pressed="${F===k}">${l} (${c})</button>`).join('')}</div>
   <div class="list">${list.map(({u,x})=>`<div class="urow acr">${av(u)}<div><b>${esc(u.name)}</b> <span class="acs ${x.state}">${accText(x)}</span><div class="sm mut">${esc(u.home_gym)} · ${esc(u.email||'')}</div></div><span class="acb"><button class="btn s ${x.ok?'':'p'}" data-acset="${u.id}" data-on="${x.ok?'':'1'}" aria-label="${x.ok?'Turn off':x.state==='expired'?'Renew':'Turn on'} ${esc(u.name)}">${x.ok?'Turn off':x.state==='expired'?'Renew':'Turn on'}</button><button class="btn s" data-acedit="${u.id}|${key}" aria-label="Edit access for ${esc(u.name)}">Edit</button></span></div>`).join('')||'<div class="empty">No one matches.</div>'}</div>
@@ -543,6 +548,8 @@ async function saveSeason(key,patch,renew){
   close();if(!await saveAccess(key,list))return;
   await patchApps(S.apps.filter(x=>R.key(x.id)===key).map(x=>[x.id,patch]));toast(a.access_type==='paid'?`Saved${renew?`. ${live.length} ${live.length===1?'person':'people'} updated.`:''}`:renew?`Season saved. ${live.length} ${live.length===1?'person':'people'} renewed.`:'Season saved');
 }
+// The paid apps a climber is OK'd for, shown on their account
+function paidLine(u){if(isCrew(u))return '';const on=gated().filter(a=>a.access_type==='paid'&&accOf(u,a).state==='on');return `<div class="sm ${on.length?'okt':'mut'}">${on.length?'Paid apps: '+on.map(a=>esc(a.name)).join(', '):'Free apps only'}</div>`}
 function accView(){
   const admin=isAdmin(),t=S.q.toLowerCase(),inLoc=u=>S.accLoc==='All'||u.home_gym===S.accLoc;
   const list=S.people.filter(u=>inLoc(u)&&(S.accType==='All'||u.type===S.accType)&&(!t||[u.name,u.email,u.phone,u.type].join(' ').toLowerCase().includes(t)));
@@ -552,7 +559,7 @@ function accView(){
   <main><div class="bar"><input class="in" id="q" type="search" placeholder="Search name, email or phone" value="${esc(S.q)}" style="flex:1 1 220px;width:auto">
   <select class="in" id="tf" style="width:auto" aria-label="Profile type"><option value="All">All types</option>${TYPES.map(x=>`<option${x===S.accType?' selected':''}>${x}</option>`).join('')}</select>
   <button class="btn p" data-act="new">${admin?'Add account':'Add staff'}</button></div>
-  <div class="list">${list.map(u=>{const ed=canEdit(u);return `<button class="urow${ed?'':' ro'}" ${ed?`data-user="${u.id}"`:'disabled'}>${av(u)}<div><b>${esc(u.name)}</b>${typeTag(u.type)}<div class="sm mut">${esc(u.home_gym)} · ${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}${u.must_change_password?' · <span style="color:var(--acc)">temporary password</span>':''}</div></div><span class="mut sm">${ed?'Edit':'View only'}</span></button>`}).join('')||'<div class="empty">No accounts match.</div>'}</div>
+  <div class="list">${list.map(u=>{const ed=canEdit(u);return `<button class="urow${ed?'':' ro'}" ${ed?`data-user="${u.id}"`:'disabled'}>${av(u)}<div><b>${esc(u.name)}</b>${typeTag(u.type)}<div class="sm mut">${esc(u.home_gym)} · ${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}${u.must_change_password?' · <span style="color:var(--acc)">temporary password</span>':''}</div>${paidLine(u)}</div><span class="mut sm">${ed?'Edit':'View only'}</span></button>`}).join('')||'<div class="empty">No accounts match.</div>'}</div>
   <div class="card" style="margin-top:18px"><h2>Profile types</h2>${TYPES.map(x=>`<div class="sm">${typeTag(x)} ${esc(TD[x])}</div>`).join('')}<p class="sm mut" style="margin:0">Roles inside each app (ÜG Route Setting setter, Jüggerknots admin, CampGrippen staff) are still set inside that app.</p></div></main>`;
 }
 // Coming soon apps as rows; CampGrippen Castle Rock and Denver share one row
@@ -607,7 +614,7 @@ function installSheet(){
   <button class="btn got" data-close>Got it</button></div></div>`;
 }
 function userForm(u){
-  const admin=isAdmin(),isNew=!u;u=u||{name:'',email:'',phone:'',home_gym:S.accLoc==='All'?S.me.home_gym:S.accLoc,type:admin?'Member':'Staff'};
+  const admin=isAdmin(),isNew=!u;u=u||{name:'',email:'',phone:'',home_gym:S.accLoc==='All'?S.me.home_gym:S.accLoc,type:admin?'Climber':'Staff'};
   const types=admin?TYPES:MGR_TYPES,self=!isNew&&u.id===S.me.id;
   const canRemove=!isNew&&!self&&(admin||u.type==='Staff');
   modal(`<h2>${isNew?(admin?'Add account':'Add staff'):'Edit '+esc(u.name)}</h2><form class="form" id="uf" data-id="${isNew?'':u.id}" novalidate>
@@ -616,6 +623,7 @@ function userForm(u){
   <div class="two"><label class="l">Home crag<select class="in" name="home_gym">${LOCS.map(c=>`<option${c===u.home_gym?' selected':''}>${c}</option>`).join('')}</select></label>
   <label class="l">Profile type<select class="in" name="type"${self?' disabled':''}>${types.map(x=>`<option${x===u.type?' selected':''}>${x}</option>`).join('')}</select></label></div>
   ${self?'':`<label class="l">${isNew?'Temporary password (8+ characters). They choose their own when they first sign in.':'Give a temporary password (optional, 8+ characters). They\'ll be asked to pick their own when they sign in.'}<input class="in" name="temp" type="text" autocomplete="off" placeholder="e.g. Climb-2026"></label>`}
+  ${isNew?`<fieldset class="okapps" id="okapps"${R.STAFF.includes(u.type)?' hidden':''}><legend>Paid apps they’re OK’d for (optional)</legend>${gated().filter(a=>a.access_type==='paid').map(a=>`<label><input type="checkbox" name="apps" value="${R.key(a.id)}"> ${esc(a.name)}</label>`).join('')}</fieldset>`:''}
   ${isNew||isCrew(u)?'':`<div class="l">App access<div class="uacc">${gated().map(a=>{const x=accOf(u,a);return `<button type="button" class="urow uar" data-acedit="${u.id}|${R.key(a.id)}">${icon(a)}<div><b>${esc(a.name)}</b><div class="sm ${x.ok?'okt':'mut'}">${accText(x)}</div></div><span class="mut sm">Change</span></button>`}).join('')}</div></div>`}
   <div class="err" id="uerr"></div>
   <div class="acts"><div style="display:flex;gap:8px"><button class="btn p" type="submit">${isNew?'Add':'Save'}</button><button class="btn" type="button" data-close>Cancel</button></div>${canRemove?`<button class="btn x" type="button" data-del="${u.id}">Remove</button>`:''}</div></form>`);
@@ -692,7 +700,7 @@ document.addEventListener('click',async e=>{
     case'new':userForm(null);break;
     case'newapp':modal(`<h2>Add an app</h2><form class="form" id="af" novalidate><label class="l">App name<input class="in" name="name" placeholder="Crag Akademie"></label><label class="l">Short description<input class="in" name="d"></label><label class="l">Link (https://… or a folder like /crag-akademie/)<input class="in" name="url"></label><div><span class="sm mut">Show at</span><div class="checks">${LOCS.map(l=>`<label><input type="checkbox" name="locs" value="${l}" checked> ${l}</label>`).join('')}</div></div><div class="err" id="aerr"></div><div style="display:flex;gap:8px"><button class="btn p" type="submit">Add app</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}
-    case'signup':modal(`<p class="step">Step 1 of 2</p><h2>Create your Übergrippen account</h2><form id="sf" class="form" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home crag<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label><label class="l">I'm a<select class="in" name="type"><option>Member</option><option>Parent</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every crag app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'signup':modal(`<p class="step">Step 1 of 2</p><h2>Create your Übergrippen account</h2><form id="sf" class="form" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home crag<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">You’ll join as a <b>climber</b>, with all our free apps. Paid for League or Mile High? Use the same email you gave us, and those apps turn on for you.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'forgot':modal(`<h2>Reset your password</h2><form id="ff" class="form" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><p class="sm mut" style="margin:0">No email? A gym manager can give you a temporary password.</p><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'crag':if(cragOpen($('#cragl').hidden))$('#cragl').querySelector('.on')?.focus();break;
     case'myprof':S.manage=true;S.view='prof';S.edit=false;render();scrollTo(0,0);break;
@@ -704,6 +712,7 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',async e=>{
   const t=e.target;
   if(t.id==='tf'){S.accType=t.value;render()}
+  if(t.name==='type'&&t.form?.id==='uf'){const o=$('#okapps');if(o)o.hidden=R.STAFF.includes(t.value)}
   if(t.id==='acl'){S.accLoc=t.value;render()}
   if(t.dataset.atype){patchApps(S.apps.filter(a=>R.key(a.id)===t.dataset.atype).map(a=>[a.id,{access_type:t.value}]));toast('Saved')}
   if(t.id==='photo'&&t.files[0]){try{const blob=await resizePhoto(t.files[0]),path=`${S.me.id}/avatar.jpg`;
@@ -722,7 +731,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='lf'){const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}
   if(f.id==='sf'){const pw=String(fd.get('password')||'');if(!g('name')||!g('email'))return err('serr','Name and email are required.');if(pw.length<8)return err('serr','Password needs 8 or more characters.');
     try{localStorage.setItem('ug_onboard','1')}catch(e){}
-    const {data,error}=await sb.auth.signUp({email:g('email').toLowerCase(),password:pw,options:{data:{name:g('name'),display_name:g('name'),phone:g('phone'),home_gym:g('home_gym'),home_loc:g('home_gym')==='Denver'?'D':'C',type:g('type')},emailRedirectTo:new URL('./',location.href).href}});
+    const {data,error}=await sb.auth.signUp({email:g('email').toLowerCase(),password:pw,options:{data:{name:g('name'),display_name:g('name'),phone:g('phone'),home_gym:g('home_gym'),home_loc:g('home_gym')==='Denver'?'D':'C',type:'Climber'},emailRedirectTo:new URL('./',location.href).href}});
     if(error){try{localStorage.removeItem('ug_onboard')}catch(e){}return err('serr',error.message)}close();if(!data.session)toast('Check your email to confirm your account');return}
   if(f.id==='obf'){const ids=fd.getAll('app').map(String);if(!ids.length)return err('oberr','Pick at least one app to start. You can change it any time.');try{localStorage.removeItem('ug_onboard')}catch(e){}S.onboard=false;S.view='dash';S.edit=false;await savePins(ids);toast("You're all set!");return}
   if(f.id==='ff'){const {error}=await sb.auth.resetPasswordForEmail(g('email'),{redirectTo:new URL('./',location.href).href});if(error)return err('ferr',error.message);close();toast('If that email has an account, a reset link is on its way');return}
@@ -738,16 +747,18 @@ document.addEventListener('submit',async e=>{
     const live=S.people.filter(u=>!isCrew(u)&&['on','expired'].includes(accOf(u,a).state)).length;
     if(end===(a.season_end||null)||!live)return saveSeason(key,patch,false);
     S.pend={key,patch};modal(`<h2>${end?`${esc(paid?a.name:patch.season_name||a.name)}: ends ${R.date(end)}`:`${esc(a.name)}: no end date`}</h2><p style="margin:0">${live} ${live===1?'person has':'people have'} ${esc(a.name)} access now or had it last season. What should happen to their dates?</p><div class="sechoice"><button class="btn p" data-seago="renew">${!end?'Remove everyone’s end date':paid?`Use ${R.date(end)} for everyone`:`Renew everyone until ${R.date(end)}`}</button><button class="btn" data-seago="keep">${paid?'Keep their current dates; use this only for new people':'Keep their current dates; I’ll renew people one at a time'}</button><button class="btn" data-close>Cancel</button></div>`);return}
-  if(f.id==='emf'){const key=f.dataset.key,end=g('end')||null,em=[...new Set(g('emails').toLowerCase().split(/[\s,;]+/).filter(Boolean))],bad=em.find(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
-    if(!em.length)return err('emerr','Enter at least one email.');if(bad)return err('emerr','Check this one: '+bad);if(end&&end<R.today())return err('emerr','That expiration date has already passed.');
+  if(f.id==='emf'){const keys=fd.getAll('apps').map(String),end=g('end')||null,today=R.today(),endFor=k=>end||(byKey(k).season_end>=today?byKey(k).season_end:null),em=[...new Set(g('emails').toLowerCase().split(/[\s,;]+/).filter(Boolean))],bad=em.find(x=>!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x));
+    if(!em.length)return err('emerr','Enter at least one email.');if(!keys.length)return err('emerr','Pick at least one app to turn on.');
+    const over=keys.find(k=>byKey(k).access_type==='season'&&!endFor(k));if(over)return err('emerr',`The ${byKey(over).name} season has ended. Pick an end date.`);if(bad)return err('emerr','Check this one: '+bad);if(end&&end<R.today())return err('emerr','That expiration date has already passed.');
     const hit=[],miss=[];em.forEach(x=>{const u=S.people.find(p=>String(p.email||'').toLowerCase()===x);u?hit.push(u):miss.push(x)});
-    if(miss.length){const rows=miss.map(email=>({email,app_key:key,expires_on:end,adult:true,youth:0,updated_by:S.me.id})),{error}=await sb.from('access_invites').upsert(rows,{onConflict:'email,app_key'});if(error)return fail(error,'Not saved');S.inv=S.inv.filter(i=>!(i.app_key===key&&miss.includes(i.email))).concat(rows)}
-    const ppl=hit.filter(u=>!isCrew(u));if(!await saveAccess(key,ppl.map(u=>[u.id,{status:'on',expires_on:end}])))return;render();
-    toast([ppl.length?`${ppl.length} turned on`:'',miss.length?`${miss.length} saved for when they sign up`:'',hit.length>ppl.length?`${hit.length-ppl.length} already on as staff`:''].filter(Boolean).join(', '));return}
+    if(miss.length){const rows=miss.flatMap(email=>keys.map(k=>({email,app_key:k,expires_on:endFor(k),adult:true,youth:0,updated_by:S.me.id}))),{error}=await sb.from('access_invites').upsert(rows,{onConflict:'email,app_key'});if(error)return fail(error,'Not saved');S.inv=S.inv.filter(i=>!(keys.includes(i.app_key)&&miss.includes(i.email))).concat(rows)}
+    const ppl=hit.filter(u=>!isCrew(u));for(const k of keys)if(!await saveAccess(k,ppl.map(u=>[u.id,{status:'on',expires_on:endFor(k)}])))return;render();
+    toast([ppl.length?`${ppl.length} turned on`:'',miss.length?`${miss.length} saved for when they join`:'',hit.length>ppl.length?`${hit.length-ppl.length} already on as staff`:''].filter(Boolean).join(', '));return}
   if(f.id==='uf'){if(!g('name'))return err('uerr','Name is required.');const temp=g('temp');if(temp&&temp.length<8)return err('uerr','Temporary password needs 8 or more characters.');
     try{
       if(!f.dataset.id){if(!temp)return err('uerr','Give them a temporary password.');
         const r=await sb.rpc('ug_create_account',{p_email:g('email'),p_name:g('name'),p_phone:g('phone'),p_home_gym:g('home_gym'),p_type:g('type'),p_temp_password:temp});if(r.error)throw r.error;
+        const okd=R.STAFF.includes(g('type'))?[]:fd.getAll('apps').map(String);for(const k of okd){const e=byKey(k).season_end;if(!await saveAccess(k,[[r.data,{status:'on',expires_on:e>=R.today()?e:null}]]))break}
         close();toast(`Account added. Tell ${g('name').split(' ')[0]} the temporary password: ${temp}`);return loadPeople()}
       const u=S.people.find(x=>x.id===f.dataset.id),patch={name:g('name'),phone:g('phone')||null,home_gym:g('home_gym')};if(fd.get('type'))patch.type=g('type');
       const r=await sb.from('profiles').update(patch).eq('id',u.id);if(r.error)throw r.error;
