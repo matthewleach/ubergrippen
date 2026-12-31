@@ -395,7 +395,7 @@ function pageSignup() {
         <div id="e" class="err" hidden></div>
         <button class="btn accent block" id="go">Create account</button>
       </form>
-      <p class="small muted" style="margin-top:14px">Your phone number is never shown on score lists or leaderboards.</p>
+      <p class="small muted" style="margin-top:14px">Your email and phone are for signing in and account help. They’re never shown on score lists or leaderboards, and other families can’t see them unless you choose to show them in your My Apps profile.</p>
     </div>`);
   qsa('[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.value === 'login') pagePasswordLogin(); }));
   qs('#em').focus();
@@ -440,7 +440,7 @@ function pagePasswordLogin() {
         <label><input type="radio" name="mode" value="signup"><span>Create account</span></label>
       </div>` : ''}
       <h2>Log in</h2>
-      <p class="muted">Use the email address and phone number you gave the gym. Your phone number is never shown on score lists or leaderboards.</p>
+      <p class="muted">Use the email address and phone number you gave the gym. Your email and phone are for signing in and account help. They’re never shown on score lists or leaderboards, and other families can’t see them unless you choose to show them in your My Apps profile.</p>
       <form id="f" class="stack" novalidate>
         <label class="field"><span>Email</span>
           <input id="em" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="parent@example.com" required></label>

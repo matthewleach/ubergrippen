@@ -242,6 +242,8 @@
       if (this.op === 'select') {
         rows = this.rows();
         rows = embedAll(this.schema, t, rows.map(clone), this.cols);
+        // Other climbers only ever get contact info its owner chose to show
+        if (t === 'profile_cards' && rows) rows.forEach(function (r) { if (!r.show_email) r.email = null; if (!r.show_phone) r.phone = null; });
         if (rows === false) return { data: [], error: null, count: 0 };
         rows = this.dotted(rows.filter(function (r) { return !r.__drop; }));
         var count = rows.length;

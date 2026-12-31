@@ -21,7 +21,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 [hidden]{display:none!important}
 .app{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100vh;height:100dvh}
 header{background:var(--hbg);box-shadow:0 1px 0 var(--line);padding:8px max(3vw,12px);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.mark{width:36px;height:36px;flex:none}
+.whob{border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.mark{width:36px;height:36px;flex:none}
 .brand b{font:800 19px Archivo,sans-serif}.brand span{padding-left:10px;border-left:2px solid var(--acc);font:600 17px Archivo,sans-serif}
 .who{display:flex;gap:8px;align-items:center;font-size:14px}
 nav{display:flex;gap:2px;overflow-x:auto;background:var(--band);border-top:4px solid var(--acc);padding:0 max(3vw,12px)}
@@ -153,7 +153,7 @@ function teardown(){if(channel){sb.removeChannel(channel);channel=null}Object.as
 // ---------- Data ----------
 async function loadCards(ids){
   const need=[...new Set(ids)].filter(id=>id&&!S.cards[id]);if(!need.length)return;
-  const {data,error}=await sb.from('profile_cards').select('id,name,photo_url,home_gym,type').in('id',need);
+  const {data,error}=await sb.from('profile_cards').select('id,name,photo_url,home_gym,type,email,phone').in('id',need);
   if(error)return fail(error,'Loading names');
   data.forEach(c=>S.cards[c.id]=c);
 }
@@ -243,7 +243,14 @@ function msgView(m){
       body+=`<div class="media">${u?(m.media_type==='photo'?`<img src="${esc(u)}" alt="Photo from ${esc(a.name)}" loading="lazy">`:`<video src="${esc(u)}" controls playsinline preload="metadata"></video>`):'<div class="gone">Loading…</div>'}<span class="ttl${soon?' soon':''}">${left(m.created_at)}</span></div>`}}
   if(m.partner){const p=m.partner,g=S.going[m.id]||new Set(),inn=g.has(S.me.id);
     body+=`<div class="pf"><h3>Looking for a partner</h3><dl><dt>When</dt><dd>${esc(p.when)}</dd><dt>Where</dt><dd>${esc(p.where)}</dd><dt>Style</dt><dd>${esc(p.style)}</dd><dt>Grades</dt><dd>${esc(p.grade)}</dd></dl><div class="sm mut">${g.size?[...g].map(id=>esc(card(id).name.split(' ')[0])).join(', ')+' in':'No one yet'}</div>${mine?'':`<button class="btn s ${inn?'':'y'}" data-go="${m.id}">${inn?"You're in · cancel":"I'm in"}</button>`}</div>`}
-  return `<div class="m${mine?' me':''}">${av(a)}<div class="bub"><div class="meta"><b>${esc(a.name)}</b>${fmtT(m.created_at)}</div>${body}<div class="acts"><button class="pill${lk.has(S.me.id)?' on':''}" data-like="${m.id}" aria-label="Like">♥ ${lk.size||''}</button>${mine||isAdmin()?`<button class="pill" data-del="${m.id}">Delete</button>`:''}</div></div></div>`;
+  return `<div class="m${mine?' me':''}"><button class="whob" data-who="${esc(m.author)}" aria-label="About ${esc(a.name)}">${av(a)}</button><div class="bub"><div class="meta"><button class="whob" data-who="${esc(m.author)}"><b>${esc(a.name)}</b></button>${fmtT(m.created_at)}</div>${body}<div class="acts"><button class="pill${lk.has(S.me.id)?' on':''}" data-like="${m.id}" aria-label="Like">♥ ${lk.size||''}</button>${mine||isAdmin()?`<button class="pill" data-del="${m.id}">Delete</button>`:''}</div></div></div>`;
+}
+// Tap a name or photo: who they are, plus any contact info they chose to show (set in My Apps, Profile)
+function whoCard(id){
+  const c=card(id),me=id===S.me.id,e=c.email&&(me?S.me.show_email:true)?c.email:'',p=c.phone&&(me?S.me.show_phone:true)?c.phone:'';
+  modal(`<div style="display:flex;gap:14px;align-items:center">${av(c,'xl')}<div><h2>${esc(c.name)}</h2><p class="sm mut" style="margin:4px 0 0">${esc(c.home_gym||'')}</p></div></div>
+  ${e||p?`<div style="display:grid;gap:8px">${e?`<a class="btn" style="color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere" href="mailto:${esc(e)}">${esc(e)}</a>`:''}${p?`<a class="btn" style="color:inherit;text-decoration:none;text-align:center;overflow-wrap:anywhere" href="tel:${esc(p)}">${esc(p)}</a>`:''}</div>`:`<p class="sm mut" style="margin:0">${me?'Your contact info is hidden from other climbers.':'Contact info is hidden. You can message them here in Crag Chat.'}</p>`}
+  ${me?`<p class="sm" style="margin:0"><a href="${esc(CFG.dashboardUrl||'../')}?view=prof">Choose what to show in your profile</a></p>`:''}<div><button class="btn" data-close>Close</button></div>`);
 }
 function membersView(){
   const t=S.q.toLowerCase(),list=S.members.filter(c=>!t||c.name.toLowerCase().includes(t));
@@ -285,7 +292,7 @@ async function toggle(table,map,id){
   const {error}=await q;if(error&&error.code!=='23505'){on?s.add(S.me.id):s.delete(S.me.id);render();fail(error)}
 }
 async function loadMembers(){
-  const [c,r]=await Promise.all([sb.from('profile_cards').select('id,name,photo_url,home_gym,type').order('name'),sb.from('chat_removed').select('user_id')]);
+  const [c,r]=await Promise.all([sb.from('profile_cards').select('id,name,photo_url,home_gym,type,email,phone').order('name'),sb.from('chat_removed').select('user_id')]);
   if(c.error)return fail(c.error,'Loading members');
   S.members=c.data;c.data.forEach(x=>S.cards[x.id]=x);S.removedIds=new Set((r.data||[]).map(x=>x.user_id));render();
 }
@@ -298,6 +305,7 @@ document.addEventListener('click',async e=>{
   if('close' in d){close();return}
   if(d.view){S.view=d.view;if(d.view==='members')loadMembers();if(d.view==='chat')return openGroup(S.gid);render();return}
   if(d.g){return openGroup(d.g)}
+  if(d.who){whoCard(d.who);return}
   if(d.like){return toggle('chat_likes',S.likes,+d.like)}
   if(d.go){return toggle('chat_going',S.going,+d.go)}
   if(d.del){modal(`<h2>Delete this message?</h2><p style="margin:0">It's removed for everyone.</p><div class="acts"><button class="btn x" data-delok="${esc(d.del)}">Delete</button><button class="btn" data-close>Cancel</button></div>`);return}
@@ -309,7 +317,7 @@ document.addEventListener('click',async e=>{
   switch(d.act){
     case'out':await sb.auth.signOut();break;
     case'undraft':URL.revokeObjectURL(S.draft.preview);S.draft=null;render();break;
-    case'signup':modal(`<h2>Create your Übergrippen account</h2><form id="sf" style="display:grid;gap:10px" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home gym<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every gym app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'signup':modal(`<h2>Create your Übergrippen account</h2><form id="sf" style="display:grid;gap:10px" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home gym<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every gym app. Staff accounts are set up by a manager.</p><p class="sm mut" style="margin:0">Your email and phone are for signing in and account help. Other climbers can’t see them unless you choose to show them in your profile.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'forgot':modal(`<h2>Reset your password</h2><form id="ff" style="display:grid;gap:10px" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'pf':modal(`<h2>Post a climb</h2><form id="pff" class="two" style="display:grid;gap:10px" novalidate><label class="l">When<input class="in" name="when" placeholder="Tue 6:30 pm" maxlength="60"></label><label class="l">Where<select class="in" name="where"><option>Castle Rock</option><option${cragNow()==='Denver'?' selected':''}>Denver</option><option>Outside (crag)</option></select></label><label class="l">Style<select class="in" name="style"><option>Top rope</option><option>Lead</option><option>Bouldering</option><option>Auto belay / training</option></select></label><label class="l">Grades<input class="in" name="grade" placeholder="5.9–5.10 or V2–V4" maxlength="40"></label><div class="err" id="perr" style="grid-column:1/-1"></div><div class="acts" style="grid-column:1/-1"><button class="btn y" type="submit">Post</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
     case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}

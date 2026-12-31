@@ -66,6 +66,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - **New season:** Access → the app → **Season**, change the name and last day, then **Save season**. Choose to renew everyone or keep their dates and renew people one at a time.
 - **League and Mile High end date:** Access → the app → **End date**. Leave it empty to stay open, or set, change or remove a date any time.
 - **Categories:** everyone who joins is a **Climber** (this replaces Member) with the free apps. Paid apps turn on by themselves if staff already added that email under Access → **Add people by email**, or can be turned on later. Parent, Staff, Setter, Manager and Admin are only set by an Admin or Manager.
+- **Contact info** is for signing in and account help. It's hidden from other climbers unless a person shows their email or phone under Profile → **Contact info and privacy**; then it appears on their card in Crag Chat. Staff lists cover hidden details until you open Edit. For the live site, also run `live-setup/27-contact-privacy.sql`.
 - **Notifications** are on for every active app unless someone turns that app off in their Profile. Coming soon apps, and apps a person can't use, don't show any.
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.
