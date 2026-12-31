@@ -1,0 +1,101 @@
+{
+  "_note": "Onboarding (6 short questions, all skippable; belay and practice level added Dec 3) and the progressive questions the app asks occasionally during the journey. Questions with askAtStart are asked during sign-up (after belay, before practice level). recheckWeeks re-asks an answered question in the weekly check-in ('Still the same?'). trackChanges keeps a private history of changes; whenMoreComfortable asks what helped when an answer moves up the list. A skipped question is not asked again, but the climber can answer or change it any time under Profile → More about me. 'effects' and 'tip' on an option shape recommendations.",
+  "version": 1,
+  "maxProgressivePerDay": 1,
+  "onboarding": [
+    {
+      "id": "stage", "title": "Where are you in your climbing journey?", "type": "single",
+      "options": [
+        { "value": "new", "label": "Brand new", "hint": "I've never climbed" },
+        { "value": "starting", "label": "Just getting started", "hint": "I've climbed a few times" },
+        { "value": "returning", "label": "Coming back", "hint": "Returning after a break" },
+        { "value": "regular", "label": "Climbing regularly", "hint": "A few months or more" },
+        { "value": "experienced", "label": "Experienced", "hint": "I've climbed for years" }
+      ]
+    },
+    {
+      "id": "goals", "title": "What would you like to accomplish?", "help": "Pick as many as you like.", "type": "multi",
+      "options": [
+        { "value": "fun", "label": "Have fun and try something new" },
+        { "value": "confidence", "label": "Feel more confident on the wall" },
+        { "value": "technique", "label": "Move better and improve my technique" },
+        { "value": "fitness", "label": "Get fitter and stronger" },
+        { "value": "habit", "label": "Make climbing a regular habit" },
+        { "value": "meet", "label": "Meet other climbers" },
+        { "value": "ropes", "label": "Learn to belay or lead climb" },
+        { "value": "harder", "label": "Climb harder routes" }
+      ]
+    },
+    {
+      "id": "weeklyDays", "title": "How many days a week would you like to be active?", "help": "Climbing, yoga, fitness and mobility all count. You can change this any time.", "type": "single", "default": 2,
+      "options": [
+        { "value": 1, "label": "1 day", "hint": "About 13 days over 90" },
+        { "value": 2, "label": "2 days", "hint": "About 26 days" },
+        { "value": 3, "label": "3 days", "hint": "About 39 days" },
+        { "value": 4, "label": "4 days", "hint": "About 51 days" },
+        { "value": 5, "label": "5 or more", "hint": "About 64 days" }
+      ]
+    },
+    {
+      "id": "activities", "title": "What activities interest you?", "help": "Pick as many as you like.", "type": "multi",
+      "options": [
+        { "value": "climb", "label": "Climbing", "hint": "Rope climbing and bouldering. We recommend starting on ropes" },
+        { "value": "yoga", "label": "Yoga", "hint": "Yoga, stretching and mobility" },
+        { "value": "strength", "label": "Strength", "hint": "Strength and conditioning" },
+        { "value": "classes", "label": "Technique classes" }
+      ]
+    },
+    {
+      "id": "belay", "title": "Do you know how to belay?", "help": "Self-reported, not an official {{place}} certification. You don't need to belay to take part: auto belays are a great option after your {{place}} orientation.", "type": "multi",
+      "options": [
+        { "value": "not-yet", "label": "Not yet" },
+        { "value": "top-rope", "label": "Yes, I know how to top rope belay" },
+        { "value": "lead", "label": "Yes, I know how to lead belay" }
+      ],
+      "exclusive": ["not-yet"],
+      "promoteClassWhen": "not-yet"
+    },
+    {
+      "id": "level", "title": "Choose your practice level", "help": "This sets the starting variation for warm-ups, drills and workouts. You can change it any time in your profile.", "type": "single", "suggestFromStage": true,
+      "options": [
+        { "value": "getting-started", "label": "Getting Started", "hint": "New or newer to climbing. Gentle warm-ups and the simplest version of each drill" },
+        { "value": "developing", "label": "Developing", "hint": "Comfortable on easier climbs. The standard version of each drill" },
+        { "value": "experienced", "label": "Experienced", "hint": "Climbing regularly for a while. More challenging variations when you want them" }
+      ]
+    }
+  ],
+  "progressive": [
+    {
+      "id": "pace", "where": ["checkin"], "askAtStart": true, "recheckWeeks": 3, "title": "How would you like to progress?", "topic": "Your pace",
+      "options": [
+        { "value": "gentle", "label": "Gently, I'm easing in", "effects": { "cautious": true }, "tip": "Easing in is smart. Keep most climbs comfortable and leave a rest day between climbing days." },
+        { "value": "steady", "label": "Steady and consistent" },
+        { "value": "push", "label": "I like a challenge", "tip": "Challenge yourself with technique, not just harder climbs: try this week's skill on a steeper wall." }
+      ]
+    },
+    
+    
+    
+    
+    
+    
+    {
+      "id": "awayLength", "where": ["home"], "whenStage": ["returning"], "title": "How long were you away from climbing?", "topic": "Time away",
+      "options": [
+        { "value": 3, "label": "Less than 6 months" },
+        { "value": 9, "label": "6 to 12 months" },
+        { "value": 24, "label": "1 to 3 years" },
+        { "value": 60, "label": "More than 3 years", "tip": "Welcome back! Fingers and shoulders take longer to re-adapt than muscles, so start below your old level." }
+      ]
+    },
+    {
+      "id": "heights", "where": ["checkin"], "askAtStart": true, "recheckWeeks": 3, "trackChanges": true, "whenMoreComfortable": "That's real progress! What helped you feel more comfortable?", "title": "How do you feel about climbing up high?", "topic": "Comfort with height", "_note": "Options run from most to least comfortable. Changes are kept in the climber's history (private) so they can see when their fear eased.",
+      "options": [
+        { "value": "fine", "label": "Comfortable" },
+        { "value": "uneasy", "label": "A little uneasy", "tip": "Unease at height is common. Pause, breathe out slowly and look at your feet before moving on." },
+        { "value": "nervous", "label": "Quite nervous", "effects": { "cautious": true, "classGoals": ["confidence"] }, "tip": "Start on the auto belays on shorter walls and come down whenever you like. Being lowered is part of the practice, and you'll go a little higher each visit. Staff can help too." },
+        { "value": "afraid", "label": "Very afraid, even with my feet just off the ground", "effects": { "cautious": true, "classGoals": ["confidence"] }, "tip": "You're not alone, and it's okay to start very small. Step onto the wall with your feet just off the ground, then step back down. Do it a few times each visit. When that feels okay, go one move higher. Staff are happy to help." }
+      ]
+    }
+  ]
+}

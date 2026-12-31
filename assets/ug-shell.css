@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Inter:wght@400;500;600;700&display=swap');
+/* Übergrippen apps: shared phone-first shell (see ug-shell.js).
+   Phones come first: a fixed top bar with a back-to-My-Apps button, and a fixed
+   bottom tab bar. Computers keep each app's normal menu. */
+
+/* Stop accidental zooming (double-tap) in every app. Pinch-zoom still works. */
+html { touch-action: manipulation; }
+
+/* ---------- Back button (every app) ---------- */
+.ug-lead { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
+.ug-back {
+  display: inline-flex; align-items: center; gap: 1px; flex: none;
+  height: 38px; padding: 0 11px 0 6px; border-radius: 999px;
+  color: inherit; text-decoration: none; font: 600 14px/1 Inter, system-ui, sans-serif;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.ug-back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ug-back:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+.ug-back:active { background: color-mix(in srgb, currentColor 26%, transparent); }
+.ug-back:focus-visible { outline: 2px solid #dc6f20; outline-offset: 2px; }
+@media (max-width: 380px) { .ug-back span { display: none; } .ug-back { width: 38px; padding: 0; justify-content: center; } }
+@media print { .ug-back { display: none; } }
+
+/* Crag Chat's own "My Apps" link only shows when the dashboard is open to this person */
+html[data-ug-app=chat] .app > nav a { display: none; } /* the shared back button covers it */
+
+/* ---------- Juggerknot (Castle Rock + Denver) ---------- */
+html[data-ug-app=jk] .topbar { gap: 8px; }
+@media screen and (max-width: 899px) {
+  html[data-ug-app=jk] .topbar { padding-left: 12px; padding-right: 12px; }
+  html[data-ug-app=jk] .brand-logo { height: 28px; max-width: 46vw; }
+  /* top menu becomes a fixed bottom tab bar */
+  html[data-ug-app=jk] .nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; flex-wrap: nowrap; justify-content: stretch; gap: 4px;
+    background: var(--ink, #15171c); border-top: 3px solid var(--accent, #ff6a2b);
+    padding: 5px 6px calc(5px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, .18);
+  }
+  html[data-ug-app=jk] .nav a, html[data-ug-app=jk] .nav button {
+    flex: 1 1 0; min-width: 0; min-height: 50px; padding: 0 4px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-ug-app=jk] .nav:empty { display: none; }
+  html[data-ug-app=jk] body { padding-bottom: calc(var(--ug-bottom, 64px) + 8px); }
+  html[data-ug-app=jk] .totalbar { bottom: var(--ug-bottom, 64px); }
+  html[data-ug-app=jk] body.tvmode { padding-bottom: 0; }
+  html[data-ug-app=jk] body.tvmode .nav { display: none; }
+}
+
+/* ---------- Route Setting ---------- */
+/* Its header is already fixed and phones already get a bottom tab bar. */
+@media screen and (max-width: 760px) {
+  html[data-ug-app=setting] .top > .ug-lead { flex: 1 1 auto; }
+}
+
+/* ---------- Campgrippen ---------- */
+html[data-ug-app=camp] header.top { position: sticky; top: 0; z-index: 14; }
+@media screen and (min-width: 761px) {
+  html[data-ug-app=camp] nav.band { position: sticky; top: var(--ug-top, 58px); z-index: 13; }
+}
+@media screen and (max-width: 760px) {
+  html[data-ug-app=camp] .brand .sub { max-width: 40vw; }
+  html[data-ug-app=camp] .brand .div { display: none; }
+}
+
+/* ---------- Crag Chat ---------- */
+/* The app fills the screen: the header stays on top and the message box at the bottom. */
+html[data-ug-app=chat] #root header { padding-top: max(8px, env(safe-area-inset-top)); flex-wrap: nowrap; }
+html[data-ug-app=chat] #root header .who { flex: none; }
+@media screen and (max-width: 720px) {
+  html[data-ug-app=chat] .app { grid-template-rows: auto minmax(0, 1fr) auto; }
+  html[data-ug-app=chat] .app > nav {
+    order: 2; overflow: visible; gap: 4px; justify-content: stretch;
+    border-top: 3px solid var(--acc, #dc6f20); padding: 0 6px env(safe-area-inset-bottom);
+  }
+  html[data-ug-app=chat] .app > nav button {
+    flex: 1 1 0; min-height: 54px; border-bottom: 0; border-top: 3px solid transparent; margin-top: -3px; font-weight: 600;
+  }
+  html[data-ug-app=chat] .app > nav .on { border-top-color: #fff; }
+  html[data-ug-app=chat] .app > nav a { display: none; } /* the back button replaces "My Apps" */
+  html[data-ug-app=chat] #root header .who .sm { display: none; }
+  html[data-ug-app=chat] .brand b { display: none; }
+  html[data-ug-app=chat] .brand span { padding-left: 0; border-left: 0; }
+  html[data-ug-app=chat] .toast { bottom: calc(150px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Dashboard ---------- */
+html[data-ug-app=dash] #app > header { position: sticky; top: 0; z-index: 25; padding-top: max(10px, env(safe-area-inset-top)); flex-wrap: nowrap; }
+@media screen and (max-width: 760px) {
+  html[data-ug-app=dash] #app > nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    overflow: visible; gap: 4px; justify-content: stretch;
+    border-top: 3px solid var(--acc, #dc6f20); padding: 0 6px env(safe-area-inset-bottom);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, .18);
+  }
+  html[data-ug-app=dash] #app > nav button {
+    flex: 1 1 0; min-width: 0; min-height: 56px; padding: 0 4px; font-weight: 600; font-size: 14px;
+    border-bottom: 0; border-top: 3px solid transparent; margin-top: -3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  html[data-ug-app=dash] #app > nav button.on { border-top-color: #fff; }
+  html[data-ug-app=dash] #app > main { padding-bottom: calc(var(--ug-bottom, 60px) + 28px); }
+  html[data-ug-app=dash] .toast { bottom: calc(var(--ug-bottom, 60px) + 14px); }
+}
+
+/* ======================================================================
+   Übergrippen family theme (see the "Übergrippen apps look" design).
+   Every app: same stone page, Archivo headings, a 4px stripe in the app's
+   own color under the top bar, and a dark bottom tab bar whose active tab
+   is marked in that color. Each app keeps its own color:
+   My Apps orange · Juggerknot ember · Route Setting crimson ·
+   Campgrippen forest · Crag Chat sun · AI Ideas violet.
+   ====================================================================== */
+html[data-ug-app=dash]    { --ug-c: #dc6f20; }
+html[data-ug-app=jk]      { --ug-c: #c93c1a; --accent: #c93c1a; --accent-ink: #a5300f; --bg: #f2f1ee; --line: #e4e2dd;
+                            --head: 'Archivo', 'Arial Narrow', system-ui, sans-serif; }
+html[data-ug-app=setting] { --ug-c: #b3403c; --acc: #b3403c; --accs: light-dark(#f8e4e2, #3d1d1b); }
+html[data-ug-app=camp]    { --ug-c: #2f7d5b; --acc: #2f7d5b; --accs: light-dark(#e3f6ee, #173328); }
+html[data-ug-app=ideas]   { --ug-c: #6a4fd0; --acc: #6a4fd0; --accs: light-dark(#ece7ff, #2a2148); }
+/* Sun yellow is too light for white text or links, so Crag Chat links use a deep gold and filled buttons get dark text */
+html[data-ug-app=chat]    { --ug-c: #e3ad2f; --acc: light-dark(#8a6410, #e3ad2f); --accs: light-dark(#fbf0d4, #3a2f12); }
+html[data-ug-app=dash], html[data-ug-app=setting], html[data-ug-app=camp], html[data-ug-app=ideas], html[data-ug-app=chat] {
+  --bg: light-dark(#f2f1ee, #1a1718); --line: light-dark(#e4e2dd, #3a3536);
+}
+
+/* Stripe in the app's color under each top bar */
+html[data-ug-app=dash] #app > header,
+html[data-ug-app=setting] header,
+html[data-ug-app=chat] #root header,
+html[data-ug-app=ideas] header,
+html[data-ug-app=jk] .topbar { border-bottom: 4px solid var(--ug-c); }
+html[data-ug-app=camp] header.top { border-bottom-width: 4px; }
+
+/* Juggerknot: scoreboard headings in narrow Archivo (was Barlow Condensed) */
+html[data-ug-app=jk] h1, html[data-ug-app=jk] h2 { font-stretch: 75%; }
+
+/* Route Setting: dark bottom tab bar like the other apps */
+html[data-ug-app=setting] #tabbar { background: #231f20; border-top: 0; box-shadow: 0 -6px 18px rgba(0, 0, 0, .18); }
+html[data-ug-app=setting] #tabbar button { color: #c9c5bd; border-top: 3px solid transparent; }
+html[data-ug-app=setting] #tabbar .on { color: #fff; border-top-color: var(--ug-c); }
+
+/* Active tab marked in the app's color on the dark bars */
+@media screen and (max-width: 760px) {
+  html[data-ug-app=dash] #app > nav { border-top: 0; }
+  html[data-ug-app=dash] #app > nav button.on { border-top-color: var(--ug-c); }
+}
+@media screen and (max-width: 720px) {
+  html[data-ug-app=chat] .app > nav { border-top: 0; }
+  html[data-ug-app=chat] .app > nav .on { border-top-color: var(--ug-c); }
+}
+html[data-ug-app=chat] nav { border-top-color: var(--ug-c); }
+html[data-ug-app=chat] nav .on { border-color: var(--ug-c); }
+
+/* Crag Chat: filled sun-yellow pieces get dark text */
+html[data-ug-app=chat] .btn.p { background: var(--ug-c); border-color: var(--ug-c); color: #231f20; }
+html[data-ug-app=chat] .unread, html[data-ug-app=chat] .ch.on .hash { background: var(--ug-c); color: #231f20; }
+html[data-ug-app=chat] .brand span { border-left-color: var(--ug-c); }

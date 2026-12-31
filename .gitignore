@@ -1,0 +1,19 @@
+node_modules/
+.netlify/
+# UG Apps Demo on GitHub Pages: keep the real setup files out of the (public) demo repo.
+# The demo runs entirely in the browser with made-up data and needs none of these.
+.github/
+supabase/
+netlify/
+netlify.toml
+scripts/backup/
+scripts/move-app.sh
+scripts/make-config.js
+redirect-old-sites/
+climbcoach/supabase/
+climbcoach/tests/
+climbcoach/netlify/
+climbcoach/netlify.toml
+package.json
+package-lock.json
+.DS_Store

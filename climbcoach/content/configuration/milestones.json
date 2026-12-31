@@ -1,0 +1,14 @@
+{
+  "_note": "Markers on the Your Mountain journey map (Learn tab). A visual metaphor for learning and personal development, not elevation climbed. Use either day or week.",
+  "milestones": [
+    { "id": "base-camp", "label": "Base Camp", "sub": "Getting started", "day": 0 },
+    { "id": "first-steps", "label": "First Steps", "week": 1 },
+    { "id": "finding-your-feet", "label": "Finding Your Feet", "week": 2 },
+    { "id": "finding-balance", "label": "Finding Balance", "week": 3 },
+    { "id": "first-ridge", "label": "First Ridge", "sub": "Day 30", "day": 30 },
+    { "id": "halfway-up", "label": "Halfway Up", "sub": "Day 45", "day": 45 },
+    { "id": "above-the-clouds", "label": "Above the Clouds", "sub": "Day 60", "day": 60 },
+    { "id": "summit-approach", "label": "Summit Approach", "week": 12 },
+    { "id": "first-summit", "label": "Your First Summit", "sub": "Day 90", "day": 90 }
+  ]
+}

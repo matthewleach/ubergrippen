@@ -1,0 +1,9 @@
+{
+  "_note": "Library articles (terrain, fitness, recovery, concepts). List every file here.",
+  "files": [
+    "terrain-guide.md",
+    "gentle-strength.md",
+    "recovery-basics.md",
+    "climbing-words.md"
+  ]
+}

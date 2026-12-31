@@ -1,0 +1,142 @@
+{
+  "id": "climb-your-best",
+  "title": "Climb Your Best",
+  "levelLabel": "Advanced",
+  "tagline": "Project with purpose, train with care and climb for decades.",
+  "version": 1,
+  "unitLabel": "Unit",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Dynamic Movement",
+      "lessons": [
+        {
+          "id": "deadpoints",
+          "file": "deadpoints.md"
+        },
+        {
+          "id": "dynos-and-coordination",
+          "file": "dynos-and-coordination.md"
+        },
+        {
+          "id": "dynamic-moves-safely",
+          "file": "dynamic-moves-safely.md"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Power and Tension",
+      "lessons": [
+        {
+          "id": "compression-climbing",
+          "file": "compression-climbing.md"
+        },
+        {
+          "id": "advanced-hooks-and-bicycles",
+          "file": "advanced-hooks-and-bicycles.md"
+        },
+        {
+          "id": "cutting-feet-and-recovering",
+          "file": "cutting-feet-and-recovering.md"
+        },
+        {
+          "id": "advanced-slab",
+          "file": "advanced-slab.md"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Projecting",
+      "lessons": [
+        {
+          "id": "breaking-a-climb-down",
+          "file": "breaking-a-climb-down.md"
+        },
+        {
+          "id": "limiting-attempts",
+          "file": "limiting-attempts.md"
+        },
+        {
+          "id": "onsight-flash-redpoint",
+          "file": "onsight-flash-redpoint.md"
+        },
+        {
+          "id": "performance-day-routine",
+          "file": "performance-day-routine.md"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "Mental Game",
+      "lessons": [
+        {
+          "id": "committing-to-hard-moves",
+          "file": "committing-to-hard-moves.md"
+        },
+        {
+          "id": "falling-practice",
+          "file": "falling-practice.md"
+        },
+        {
+          "id": "managing-pressure",
+          "file": "managing-pressure.md"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Training and Longevity",
+      "lessons": [
+        {
+          "id": "finger-training-when-ready",
+          "file": "finger-training-when-ready.md"
+        },
+        {
+          "id": "power-endurance-intervals",
+          "file": "power-endurance-intervals.md"
+        },
+        {
+          "id": "planning-a-training-cycle",
+          "file": "planning-a-training-cycle.md"
+        },
+        {
+          "id": "living-with-old-injuries",
+          "file": "living-with-old-injuries.md"
+        },
+        {
+          "id": "climbing-over-40",
+          "file": "climbing-over-40.md"
+        },
+        {
+          "id": "fueling-and-recovery",
+          "file": "fueling-and-recovery.md"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Beyond Indoor Climbing",
+      "lessons": [
+        {
+          "id": "lead-climbing-concepts",
+          "file": "lead-climbing-concepts.md"
+        },
+        {
+          "id": "gym-to-outdoors",
+          "file": "gym-to-outdoors.md"
+        },
+        {
+          "id": "becoming-a-mentor",
+          "file": "becoming-a-mentor.md"
+        },
+        {
+          "id": "climbing-for-life-plan",
+          "file": "climbing-for-life-plan.md"
+        }
+      ]
+    }
+  ]
+}

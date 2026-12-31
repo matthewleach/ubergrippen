@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UG Crag Chat – Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the gym's group chat — warm, quick, phone-first
+   IDEA: the chalkboard by the front desk where people post "who wants to climb Tuesday?"
+   PICTURE: the live conversation, with partner-finder cards and photos that count down to deletion
+   COLOUR and TYPE: granite band, chalk ground, UG orange, chat yellow; Archivo + Inter
+   LAYOUT: header, group list beside the chat (chips on phones), composer pinned at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f4,#1a1718);--card:light-dark(#fff,#262223);--ink:light-dark(#231f20,#f1efe9);--mut:light-dark(#62666b,#a3a7ac);--line:light-dark(#dfe1e3,#3a3536);--soft:light-dark(#eceef0,#2f2a2b);--acc:#dc6f20;--accs:light-dark(#fdeee2,#3d2615);--mine:light-dark(#fdeee2,#3d2615);--y:#e5b72b;--ok:#1f9d6b;--band:#231f20;--hbg:light-dark(#fff,#231f20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.app{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100vh;height:100dvh}
+header{background:var(--hbg);box-shadow:0 1px 0 var(--line);padding:8px max(3vw,12px);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}.mark{width:36px;height:36px;flex:none}
+.brand b{font:800 19px Archivo,sans-serif}.brand span{padding-left:10px;border-left:2px solid var(--acc);font:600 17px Archivo,sans-serif}
+.who{display:flex;gap:8px;align-items:center;font-size:14px;flex-wrap:wrap}
+.in{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;font-size:16px;width:100%}
+.demo-sel{width:auto;min-height:38px;font-size:14px;padding:5px 8px}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--band);border-top:4px solid var(--acc);padding:0 max(3vw,12px);align-items:center}
+nav button{flex:none;border:0;background:none;color:#c3c6ca;padding:10px 14px;border-bottom:3px solid transparent;font-weight:500}
+nav button.on{color:#fff;border-color:var(--acc)}
+nav .clock{margin-left:auto;flex:none;color:#c3c6ca;font-size:13px;display:flex;gap:8px;align-items:center;padding:6px 0}
+nav .clock button{border:1px solid #4a4546;border-radius:8px;padding:5px 10px;color:#fff;background:#3a3536;font-size:13px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--c,var(--acc));color:#fff;display:grid;place-items:center;font:800 13px Archivo,sans-serif;flex:none}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:0}
+aside{border-right:1px solid var(--line);background:var(--card);padding:12px;overflow:auto;display:grid;align-content:start;gap:4px}
+aside h3{font-size:13px;color:var(--mut);font-family:Inter;font-weight:600;margin:10px 6px 4px}
+.ch{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:9px 10px;border-radius:10px;width:100%;min-height:48px}
+.ch.on{background:var(--accs)}.ch .hash{width:32px;height:32px;border-radius:9px;background:var(--soft);display:grid;place-items:center;font:800 15px Archivo,sans-serif;flex:none}
+.ch.on .hash{background:var(--acc);color:#fff}
+.ch small{display:block;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store{margin-top:12px;background:var(--soft);border-radius:12px;padding:12px;font-size:13px}
+.store b{font:800 20px Archivo,sans-serif;display:block}
+.meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}.meter i{display:block;height:100%;background:var(--y)}
+.chat{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.chead{padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chead h2{font-size:19px;font-weight:800}.chead p{margin:0;color:var(--mut);font-size:13px}
+.msgs{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.day{align-self:center;font-size:12px;color:var(--mut);background:var(--soft);padding:3px 10px;border-radius:999px}
+.m{display:flex;gap:10px;max-width:640px}
+.m.me{align-self:flex-end;flex-direction:row-reverse}
+.bub{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;display:grid;gap:6px}
+.m.me .bub{background:var(--mine);border-color:transparent}
+.meta{font-size:12px;color:var(--mut)}.meta b{color:var(--ink);font-weight:600;margin-right:6px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere}
+.media{position:relative;border-radius:10px;overflow:hidden;max-width:320px;background:var(--soft)}
+.media img,.media video{display:block;width:100%;max-height:320px;object-fit:cover}
+.ttl{position:absolute;left:8px;bottom:8px;background:rgba(35,31,32,.82);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px}
+.ttl.soon{background:var(--acc)}
+.gone{border:2px dashed var(--line);border-radius:10px;padding:14px;color:var(--mut);font-size:14px;max-width:320px;display:flex;gap:8px;align-items:center}
+.acts{display:flex;gap:6px}
+.like{border:1px solid var(--line);background:none;border-radius:999px;padding:2px 10px;font-size:13px;min-height:30px;color:var(--mut)}
+.like.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.pf{border-left:4px solid var(--y);background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:4px;min-width:240px}
+.pf h3{font-size:16px;font-weight:800}
+.pf dl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:2px 8px;margin:0;font-size:14px}.pf dt{color:var(--mut)}.pf dd{margin:0}
+.comp{border-top:1px solid var(--line);background:var(--card);padding:10px 12px;display:grid;gap:8px}
+.comp form{display:flex;gap:8px;align-items:flex-end}
+.comp textarea{resize:none;min-height:44px;max-height:120px;flex:1}
+.pend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.pend .prev{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--soft)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.y{background:var(--y);border-color:var(--y);color:#231f20}
+.btn.s{min-height:34px;padding:5px 10px;font-size:14px}.btn.x{color:#c23b3b}
+.btn svg{width:20px;height:20px}
+label.btn input{display:none}
+.hint{font-size:12px;color:var(--mut)}
+main.page{overflow:auto;padding:18px max(4vw,14px) 50px}
+.pg{max-width:860px;margin:0 auto;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.card h2{font-size:18px;font-weight:800}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--mut)}.tag.a{background:var(--accs);color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--band)}
+.lcard{background:var(--card);border-radius:18px;padding:22px;width:min(440px,100%);display:grid;gap:12px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.lcard h1{font-size:25px;font-weight:800}
+.demo{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 10px;text-align:left;min-height:48px;width:100%}
+.demo small{display:block;color:var(--mut)}
+.link{border:0;background:none;color:var(--acc);font-weight:600;padding:0;text-decoration:underline}
+.err{color:#c23b3b;font-size:14px;min-height:1em}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
+.modal{background:var(--card);border-radius:18px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto;display:grid;gap:12px}
+.modal h2{font-size:21px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:10;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:720px){.wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid var(--line);display:flex;overflow-x:auto;padding:8px;gap:6px}aside h3,.store,.ch small{display:none}.ch{flex:none;width:auto;min-height:40px;padding:6px 10px}.ch .hash{width:26px;height:26px;font-size:13px}.brand span{font-size:15px}nav .clock span{display:none}.m{max-width:100%}}
+</style>
+</head>
+<body>
+<div id="root"></div><div id="layer"></div>
+<script>
+{
+const DAY=864e5,TTL=7*DAY;
+let offset=0;const now=()=>Date.now()+offset;
+const COLORS=['#dc6f20','#2f6fd6','#c23b3b','#1f8a70','#7a4cc2','#b5651d','#0f7c90','#8a6d00'];
+const USERS=[
+{id:'u1',name:'Adam Thielk',email:'adam@ugclimbing.com',role:'admin',status:'active',crag:'Castle Rock'},
+{id:'u3',name:'Chad',email:'chad@ugclimbing.com',role:'admin',status:'active',crag:'Castle Rock'},
+{id:'u4',name:'Jess Lee',email:'jess@ugclimbing.com',role:'member',status:'active',crag:'Castle Rock'},
+{id:'u6',name:'Taylor Brooks',email:'taylor@example.com',role:'member',status:'active',crag:'Denver'},
+{id:'u7',name:'Riley Chen',email:'riley@example.com',role:'member',status:'active',crag:'Castle Rock'},
+{id:'u8',name:'Jordan Pike',email:'jordan@example.com',role:'member',status:'active',crag:'Denver'},
+{id:'u9',name:'Casey Moreno',email:'casey@example.com',role:'member',status:'active',crag:'Castle Rock',via:'Signed up'},
+{id:'u10',name:'Drew Ng',email:'drew@example.com',role:'member',status:'active',crag:'Denver',via:'From GroupMe import'}];
+USERS.forEach((u,i)=>u.c=COLORS[i%COLORS.length]);
+const CH=[
+{id:'cr',name:'Castle Rock',d:'Everything Castle Rock'},
+{id:'den',name:'Denver',d:'Everything Denver'},
+{id:'pf',name:'Partner Finder',d:'Post a climb, find a partner',pf:true},
+{id:'staff',name:'Setters & Staff',d:'Admins and staff only',admin:true}];
+const scene=(a,b,c)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220"><rect width="320" height="220" fill="${a}"/><path d="M0 220 90 70l50 70 40-50 140 130z" fill="${b}"/><path d="M90 70l20 28-12 6 10 14-18-18z" fill="#fff" opacity=".5"/><circle cx="250" cy="50" r="22" fill="${c}"/><g fill="#231f20" opacity=".55"><circle cx="120" cy="150" r="5"/><circle cx="150" cy="120" r="4"/><circle cx="170" cy="165" r="6"/><circle cx="200" cy="140" r="4"/></g></svg>`);
+const h=x=>now()-x*3600e3;
+let M=[
+{id:1,ch:'cr',uid:'u7',t:h(24*9),text:'Pics from the Roof reset last week!',media:{type:'photo',src:scene('#9fc6e8','#5a4a42','#ffd36b')}},
+{id:2,ch:'cr',uid:'u4',t:h(24*3),text:'New yellow V4 in the cave is so good. Who has the beta for the last move?',likes:['u7']},
+{id:3,ch:'cr',uid:'u3',t:h(24*2),text:'Fresh sets on anchors 12–18 today.',media:{type:'photo',src:scene('#f2d9c4','#dc6f20','#fff3c4')},likes:['u4','u7','u1']},
+{id:4,ch:'cr',uid:'u7',t:h(5),text:'Send video of the yellow V4 🎉',media:{type:'video',poster:scene('#2a2526','#c23b3b','#e5b72b')}},
+{id:5,ch:'den',uid:'u6',t:h(30),text:'Anyone going to Juggerknot Comp #2 to cheer the kids on?'},
+{id:6,ch:'den',uid:'u8',t:h(6),text:'I will be there Saturday!',likes:['u6']},
+{id:7,ch:'pf',uid:'u4',t:h(20),pf:{when:'Thu 6:00 pm',where:'Castle Rock',style:'Lead',grade:'5.10–5.11',going:['u7']}},
+{id:8,ch:'pf',uid:'u8',t:h(3),pf:{when:'Sat morning',where:'Denver',style:'Bouldering',grade:'V3–V5',going:[]}},
+{id:9,ch:'staff',uid:'u1',t:h(26*24),text:'Reminder: Campgrippen check-in QR codes are up at the front desk.',media:{type:'photo',src:scene('#e3f6ee','#1f8a70','#fff')}},
+{id:10,ch:'staff',uid:'u3',t:h(8),text:'Roof is next on the reset list, probably next Wednesday.'}];
+let nid=100;
+let S={me:null,view:'chat',ch:'cr',draft:null};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=id=>USERS.find(u=>u.id===id);
+const me=()=>U(S.me);
+const ini=n=>esc(n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase());
+const av=u=>`<div class="av" style="--c:${u.c}" title="${esc(u.name)}">${ini(u.name)}</div>`;
+const $=s=>document.querySelector(s);
+const MARK=`<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#231f20"/><path d="M8 30 17 12l5 9 3-5 7 14z" fill="#dc6f20"/><circle cx="29" cy="11" r="3" fill="#f1efe9"/></svg>`;
+const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 8"/></svg>';
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function modal(x){$('#layer').innerHTML=`<div class="scrim" data-close><div class="modal" role="dialog" aria-modal="true">${x}</div></div>`;const f=$('#layer input,#layer select');f&&f.focus()}
+const close=()=>{$('#layer').innerHTML=''};
+const isAdminView=u=>window.SSO?window.SSO.type==='Admin':u.role==='admin';
+const canSee=c=>!c.admin||me().role==='admin';
+// The cleanup job: in the real app this runs nightly on the server and deletes the files.
+function sweep(){let n=0;M.forEach(m=>{if(m.media&&!m.media.gone&&now()-m.t>TTL){if(m.media.src&&m.media.src.startsWith('blob:'))URL.revokeObjectURL(m.media.src);m.media={type:m.media.type,gone:true};n++}});return n}
+const left=t=>{const ms=t+TTL-now(),d=Math.floor(ms/DAY),hr=Math.ceil((ms%DAY)/3600e3);return ms<DAY?`Deletes in ${Math.max(1,Math.ceil(ms/3600e3))}h`:`Deletes in ${d}d${d<2?' '+hr+'h':''}`};
+const fmtDay=t=>{const d=Math.floor((new Date(now()).setHours(0,0,0,0)-new Date(t).setHours(0,0,0,0))/DAY);return d===0?'Today':d===1?'Yesterday':new Date(t).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})};
+const fmtT=t=>new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+
+function render(){
+  sweep();
+  const u=me();
+  if(!u){$('#root').innerHTML=loginView();return}
+  if(u.status==='pending'){$('#root').innerHTML=`<div class="login"><div class="lcard">${brand()}<h1>Thanks, ${esc(u.name.split(' ')[0])}!</h1><p style="margin:0">Your account is waiting for a gym admin to approve it. You'll get an email when you're in.</p><p class="sm mut" style="margin:0">Demo tip: switch to Adam and approve this account on the Members tab.</p><button class="btn" data-act="out">Back to sign in</button></div></div>`;return}
+  const pend=USERS.filter(x=>x.status==='pending').length;
+  $('#root').innerHTML=`<div class="app"><header>${brand()}<div class="who"><label class="sm mut" for="vs">Demo:</label><select id="vs" class="in demo-sel">${USERS.filter(x=>x.status==='active').map(x=>`<option value="${x.id}"${x.id===u.id?' selected':''}>${esc(x.name)}${x.role==='admin'?' · Admin':''}</option>`).join('')}</select>${av(u)}</div></header>
+  <nav><button data-view="chat" class="${S.view==='chat'?'on':''}">Chat</button>${u.role==='admin'?`<button data-view="members" class="${S.view==='members'?'on':''}">Members${pend?` (${pend})`:''}</button>`:''}<button data-view="me" class="${S.view==='me'?'on':''}">Profile</button>
+  <div class="clock"><span>Demo clock: ${offset?'+'+offset/DAY+' days':'today'}</span><button data-act="skip">Skip ahead 1 day</button>${offset?'<button data-act="now">Back to today</button>':''}</div></nav>
+  ${S.view==='chat'?chatView(u):S.view==='members'&&u.role==='admin'?membersView():meView(u)}</div>`;
+  const ms=$('.msgs');if(ms)ms.scrollTop=ms.scrollHeight;
+}
+const brand=()=>`<div class="brand">${MARK}<b>Übergrippen</b><span>Crag Chat</span></div>`;
+function loginView(){
+  return `<div class="login"><form class="lcard" id="lf" novalidate>${brand()}<h1>Talk climbing, find a partner</h1>
+  <label class="l">Email<input class="in" id="lid" type="email" autocomplete="username" placeholder="you@example.com"></label>
+  <label class="l">Password<input class="in" type="password" placeholder="Any password works in this demo"></label>
+  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in</button>
+  <p class="sm mut" style="margin:0">New here? <button type="button" class="link" data-act="signup">Create an account</button></p>
+  <span class="sm mut">Or try a sample account:</span>${USERS.filter(x=>x.status==='active').map(x=>`<button type="button" class="demo" data-as="${x.id}">${av(x)}<div><b>${esc(x.name)}</b><small>${x.role==='admin'?'Admin':'Member'} · ${esc(x.crag)}</small></div></button>`).join('')}
+  <p class="sm mut" style="margin:0">Demo with sample people and photos. Nothing leaves this page.</p></form></div>`;
+}
+function chatView(u){
+  const chans=CH.filter(canSee);if(!chans.find(c=>c.id===S.ch))S.ch='cr';
+  const c=CH.find(x=>x.id===S.ch),list=M.filter(m=>m.ch===c.id).sort((a,b)=>a.t-b.t);
+  const live=M.filter(m=>m.media&&!m.media.gone&&canSee(CH.find(x=>x.id===m.ch)));
+  const ph=live.filter(m=>m.media.type==='photo').length,vd=live.length-ph,mb=ph*2.4+vd*38;
+  let last='';const rows=list.map(m=>{const day=fmtDay(m.t),sep=day!==last?`<div class="day">${day}</div>`:'';last=day;return sep+msg(m,u)}).join('');
+  return `<div class="wrap"><aside><h3>Groups</h3>${chans.map(x=>{const lm=M.filter(m=>m.ch===x.id).sort((a,b)=>b.t-a.t)[0];return `<button class="ch${x.id===c.id?' on':''}" data-ch="${x.id}"><span class="hash">${x.pf?'+':'#'}</span><span><b>${esc(x.name)}</b><small>${lm?esc(U(lm.uid).name.split(' ')[0]+': '+(lm.text||(lm.pf?'Partner post':'Photo'))):esc(x.d)}</small></span></button>`}).join('')}
+  ${isAdminView(u)?`<div class="store"><span class="mut">Photos &amp; videos stored now</span><b>${mb.toFixed(1)} MB</b><div class="meter"><i style="width:${Math.min(100,mb/2)}%"></i></div>${ph} photo${ph===1?'':'s'}, ${vd} video${vd===1?'':'s'}. Each one is deleted 7 days after it's posted, so storage never piles up.</div>`:''}</aside>
+  <section class="chat"><div class="chead"><div><h2>${esc(c.name)}</h2><p>${esc(c.d)}</p></div>${c.pf?'<button class="btn y s" data-act="pf">Post a climb</button>':''}</div>
+  <div class="msgs">${rows||'<p class="mut" style="text-align:center">No messages yet. Say hi!</p>'}</div>
+  <div class="comp">${S.draft?`<div class="pend">${S.draft.type==='photo'?`<img class="prev" src="${S.draft.src}" alt="">`:'<span class="tag a">Video</span>'}<span>${esc(S.draft.name)} · will delete in 7 days</span><button class="btn s" data-act="undraft">Remove</button></div>`:''}
+  <form id="cf"><label class="btn" title="Add photo or video" aria-label="Add photo or video">${CLIP}<input type="file" id="file" accept="image/*,video/*"></label><textarea class="in" id="txt" rows="1" placeholder="Message ${esc(c.name)}"></textarea><button class="btn p" type="submit">Send</button></form>
+  <div class="hint">Photos and videos are kept for 7 days, then deleted automatically. Text stays.</div></div></section></div>`;
+}
+function msg(m,u){
+  const a=U(m.uid)||{name:'Former member',c:'#989da2'},mine=m.uid===u.id,lk=m.likes||[];
+  let body=m.text?`<div class="txt">${esc(m.text)}</div>`:'';
+  if(m.media){if(m.media.gone)body+=`<div class="gone">${CLIP}<span>${m.media.type==='video'?'Video':'Photo'} expired. Photos and videos are deleted after 7 days.</span></div>`;
+    else{const soon=m.t+TTL-now()<DAY;body+=`<div class="media">${m.media.type==='photo'?`<img src="${m.media.src}" alt="Photo from ${esc(a.name)}">`:m.media.src?`<video src="${m.media.src}" controls playsinline></video>`:`<img src="${m.media.poster}" alt="Video thumbnail"><span class="ttl" style="left:auto;right:8px;top:8px;bottom:auto">▶ Video</span>`}<span class="ttl${soon?' soon':''}">${left(m.t)}</span></div>`}}
+  if(m.pf){const g=m.pf.going,inn=g.includes(u.id);body+=`<div class="pf"><h3>Looking for a partner</h3><dl><dt>When</dt><dd>${esc(m.pf.when)}</dd><dt>Where</dt><dd>${esc(m.pf.where)}</dd><dt>Style</dt><dd>${esc(m.pf.style)}</dd><dt>Grades</dt><dd>${esc(m.pf.grade)}</dd></dl><div class="sm mut">${g.length?g.map(id=>esc(U(id)?.name.split(' ')[0]||'')).join(', ')+' in':'No one yet'}</div>${mine?'':`<button class="btn s ${inn?'':'y'}" data-go="${m.id}">${inn?'You\'re in · cancel':'I\'m in'}</button>`}</div>`}
+  const canDel=mine||u.role==='admin';
+  return `<div class="m${mine?' me':''}">${av(a)}<div class="bub"><div class="meta"><b>${esc(a.name)}</b>${fmtT(m.t)}</div>${body}<div class="acts"><button class="like${lk.includes(u.id)?' on':''}" data-like="${m.id}" aria-label="Like">♥ ${lk.length||''}</button>${canDel?`<button class="like" data-delm="${m.id}">Delete</button>`:''}</div></div></div>`;
+}
+function membersView(){
+  const pend=USERS.filter(x=>x.status==='pending'),act=USERS.filter(x=>x.status==='active');
+  return `<main class="page"><div class="pg">
+  ${pend.length?`<div class="card"><h2>Waiting for approval (${pend.length})</h2>${pend.map(x=>`<div class="row">${av(x)}<div><b>${esc(x.name)}</b><div class="sm mut">${esc(x.email)} · ${esc(x.crag)} · ${esc(x.via)}</div></div><div class="acts"><button class="btn s p" data-ok="${x.id}">Approve</button><button class="btn s x" data-no="${x.id}">Deny</button></div></div>`).join('')||'<p class="sm mut" style="margin:0">No one waiting right now.</p>'}</div>`:''}
+  <div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2>Members (${act.length})</h2><div class="acts"><button class="btn s" data-act="import">Import from GroupMe</button><button class="btn s p" data-act="invite">Invite member</button></div></div>
+  ${act.map(x=>`<div class="row">${av(x)}<div><b>${esc(x.name)}</b> ${x.role==='admin'?'<span class="tag a">Admin</span>':''}<div class="sm mut">${esc(x.email)} · ${esc(x.crag)}</div></div>${x.id===S.me?'<span class="sm mut">You</span>':`<div class="acts"><button class="btn s" data-role="${x.id}">${x.role==='admin'?'Make member':'Make admin'}</button><button class="btn s x" data-rm="${x.id}">Remove</button></div>`}</div>`).join('')}</div>
+  <div class="card"><h2>Photo &amp; video cleanup</h2><p class="sm" style="margin:0">Every night the server deletes any photo or video that is more than 7 days old. The message text stays, and the spot shows "Photo expired." Use <b>Skip ahead 1 day</b> at the top to watch it happen in this demo.</p></div></div></main>`;
+}
+function meView(u){
+  return `<main class="page"><div class="pg"><div class="card"><div style="display:flex;gap:12px;align-items:center">${av(u)}<div><h2>${esc(u.name)}</h2><div class="sm mut">${u.role==='admin'?'Admin':'Member'} · ${esc(u.crag)}</div></div></div><div class="sm">${esc(u.email)}</div><p class="sm mut" style="margin:0">In the full version this is the same account you use for every Übergrippen app.</p><div><button class="btn" data-act="out">Sign out</button></div></div></div></main>`;
+}
+function pfForm(){
+  modal(`<h2>Post a climb</h2><form id="pff" class="two" style="display:grid;gap:10px" novalidate>
+  <label class="l">When<input class="in" name="when" placeholder="Tue 6:30 pm" required></label>
+  <label class="l">Where<select class="in" name="where"><option>Castle Rock</option><option>Denver</option><option>Outside (crag)</option></select></label>
+  <label class="l">Style<select class="in" name="style"><option>Top rope</option><option>Lead</option><option>Bouldering</option><option>Auto belay / training</option></select></label>
+  <label class="l">Grades<input class="in" name="grade" placeholder="5.9–5.10 or V2–V4"></label>
+  <div class="err" id="perr" style="grid-column:1/-1"></div>
+  <div class="acts" style="grid-column:1/-1"><button class="btn y" type="submit">Post</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+}
+function personForm(kind){
+  modal(`<h2>${kind==='invite'?'Invite a member':'Create your account'}</h2><form id="${kind==='invite'?'invf':'sf'}" style="display:grid;gap:10px" novalidate>
+  <label class="l">Name<input class="in" name="name"></label><label class="l">Email<input class="in" name="email" type="email"></label>
+  <label class="l">Home gym<select class="in" name="crag"><option>Castle Rock</option><option>Denver</option></select></label>
+  <p class="sm mut" style="margin:0">${kind==='invite'?'They get an email link to set their password.':'You can start chatting right away. One account works for every Übergrippen app.'}</p>
+  <div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">${kind==='invite'?'Send invite':'Join now'}</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);
+}
+const find=id=>M.find(m=>m.id===+id);
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-close]');if(!t)return;
+  if(t.matches('.scrim')&&e.target!==t)return;
+  const d=t.dataset,u=me();
+  if('close' in d){close();return}
+  if(d.as){S.me=d.as;S.view='chat';render();return}
+  if(d.view){S.view=d.view;render();return}
+  if(d.ch){S.ch=d.ch;render();return}
+  if(d.like){const m=find(d.like);m.likes=m.likes||[];m.likes=m.likes.includes(u.id)?m.likes.filter(x=>x!==u.id):[...m.likes,u.id];render();return}
+  if(d.delm){M=M.filter(m=>m.id!==+d.delm);render();return}
+  if(d.go){const g=find(d.go).pf;g.going=g.going.includes(u.id)?g.going.filter(x=>x!==u.id):[...g.going,u.id];render();return}
+  if(d.ok){U(d.ok).status='active';render();toast(U(d.ok).name+' approved');return}
+  if(d.no){const n=U(d.no).name;USERS.splice(USERS.findIndex(x=>x.id===d.no),1);render();toast(n+' denied');return}
+  if(d.role){const x=U(d.role);x.role=x.role==='admin'?'member':'admin';render();return}
+  if(d.rm){const x=U(d.rm);modal(`<h2>Remove ${esc(x.name)}?</h2><p style="margin:0">They'll lose access to Crag Chat. Their old messages stay.</p><div class="acts"><button class="btn x" data-rmok="${x.id}">Remove</button><button class="btn" data-close>Cancel</button></div>`);return}
+  if(d.rmok){USERS.splice(USERS.findIndex(x=>x.id===d.rmok),1);close();render();toast('Member removed');return}
+  switch(d.act){
+    case'out':S.me=null;render();break;
+    case'signup':personForm('signup');break;
+    case'invite':personForm('invite');break;
+    case'import':modal(`<h2>Import from GroupMe</h2><p style="margin:0">In the full version you upload your GroupMe member export. Everyone in it gets an invite email to set a password and join.</p><div><button class="btn" data-close>Got it</button></div>`);break;
+    case'pf':pfForm();break;
+    case'undraft':S.draft=null;render();break;
+    case'skip':{offset+=DAY;const n=M.filter(m=>m.media&&!m.media.gone&&now()-m.t>TTL).length;render();toast(n?`Nightly cleanup deleted ${n} photo${n===1?'':'s'}/video${n===1?'':'s'}`:'A day passed. Nothing old enough to delete yet.');break}
+    case'now':offset=0;render();break;
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='vs'){S.me=e.target.value;S.view='chat';render()}
+  if(e.target.id==='file'){const f=e.target.files[0];if(!f)return;const type=f.type.startsWith('video')?'video':'photo';S.draft={type,name:f.name,src:URL.createObjectURL(f)};render();$('#txt').focus()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&!e.shiftKey&&e.target.id==='txt'){e.preventDefault();$('#cf').requestSubmit()}});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim();
+  if(f.id==='lf'){const v=$('#lid').value.trim().toLowerCase(),x=USERS.find(u=>u.email===v);if(!x){$('#lerr').textContent='No account with that email. Try a sample account below.';return}S.me=x.id;render();return}
+  if(f.id==='cf'){const t=$('#txt').value.trim();if(!t&&!S.draft)return;M.push({id:nid++,ch:S.ch,uid:S.me,t:now(),text:t,media:S.draft?{type:S.draft.type,src:S.draft.src}:null});S.draft=null;render();$('#txt').focus();return}
+  if(f.id==='pff'){if(!g('when')){$('#perr').textContent='Add when you want to climb.';return}M.push({id:nid++,ch:'pf',uid:S.me,t:now(),pf:{when:g('when'),where:g('where'),style:g('style'),grade:g('grade')||'Any',going:[]}});close();render();return}
+  if(f.id==='sf'||f.id==='invf'){if(!g('name')||!g('email')){$('#ferr').textContent='Name and email are required.';return}
+    const x={id:'u'+(nid++),name:g('name'),email:g('email').toLowerCase(),crag:g('crag'),role:'member',status:'active',via:'Signed up',c:COLORS[nid%COLORS.length]};USERS.push(x);close();
+    if(f.id==='sf'){S.me=x.id}render();toast(f.id==='invf'?'Invite sent to '+x.email:'Welcome to Crag Chat, '+x.name.split(' ')[0]);}
+});
+render();
+}
+</script>
+</body>
+</html>

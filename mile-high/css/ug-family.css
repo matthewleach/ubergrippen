@@ -1,0 +1,58 @@
+/* ======================================================================
+   Übergrippen family theme for Mile High (the climber app).
+   Same look as the other UG apps: stone page, white cards, ink text,
+   Inter body text, white top bar with a stripe in Mile High's own colour
+   (orange), dark tab bar. The big dark panels (climb counter, mountain,
+   Hall of Fame banner, live board) stay dark, like League's grade card.
+   Front desk and admin screens keep their own dark look.
+   ====================================================================== */
+#climber {
+  --ink: #231f20; --ink2: #3b3f48; --muted: #5b6166; --muted2: #7a8086;
+  --card: #ffffff; --card2: rgba(35,31,32,.06); --line: #e4e2dd;
+  --orange2: #c75f13;                 /* deeper orange: readable on white */
+  --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #f2f1ee; color: var(--ink);
+}
+#climber::before { display: none; }
+@media (min-width: 760px) { #climber { border-color: var(--line); box-shadow: none; } }
+body:has(#climber:not(.hidden)) { background: #f2f1ee; }
+
+/* Top bar: white, full width, orange stripe */
+#climber .topbar { background: #fff; border-bottom: 4px solid #db6f1f; margin-bottom: 12px; position: sticky; top: 0; }
+#climber .logo .t1 { color: #c75f13; }
+#climber .switcher { background: #f2f1ee; }
+#climber .demo-pill { color: #8a6410; background: rgba(236,170,32,.14); }
+@media (max-width: 430px) { #climber .demo-pill { display: none; } }   /* room for the ‹ Apps button */
+
+/* Dark panels keep their dark colours so their light text stays readable */
+#climber .hero, #climber .mountain-wrap, #climber .nextach, #climber .hof-hero, #climber .wl-hero, #climber .wl-copy,
+#climber .wl-live, #climber .lb-strip, #climber .hof-banner, #climber .fcard, #climber .together, #climber .celeb {
+  --ink: #f5f2ec; --ink2: #d6dfe1; --muted: #a9cbd3; --muted2: #7fa3ad; --orange2: #f5a05a;
+  --card: rgba(255,255,255,.055); --card2: rgba(255,255,255,.09); --line: rgba(255,255,255,.1);
+  color: var(--ink);
+}
+#climber .rankcard { background: #e3eef1; border-color: #c7dde3; }
+
+/* Cards, buttons, inputs, toggles on white */
+#climber .card, #climber .badge, #climber .lb-row, #climber .wl-step, #climber .chip { box-shadow: none; }
+#climber .btn { border-color: rgba(35,31,32,.14); }
+#climber .btn.danger { color: #b3261e; }
+#climber .inp { background: #fff; border-color: rgba(35,31,32,.22); }
+#climber select.inp option { background: #fff; color: #231f20; }
+#climber .seg2, #climber .wl-ladder { background: #e9e7e2; }
+#climber .note, #climber .wl-prize { color: var(--ink); }
+#climber .wl-sub, #climber .gold { color: #8a6410; }
+
+/* Bottom tab bar: dark like every UG app */
+#climber .bnav { background: #231f20; border-top: 0; box-shadow: 0 -6px 18px rgba(0,0,0,.18); }
+#climber .bnav button { color: #c9c5bd; }
+#climber .bnav button.on { color: #f5a05a; }
+
+/* Pop-up sheets and toasts */
+body:has(#climber:not(.hidden)) .sheet {
+  --ink: #231f20; --ink2: #3b3f48; --muted: #5b6166; --card: #f2f1ee; --card2: rgba(35,31,32,.06); --line: #e4e2dd; --orange2: #c75f13;
+  background: #fff; color: #231f20;
+}
+body:has(#climber:not(.hidden)) .sheet .grab { background: rgba(35,31,32,.2); }
+body:has(#climber:not(.hidden)) .sheet .inp { background: #fff; border-color: rgba(35,31,32,.22); }
+body:has(#climber:not(.hidden)) .toast { background: #231f20; color: #fff; }

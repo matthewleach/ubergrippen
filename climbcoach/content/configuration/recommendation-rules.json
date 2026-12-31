@@ -1,0 +1,166 @@
+{
+  "_note": "Coaching heuristics, not validated predictions. Edit freely; the app reads this file at start-up.",
+  "version": 2,
+  "weeklyPlans": {
+    "_note": "Default split of weekly activity days. climbingMax applies to beginners, returning climbers and anyone who asked for a slower pace.",
+    "1": {
+      "climbing": 1,
+      "complementary": 0
+    },
+    "2": {
+      "climbing": 2,
+      "complementary": 0
+    },
+    "3": {
+      "climbing": 2,
+      "complementary": 1
+    },
+    "4": {
+      "climbing": 2,
+      "climbingExperienced": 3,
+      "complementary": 2
+    },
+    "5": {
+      "climbing": 2,
+      "climbingExperienced": 3,
+      "complementary": 3
+    }
+  },
+  "cautiousProfiles": {
+    "_note": "Any of these keeps demanding climbing at 2 days or fewer. Progressive answers can switch it on too (see questions.json effects).",
+    "stages": [
+      "new",
+      "starting",
+      "returning"
+    ]
+  },
+  "techniqueTargetMax": 1,
+  "weekMetDefinition": "SHOW UP = activity days reach the weekly goal. LEARN = the week's lesson is complete. PRACTICE = the week's technique was practiced in at least `practiceSessions` logged sessions, or its challenge was completed. Rest weeks are never counted as missed.",
+  "illustrativeTargets": {
+    "_note": "Possible 90-day working targets for climbers participating regularly. Not guaranteed outcomes.",
+    "rope": {
+      "new": "Establish a baseline and complete beginner climbs",
+      "5.5": "5.6–5.7",
+      "5.6": "5.7–5.8",
+      "5.7": "5.8–5.9",
+      "5.8": "5.9–5.10-",
+      "5.9": "5.10- to 5.10",
+      "5.10-": "More consistency, progressing toward 5.10",
+      "5.10": "More consistency, progressing toward 5.10+",
+      "5.10+": "More consistency and efficiency",
+      "higher": "More consistency, efficiency and individual progression"
+    },
+    "boulder": {
+      "new": "Establish a baseline and complete beginner problems",
+      "VB": "Consistency at V0",
+      "V0": "More consistency, progressing toward V1",
+      "V1": "More consistency, progressing toward V2",
+      "V2": "More consistency, progressing toward V3",
+      "V3": "More consistency, progressing toward V4",
+      "higher": "Individual progression"
+    }
+  },
+  "sessionTemplates": {
+    "30": [
+      [
+        "10",
+        "Progressive warm-up on your easiest climbs"
+      ],
+      [
+        "10",
+        "Practice this week's technique"
+      ],
+      [
+        "10",
+        "Comfortable climbing with rests, then easy movement"
+      ]
+    ],
+    "60": [
+      [
+        "15",
+        "Progressive warm-up and easy climbing"
+      ],
+      [
+        "15",
+        "Practice this week's technique"
+      ],
+      [
+        "25",
+        "Comfortable to moderately challenging climbing, with rests"
+      ],
+      [
+        "5",
+        "Easy movement and reflection"
+      ]
+    ],
+    "90": [
+      [
+        "15",
+        "Warm-up"
+      ],
+      [
+        "20",
+        "Technique practice"
+      ],
+      [
+        "45",
+        "Focused climbing, with rests between climbs"
+      ],
+      [
+        "10",
+        "Easy movement and reflection"
+      ]
+    ]
+  },
+  "readiness": {
+    "energized": {
+      "mode": "normal"
+    },
+    "normal": {
+      "mode": "normal"
+    },
+    "tired": {
+      "mode": "light",
+      "message": "A lighter session today: stay on comfortable climbs, take longer rests, and stop while it still feels good."
+    },
+    "fatigued": {
+      "mode": "recovery",
+      "message": "Your body is asking for recovery. A rest day, a gentle walk, or easy stretching is a great choice today. Recovery is part of training."
+    },
+    "pain": {
+      "mode": "stop",
+      "message": "If you have sharp, worsening or persistent pain, skip any activity that aggravates it today and get guidance from a qualified health professional. This app can't assess injuries."
+    }
+  },
+  "adaptive": {
+    "missedWeeksBeforeSuggestingSmaller": 2,
+    "metWeeksBeforeCelebrating": 3
+  },
+  "experiencedStages": [
+    "experienced"
+  ],
+  "levelFromStage": {
+    "_note": "Default lesson variation for each journey stage. Climbers can switch at any time.",
+    "new": "getting-started",
+    "starting": "getting-started",
+    "returning": "developing",
+    "regular": "developing",
+    "experienced": "experienced"
+  },
+  "weeklyObjectives": {
+    "_note": "SHOW UP = activity days reach the weekly goal. LEARN = the week's lesson is complete. PRACTICE = the week's technique was practiced in at least `practiceSessions` logged sessions, or its challenge was completed. Rest weeks are never counted as missed.",
+    "practiceSessions": 1,
+    "restWeeksCountTowardCompletion": 2
+  },
+  "ropeFirst": {
+    "_note": "Rope climbing (auto belays and top rope) is the recommended starting point. Bouldering involves falls or drops to the mat, and harder problems load finger tendons heavily, which adapt slowly, especially for adults over 40. Applies to these stages and to anyone flagged cautious.",
+    "stages": [
+      "new",
+      "starting",
+      "returning"
+    ],
+    "planNote": "We recommend doing most of your climbing on ropes for now. If you boulder, keep to the easiest problems and climb down instead of jumping.",
+    "sessionNote": "Do most of today's climbing on the ropes or auto belays. If you boulder, keep to the easiest problems (VB–V1) and climb down instead of jumping off.",
+    "logNote": "Keep bouldering easy for now: climb down rather than jump, and stop if your fingers or elbows feel strained."
+  }
+}

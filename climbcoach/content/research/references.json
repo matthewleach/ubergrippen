@@ -1,0 +1,30 @@
+{
+  "_note": "Starting research library from the project specification. 'verified' stays false until a staff member has checked the citation details and the link. Lessons cite these by id; they are background reading, and lesson text is original coaching writing, not a summary of findings.",
+  "types": {
+    "peer-reviewed": "Peer-reviewed climbing research",
+    "general-exercise": "General exercise research",
+    "sports-medicine": "Sports medicine guidance",
+    "coaching": "Professional coaching recommendations",
+    "practical": "Practical exercises based on coaching experience"
+  },
+  "references": [
+    { "id": "climbing-coordination", "title": "Coordination in Climbing: Effect of Skill, Practice and Constraints Manipulation (systematic review)", "url": "https://pubmed.ncbi.nlm.nih.gov/26604101/", "type": "peer-reviewed", "topic": "Coordination and technique", "verified": false },
+    { "id": "performance-determinants", "title": "Sport Climbing Performance Determinants and Functional Testing Methods (systematic review)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11904605/", "type": "peer-reviewed", "topic": "Climbing performance", "verified": false },
+    { "id": "ability-physiology", "title": "The Relationship Between Climbing Ability and Physiological Responses to Rock Climbing", "url": "https://pubmed.ncbi.nlm.nih.gov/24587742/", "type": "peer-reviewed", "topic": "Movement efficiency", "verified": false },
+    { "id": "overuse-injuries", "title": "Risk Factors and Injury Prevention Strategies for Overuse Injuries in Adult Climbers (systematic review)", "url": "https://pubmed.ncbi.nlm.nih.gov/38162697/", "type": "peer-reviewed", "topic": "Overuse injuries", "verified": false },
+    { "id": "older-climbers", "title": "Evaluation of Rock Climbing Related Injuries in Older Athletes", "url": "https://pubmed.ncbi.nlm.nih.gov/31668938/", "type": "peer-reviewed", "topic": "Older climbers", "verified": false },
+    { "id": "training-meta", "title": "Effects of Climbing- and Resistance-Training on Climbing-Specific Performance (systematic review and meta-analysis)", "url": "https://pubmed.ncbi.nlm.nih.gov/36636194/", "type": "peer-reviewed", "topic": "Strength training", "verified": false },
+    { "id": "muscle-strength", "title": "Muscle Strength in Sport Climbing (systematic review and meta-analysis)", "url": "https://pubmed.ncbi.nlm.nih.gov/39320025/", "type": "peer-reviewed", "topic": "Grip and forearm strength", "verified": false },
+    { "id": "forearm-recovery", "title": "Active Recovery of the Finger Flexors Enhances Intermittent Handgrip Performance in Rock Climbers", "url": "https://pubmed.ncbi.nlm.nih.gov/27491378/", "type": "peer-reviewed", "topic": "Forearm recovery", "verified": false },
+    { "id": "lattice-beginner", "title": "Lattice Training: The Beginner Climber's Training Guide", "url": "https://www.latticetraining.com/blog/the-beginners-guide", "type": "coaching", "topic": "Beginner training", "verified": false },
+    { "id": "bmc-indoor-videos", "title": "British Mountaineering Council: Indoor Climbing Videos", "url": "https://www.thebmc.co.uk/en/indoor-climbing-videos", "type": "coaching", "topic": "Technique videos", "verified": false },
+    { "id": "bmc-footwork", "title": "British Mountaineering Council: Footwork Techniques", "url": "https://www.thebmc.co.uk/en/footwork-techniques-when-climbing-video", "type": "coaching", "topic": "Footwork", "verified": false },
+    { "id": "bmc-route-reading", "title": "British Mountaineering Council: Get to Grips With Route Reading", "url": "https://www.thebmc.co.uk/en/get-to-grips-with-route-reading", "type": "coaching", "topic": "Route reading", "verified": false },
+    { "id": "uiaa-training", "title": "UIAA: Training and Medical Support for Rock Climbers", "url": "https://www.theuiaa.org/training-and-medical-support-for-rock-climbers/", "type": "sports-medicine", "topic": "Complementary strength training", "verified": false },
+    { "id": "injury-epidemiology", "title": "Rock Climbing Injuries: Epidemiology and Injury Patterns (PMC5484453)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5484453/", "type": "peer-reviewed", "topic": "Injury sites", "verified": false },
+    { "id": "tendon-adaptation", "title": "Tendon and Pulley Adaptation in Climbers (PMC11576708)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11576708/", "type": "peer-reviewed", "topic": "Tendon adaptation", "verified": false },
+    { "id": "low-intensity-hangs", "title": "Low-Intensity vs. Maximal Hangs for Finger Strength (Sports Medicine – Open, 2024)", "url": "https://sportsmedicine-open.springeropen.com/articles/10.1186/s40798-024-00793-7", "type": "peer-reviewed", "topic": "Finger training", "verified": false },
+    { "id": "bouldering-falls", "title": "Bouldering Falls and Injuries (Frontiers in Sports and Active Living, 2025)", "url": "https://doi.org/10.3389/fspor.2025.1609133", "type": "peer-reviewed", "topic": "Bouldering falls", "verified": false },
+    { "id": "aging-climber", "title": "The Climbing Doctor: Training for the Aging Climber", "url": "https://theclimbingdoctor.com/training-for-the-aging-climber/", "type": "sports-medicine", "topic": "Climbing after 40", "verified": false }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "_note": "FOCUS recommendation rules (file name kept from LET'S CLIMB). Each combination has a 'goal' shown as Your Goal Today. Combinations are authored in /content/combinations and reference drills in /content/drills. Priority: readiness, then preferences and goals, familiar techniques, techniques worth reinforcing, compatible combinations, variety, and current lesson last. Spaced reinforcement here is a general learning principle, not a validated schedule.",
+  "version": 1,
+  "defaultMinutes": 60,
+  "durations": [
+    30,
+    60,
+    90
+  ],
+  "maxTechniques": {
+    "_note": "Flexible maximum number of featured techniques per practice level, not a target.",
+    "getting-started": 1,
+    "developing": 2,
+    "experienced": 3
+  },
+  "lessonPracticeSections": {
+    "_note": "Lesson sections with these headings are practice, not education. LEARN hides them; FOCUS shows them as 'Practice ideas from the lesson' (the level-variation heading matching the climber's level is shown as 'At your level').",
+    "show": [
+      "How to practice",
+      "Drill:*"
+    ],
+    "levelVariations": true,
+    "hideOnly": [
+      "Tip of the week",
+      "This week's challenge",
+      "Reflect"
+    ]
+  },
+  "reinforceAfterDays": 14,
+  "recentWindow": 4,
+  "weights": {
+    "goal": 2.5,
+    "favorite": 2,
+    "familiarRequired": 4,
+    "reinforce": 2,
+    "compatible": 1,
+    "recentPenalty": 3,
+    "currentLesson": 0.5,
+    "unfamiliarPenalty": 1.5,
+    "recentLesson": 4,
+    "singleVariety": 1.5
+  },
+  "focusOptions": [
+    {
+      "value": "footwork",
+      "label": "Footwork"
+    },
+    {
+      "value": "balance",
+      "label": "Balance"
+    },
+    {
+      "value": "body-position",
+      "label": "Body positioning"
+    },
+    {
+      "value": "grip",
+      "label": "Grip efficiency"
+    },
+    {
+      "value": "breathing",
+      "label": "Breathing"
+    },
+    {
+      "value": "resting",
+      "label": "Resting"
+    },
+    {
+      "value": "endurance",
+      "label": "Endurance"
+    },
+    {
+      "value": "confidence",
+      "label": "Confidence"
+    },
+    {
+      "value": "problem-solving",
+      "label": "Problem solving"
+    },
+    {
+      "value": "fun",
+      "label": "Just have fun"
+    }
+  ],
+  "warmup": {
+    "new": "Walk around, circle your arms and wrists, then try a few easy moves on big holds low on the wall and step back down. For many people even one full route is a real workout, so climb one easy auto-belay route only if you feel comfortable, and rest as long as you like.",
+    "regular": "Walk around, circle your arms and wrists, then climb one to three of the easiest rope climbs, getting gradually more fluent."
+  },
+  "sessionTemplates": {
+    "30": [
+      [
+        "warmup",
+        10
+      ],
+      [
+        "focus",
+        15
+      ],
+      [
+        "reflect",
+        5
+      ]
+    ],
+    "60": [
+      [
+        "warmup",
+        15
+      ],
+      [
+        "focus",
+        15
+      ],
+      [
+        "explore",
+        25
+      ],
+      [
+        "reflect",
+        5
+      ]
+    ],
+    "90": [
+      [
+        "warmup",
+        15
+      ],
+      [
+        "focus",
+        20
+      ],
+      [
+        "explore",
+        45
+      ],
+      [
+        "reflect",
+        10
+      ]
+    ]
+  },
+  "stepText": {
+    "warmup": "Warm up",
+    "focus": "Today's focus",
+    "explore": "Comfortable climbing and experimenting",
+    "reflect": "Easy movement and reflection"
+  },
+  "lessonReading": {
+    "_note": "Library articles shown at the end of a lesson under 'Go deeper' (there is no separate library page). A lesson's own front-matter 'related' list is used first; these fill in until lessons list their own. Use article:<id>, drill:<id> or warmup:progressive-warm-up.",
+    "climb-with-your-feet": [
+      "warmup:progressive-warm-up"
+    ],
+    "read-before-you-climb": [
+      "article:climbing-words"
+    ],
+    "understand-your-grip": [
+      "article:terrain-guide",
+      "article:climbing-words"
+    ],
+    "pace-yourself": [
+      "article:gentle-strength"
+    ],
+    "climb-for-life": [
+      "article:recovery-basics",
+      "article:gentle-strength"
+    ],
+    "look-how-far-youve-come": [
+      "article:terrain-guide"
+    ]
+  }
+}

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Übergrippen Apps</title>
+<link rel="icon" href="https://ugclimbing.com/wp-content/uploads/2025/06/UG-Favicon.png">
+<link rel="apple-touch-icon" href="setting/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2f3f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1718" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="UG Apps">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: the gym's front door for every app — friendly, fast, phone-first
+   IDEA: a member card + a wall of app tiles you arrange like your own chalk bag
+   PICTURE: the tile grid itself, each app in its own colour with a live status line
+   COLOUR and TYPE: granite band, chalk ground, UG orange accent (matches UG Route Setting); Archivo + Inter
+   LAYOUT: header, granite band with greeting + gym switch, tile grid, add-apps drawer; Accounts, Apps, Profile tabs */
+:root{color-scheme:light dark;--bg:light-dark(#f2f3f4,#1a1718);--card:light-dark(#fff,#262223);--ink:light-dark(#231f20,#f1efe9);--mut:light-dark(#62666b,#a3a7ac);--line:light-dark(#dfe1e3,#3a3536);--soft:light-dark(#eceef0,#2f2a2b);--acc:#dc6f20;--accs:light-dark(#fdeee2,#3d2615);--ok:#1f9d6b;--oks:light-dark(#e3f6ee,#173328);--band:#231f20;--hbg:light-dark(#fff,#231f20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{background:var(--hbg);box-shadow:0 1px 0 var(--line);padding:10px max(4vw,14px);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:40px;height:40px;flex:none}
+.logo{height:38px;width:auto;display:block;max-width:220px;object-fit:contain}.logo.d{display:none}.fb{display:none;align-items:center;gap:12px}.nologo .logo{display:none!important}.nologo .fb{display:flex}.brand .fb{border-left:0;padding-left:0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo.l{display:none}:root:not([data-theme=light]) .logo.d{display:block}}
+:root[data-theme=dark] .logo.l{display:none}:root[data-theme=dark] .logo.d{display:block}
+@media(max-width:600px){.logo{height:30px}}
+.brand b{font:800 20px Archivo,sans-serif}.brand span{padding-left:12px;border-left:2px solid var(--acc);font:600 18px Archivo,sans-serif}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 14px Archivo,sans-serif;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.xl{width:96px;height:96px;font-size:32px}
+.in{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;font-size:16px;width:100%}
+.demo-sel{width:auto;min-height:38px;font-size:14px;padding:6px 8px}
+nav{display:flex;gap:2px;overflow-x:auto;background:var(--band);border-top:4px solid var(--acc);padding:0 max(4vw,14px)}
+nav button{flex:none;border:0;background:none;color:#c3c6ca;padding:11px 14px;border-bottom:3px solid transparent;font-weight:500}
+nav button.on{color:#fff;border-color:var(--acc)}
+.hero{background:var(--band);color:#f1efe9;padding:18px max(4vw,14px) 22px}
+.hero h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;text-wrap:balance}
+.hero p{margin:6px 0 0;color:#c3c6ca}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid #4a4546;border-radius:12px;padding:3px;flex-wrap:wrap;margin-top:14px}
+.seg button{border:0;background:none;color:#c3c6ca;padding:8px 14px;border-radius:9px;min-height:40px;font-weight:600}.seg button.on{background:var(--acc);color:#fff}
+main{padding:18px max(4vw,14px) 60px;max-width:1240px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.bar h2{font-size:20px;font-weight:800}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;min-height:44px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.d{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.s{min-height:36px;padding:6px 10px;font-size:14px}.btn.x{color:#c23b3b}.btn.on{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+label.btn input{display:none}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.tile .open{border:0;background:none;text-align:left;padding:16px;display:grid;gap:10px;flex:1}
+.ic{width:56px;height:56px;border-radius:14px;background:var(--c);color:var(--ci,#fff);display:grid;place-items:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);flex:none}
+.ic svg{width:30px;height:30px}
+.tile h3{font-size:18px;font-weight:800}.tile .d{color:var(--mut);font-size:14px}
+.st{font-size:14px;border-left:3px solid var(--c);padding-left:8px}
+.role{justify-self:start;align-self:end;line-height:1.3;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}
+.ed{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:var(--soft)}.ed .btn{flex:1}
+.tiles.editing .tile{border-style:dashed;border-color:var(--acc)}.tiles.editing .tile:hover{transform:none}
+.drawer{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.drawer h2{font-size:18px;font-weight:800}
+.add{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.add:first-of-type{border-top:0}
+.add .ic,.perm .ic{width:44px;height:44px;border-radius:12px}.add .ic svg,.perm .ic svg{width:24px;height:24px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin-top:18px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--band)}
+.lcard{background:var(--card);border-radius:18px;padding:24px;width:min(440px,100%);display:grid;gap:14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.lcard h1{font-size:26px;font-weight:800}
+label.l{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.err{color:#c23b3b;font-size:14px;min-height:1em}
+.demo{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:8px 10px;text-align:left;min-height:48px;width:100%}
+.demo small{display:block;color:var(--mut)}
+.link{border:0;background:none;color:var(--acc);font-weight:600;padding:0;text-decoration:underline}
+.list{display:grid;gap:8px}
+.urow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left;width:100%}
+.urow:hover{border-color:var(--mut)}.urow.ro{cursor:default}.urow.ro:hover{border-color:var(--line)}
+.aonly{display:inline-block;vertical-align:middle;font:600 11px Inter,sans-serif;padding:2px 7px;border-radius:999px;background:var(--band);color:#fff;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.chip{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);border-left:4px solid var(--c)}
+.type{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;color:#fff;background:var(--t);margin-left:6px;vertical-align:2px;white-space:nowrap}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:9}
+.modal{background:var(--card);border-radius:18px;padding:20px;width:min(540px,100%);max-height:90vh;overflow:auto;display:grid;gap:12px}
+.modal h2{font-size:22px;font-weight:800}
+.form{display:grid;gap:10px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.perm{display:grid;grid-template-columns:auto minmax(0,1fr) 170px;gap:10px;align-items:center}
+.lhd{font:600 13px Inter,sans-serif;color:var(--mut);margin:8px 0 0}
+.acts{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:10px}
+.card h2{font-size:18px;font-weight:800}
+.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;font-size:15px}.kv dt{color:var(--mut)}.kv dd{margin:0}
+.checks{display:flex;gap:14px;flex-wrap:wrap}.checks label{display:flex;gap:6px;align-items:center;min-height:36px}
+.checks input,.cb{width:22px;height:22px;accent-color:var(--acc)}
+.swatch{display:flex;gap:8px;flex-wrap:wrap}.swatch label{position:relative}.swatch input{position:absolute;opacity:0}.swatch span{display:block;width:36px;height:36px;border-radius:10px;background:var(--c);border:3px solid transparent}.swatch input:checked+span{border-color:var(--ink)}.swatch input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.full{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.fbar{display:flex;gap:12px;align-items:center;padding:8px max(3vw,12px);background:var(--band);color:#fff;flex-wrap:wrap}.fbar .btn{color:var(--ink)}.fbar b{font:800 17px Archivo,sans-serif}.fbar .mut{color:#c3c6ca}
+.full iframe{border:0;width:100%;height:100%}
+.itabs{display:flex;gap:6px;flex-wrap:wrap}.itabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;min-height:38px;font-weight:600;font-size:14px}.itabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.isteps{margin:0;padding-left:22px;display:grid;gap:6px}.isteps li{padding-left:4px}.ikey{display:inline-block;border:1px solid var(--line);background:var(--soft);border-radius:6px;padding:0 6px;font-weight:600;font-size:14px}
+.installed{background:var(--oks);color:var(--ok);border-radius:10px;padding:10px 12px;font-weight:600}
+.sheetwrap{place-items:end center;padding:0}.sheet{background:var(--card);width:min(560px,100%);border-radius:22px 22px 0 0;padding:14px 20px calc(20px + env(safe-area-inset-bottom));display:grid;gap:12px;max-height:92vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);justify-self:center}.sheet h2{font-size:24px;font-weight:800}
+.ibox{border:1px solid var(--line);background:var(--soft);border-radius:16px;padding:12px 16px;display:grid;gap:6px}.ibox h3{font-size:16px;font-weight:800}
+.got{width:100%;border:2px solid var(--acc)}
+.bell{position:relative;border:1px solid var(--line);background:var(--card);border-radius:50%;width:40px;height:40px;display:grid;place-items:center;color:var(--ink);flex:none}.bell svg{width:20px;height:20px}
+.bdg{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e5342b;color:#fff;font:700 12px/20px Inter,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--card)}
+.icw{position:relative;justify-self:start;display:inline-block}
+.scrim.clear{background:transparent;place-items:start end;padding:62px max(3vw,12px) 12px}
+.npanel{background:var(--card);border:1px solid var(--line);border-radius:16px;width:min(400px,100%);max-height:75vh;overflow:auto;padding:12px;box-shadow:0 16px 40px rgba(0,0,0,.22);display:grid;gap:4px}
+.nhd{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 6px}.nhd h2{font-size:18px;font-weight:800}
+.note{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;text-align:left;border:0;background:none;border-radius:12px;padding:8px;width:100%;position:relative}
+.note:hover{background:var(--soft)}.note .ic{width:40px;height:40px;border-radius:11px}.note .ic svg{width:22px;height:22px}
+.note>span:last-child{display:grid;gap:1px}.nap{font-size:12px;color:var(--mut);font-weight:600}.nb{font-size:14px}.nt{font-size:12px;color:var(--mut)}
+.note.new{background:var(--accs)}.note.new::after{content:'';position:absolute;right:10px;top:12px;width:9px;height:9px;border-radius:50%;background:#e5342b}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--band);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+@media(max-width:600px){.brand span{font-size:16px}.perm{grid-template-columns:auto minmax(0,1fr)}.perm select,.perm .r{grid-column:1/-1}.kv{grid-template-columns:1fr}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.tile .open{padding:12px}.tile .d{display:none}.tile .ic{width:46px;height:46px}.tile .ic svg{width:24px;height:24px}.tile h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+
+.logo{height:38px;width:auto;display:block}.logo.d{display:none}
+@media(prefers-color-scheme:dark){.logo.l{display:none}.logo.d{display:block}}
+@media(max-width:600px){.logo{height:30px}}
+.loading{min-height:100vh;display:grid;place-items:center;color:var(--mut)}
+.role.warn{background:var(--accs);color:var(--acc)}
+.tile .open[disabled]{cursor:default}
+
+/* ---------- Sign-in screens: phone first ---------- */
+.lhero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--ink);text-align:center;padding:calc(env(safe-area-inset-top) + 28px) 24px 26px}
+.lhero img{height:54px;width:auto;max-width:78vw;object-fit:contain}
+.lhero p{margin:0;color:var(--mut);font-size:15px}.lhero p b{color:var(--ink);font-weight:600}
+.lhero .lh-d{display:none}
+@media(prefers-color-scheme:dark){.lhero .lh-l{display:none}.lhero .lh-d{display:block}}
+.login{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;padding:0;background:var(--bg)}
+.login .lhero{flex:1 1 auto}
+.login .lcard{width:100%;border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));gap:16px;box-shadow:0 -6px 24px rgba(0,0,0,.08)}
+.login:has(.lhero) .lcard>.brand{display:none}
+.login .lcard h1{font-size:24px;line-height:1.15;text-wrap:balance}
+.login .err:empty{display:none}
+/* Demo: home list widens for tablets (2 columns) and laptops (3 columns) */
+.homeacts{display:grid;gap:16px}
+.hometop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.homeh{font-size:16px;margin:6px 0 -4px;color:var(--mut)}
+.applink.ed::after{content:none}.applink.ed small{display:none}
+@media(max-width:480px){.applink.ed{gap:8px;padding:10px}.hbtns{gap:4px}.hbtns .btn{min-width:38px;padding-left:8px;padding-right:8px}.applink.ed .ic{width:40px;height:40px}}
+.login.home .applinks.editing{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr))}.hbtns{display:flex;gap:6px}.hbtns .btn{min-width:44px}
+.login.home .seg{justify-self:start;margin:0;background:var(--soft);border-color:var(--line)}.login.home .seg button{color:var(--mut)}.login.home .seg button.on{color:#fff}
+@media(min-width:700px){.login.home{padding:0 24px 40px}.login.home .lhero{flex:0 0 auto;padding-top:44px}
+.login.home .lcard{width:min(960px,100%);max-width:none;margin:0 auto;border-radius:26px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.login.home .lcard h1{font-size:28px}.login.home .applinks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.login.home .homeacts{grid-template-columns:repeat(3,max-content);justify-content:start}.login.home .homeacts .btn{min-width:220px}}
+@media(min-width:1100px){.login.home .lcard{width:min(1180px,100%)}.login.home .applinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.login .l{font-size:14px;font-weight:600;color:var(--ink);gap:6px}
+.login .in{min-height:52px;border-radius:12px;padding:12px 14px;font-size:17px;background:var(--soft);border-color:transparent}
+.login .in:focus{background:var(--card);border-color:var(--acc);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.login .btn{min-height:54px;border-radius:14px;font-size:17px}
+.login .lcard>p.sm.mut{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.4}
+.login .lcard>p.sm:last-child{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:0}
+.login .link{text-decoration:none;font-size:15px;padding:8px 2px}
+.pw{position:relative;display:block}.pw .in{padding-right:64px}
+.pwshow{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--acc);font-weight:600;font-size:14px;padding:8px 10px;min-height:40px}
+@media(min-width:700px){
+.login{align-items:center;justify-content:center;padding:28px 20px;gap:4px}
+.login .lhero{flex:none;padding-top:0}
+.login .lcard{width:min(440px,100%);border-radius:20px;padding:28px;box-shadow:0 12px 36px rgba(0,0,0,.10)}
+}
+
+/* ---------- New account: pick your apps ---------- */
+.step{margin:0;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--acc)}
+.picks{display:grid;gap:10px}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:2px solid var(--line);border-radius:16px;cursor:pointer;background:var(--card);-webkit-tap-highlight-color:transparent}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick b{display:block;font-size:16px}.pick small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:2px}
+.pick .tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:15px;font-weight:800}
+.pick:has(input:checked){border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}
+.pick:has(input:checked) .tick{background:var(--acc);border-color:var(--acc)}
+.pick:has(input:checked) .tick::after{content:"✓"}
+.pick:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.picks h3{margin:6px 2px 0;font-size:13px;color:var(--mut);font-family:Inter,sans-serif;font-weight:600}
+
+/* ---------- Admin preview: everyone else gets direct app links ---------- */
+.applinks{display:grid;gap:10px}
+.applink{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.applink b{display:block;font-size:16px}.applink small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.applink::after{content:"›";font-size:26px;color:var(--mut);line-height:1}
+.applink:active{background:var(--soft)}
+.soon{display:inline-block;vertical-align:middle;font:700 11px Inter,sans-serif;padding:2px 8px;border-radius:999px;background:#fde7c8;color:#7a4300;white-space:nowrap}
+.soonwrap{margin-top:22px}.soonwrap h2{font-size:18px;margin:0 0 4px}
+.tile.cs .open{filter:grayscale(1);opacity:.55;cursor:default}
+.tile.cs.adm .open{cursor:pointer}
+.applink.cs{filter:grayscale(1);opacity:.55;pointer-events:none}.applink.cs::after{content:none}
+</style>
+<link rel="stylesheet" href="assets/ug-shell.css">
+<script src="assets/ug-shell.js" data-app="dash" defer></script>
+</head>
+<body>
+<div id="app"><div class="loading">Loading…</div></div>
+<div id="layer"></div>
+<script src="assets/demo/seed.js"></script><script src="assets/demo/mock-supabase.js"></script><script src="assets/demo/demo-bar.js" defer></script>
+<script src="config.js"></script>
+<script>
+{
+const CFG=window.UGAPPS_CONFIG||{};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+if(!window.supabase||!CFG.supabaseUrl){
+  $('#app').innerHTML='<div class="login"><div class="lcard"><h1>Almost there</h1><p style="margin:0">The Supabase keys aren\'t set yet. Add SUPABASE_URL and SUPABASE_ANON_KEY in Netlify (Site configuration, Environment variables), then redeploy.</p></div></div>';
+  throw new Error('UG Apps: config.js has no Supabase keys');
+}
+// Every app on ubergrippen.netlify.app uses this same project and address, so this one sign-in works in all of them.
+const sb=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+const LOCS=['Castle Rock','Denver'];
+const TYPES=['Admin','Manager','Setter','Staff','Parent','Member'];
+const MGR_TYPES=['Staff','Member','Parent'];
+const TC={Admin:'#231f20',Manager:'#dc6f20',Setter:'#c23b3b',Staff:'#2f6fd6',Parent:'#1f8a70',Member:'#62666b'};
+const TD={Admin:'Runs everything: all accounts, all apps, and which apps are on the dashboard.',Manager:'Adds and removes staff. Can\'t edit Admin or Manager accounts or change which apps are on the dashboard.',Setter:'Route setter. Can\'t see or edit other accounts.',Staff:'Front desk and coaches. Can\'t see or edit other accounts.',Parent:'Signs kids up for comps and camps. Can only edit their own profile.',Member:'Climber. Can only edit their own profile.'};
+const DEFPINS={Member:['setting','crag-chat'],Parent:['juggerknot-cr','juggerknot-den','camp','setting','crag-chat']};
+const BUILTIN=['juggerknot-cr','juggerknot-den','setting','camp','crag-chat'];
+const I={
+trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+hold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c0-5 4-10 9-10 3 0 5 2 5 5 0 6-6 9-10 9-2.5 0-4-1.5-4-4z"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>',
+tent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M12 4 4 20M12 4l8 16M12 12l-3 8M12 12l3 8"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/></svg>',
+coach:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-9 4 5 3-4 5 8z"/><path d="M16 12V4l4 1.5-4 1.5"/></svg>',
+team:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.8-4.7 5.5-4.7s4.8 1.7 5.5 4.7"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.4c2.6-.3 4.4 1.2 4.9 4.1"/></svg>',peak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6.5-11 3.5 6 2.5-4L21 20z"/><path d="M8 11.5l1.5 1.5 1.5-1.5"/></svg>',tasks:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"/><path d="M11 6h9M11 12h9M11 18h9"/></svg>',bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
+grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'};
+const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>';
+const LHERO=`<div class="lhero"><img class="lh-l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="lh-d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"><p><b>My Apps</b> · one login for every crag app</p></div>`;
+const BRAND=`<div class="brand"><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"><span>My Apps</span></div>`;
+
+try{if(/type=signup/.test(location.hash+location.search))localStorage.setItem('ug_onboard','1')}catch(e){}
+const S={session:null,me:null,apps:[],pins:null,notes:[],roles:{},view:'dash',loc:null,edit:false,people:[],q:'',accLoc:'All',accType:'All',recovery:false,busy:false};
+let channel=null,installEvt=null;
+const UA=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+
+function toast(t){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
+function modal(h){$('#layer').innerHTML=`<div class="scrim" data-close><div class="modal" role="dialog" aria-modal="true">${h}</div></div>`;const f=$('#layer input:not([type=radio]):not([type=checkbox]),#layer select');f&&f.focus()}
+const close=()=>{$('#layer').innerHTML=''};
+const fail=(e,what)=>{console.error(what,e);toast((what?what+': ':'')+(e?.message||'Something went wrong'))};
+const ini=n=>esc(String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase());
+const av=(u,cls='')=>`<div class="av ${cls}" title="${esc(u.name)}">${u.photo_url?`<img src="${esc(u.photo_url)}" alt="">`:ini(u.name)}</div>`;
+const typeTag=t=>`<span class="type" style="--t:${TC[t]||'#62666b'}">${esc(t)}</span>`;
+const icon=a=>`<div class="ic" style="--c:${esc(a.color)};--ci:${a.id==='crag-chat'?'#231f20':'#fff'}">${I[a.icon]||I.grid}</div>`;
+const title=(a,short)=>esc(a.name)+(!short&&a.locations.length===1&&(a.name==='Juggerknot'||a.name==='Campgrippen')?` <span class="mut" style="font-weight:600">· ${esc(a.locations[0])}</span>`:'')+(a.hidden?' <span class="aonly">Admins only</span>':'')+(a.coming_soon?' <span class="soon">Coming soon</span>':'');
+const isAdmin=()=>S.me?.type==='Admin',isMgr=()=>S.me?.type==='Manager';
+const curLoc=()=>S.loc||S.me?.home_gym||'Castle Rock';
+// Coming soon apps can't be opened or added yet, except by Admins (who test them)
+const visible=()=>S.apps.filter(a=>isAdmin()||(!a.hidden&&!a.coming_soon));
+const soonApps=L=>S.apps.filter(a=>a.coming_soon&&!a.hidden&&a.locations.includes(L));
+const pinIds=()=>(S.pins||DEFPINS[S.me?.type]||BUILTIN).filter(id=>visible().some(a=>a.id===id));
+const A=id=>S.apps.find(a=>a.id===id);
+const unread=app=>S.notes.filter(n=>!n.read_at&&(!app||n.app_id===app)).length;
+const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`};
+const appUrl=a=>(a.id==='camp'||a.id==='camp-den')?(S.roles[a.id]==='Parent'?a.url:a.url+'#admin'):a.url||'#';
+function setBadge(){try{const n=unread();if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
+
+// ---------- Sign-in ----------
+sb.auth.onAuthStateChange((ev,session)=>{
+  if(ev==='PASSWORD_RECOVERY'){S.recovery=true;S.session=session;render();return}
+  const was=S.session?.user?.id;S.session=session;
+  if(session&&session.user.id!==was)load();
+  if(!session){if(channel){sb.removeChannel(channel);channel=null}S.me=null;render()}
+});
+(async()=>{const {data}=await sb.auth.getSession();S.session=data.session;if(S.session)load();else render()})();
+
+async function load(){
+  const uid=S.session.user.id;
+  let p=null;
+  for(let i=0;i<4&&!p;i++){const r=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();if(r.error)return fail(r.error,'Loading your profile');p=r.data;if(!p)await new Promise(r=>setTimeout(r,700))}
+  if(!p){S.me=null;render();return}
+  S.me=p;
+  const [apps,pins,notes]=await Promise.all([
+    sb.from('apps').select('*').order('sort'),
+    sb.from('dashboard_pins').select('app_ids').eq('user_id',uid).maybeSingle(),
+    sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60)]);
+  if(apps.error)return fail(apps.error,'Loading apps');
+  S.apps=apps.data;S.pins=pins.data?pins.data.app_ids:null;S.notes=notes.data||[];
+  try{S.onboard=S.pins===null&&localStorage.getItem('ug_onboard')==='1'}catch(e){S.onboard=false}
+  render();
+  loadRoles();
+  if(!channel){channel=sb.channel('ug-bell').on('postgres_changes',{event:'INSERT',schema:'public',table:'notifications',filter:`user_id=eq.${uid}`},({new:n})=>{S.notes.unshift(n);render()}).subscribe()}
+}
+// Each app keeps its own roles. Ask each one what this person is there.
+async function loadRoles(){
+  const uid=S.session.user.id,R={};
+  const SET={admin:'Admin',head:'Head Setter',setter:'Setter',staff:'Staff',member:'Member',guest:'Guest'};
+  const tries=[
+    ['setting',sb.schema('setting').from('profiles').select('role,disabled').eq('id',uid).maybeSingle().then(r=>r.error?null:r.data?(r.data.disabled?'Turned off':SET[r.data.role]||r.data.role):'Member')],
+    ['juggerknot-cr',sb.schema('juggerknot_cr').rpc('is_admin').then(r=>r.error?null:r.data?'Admin':'Family')],
+    ['juggerknot-den',sb.schema('juggerknot_den').rpc('is_admin').then(r=>r.error?null:r.data?'Admin':'Family')],
+    ['camp',sb.schema('camp').rpc('camp_my_role').then(r=>r.error?null:r.data==='admin'?'Admin':r.data==='staff'?'Staff':'Parent')],
+    ['camp-den',sb.schema('camp_den').rpc('camp_my_role').then(r=>r.error?null:r.data==='admin'?'Admin':r.data==='staff'?'Staff':'Parent')],
+    ['crag-chat',sb.rpc('app_role',{p_app:'crag-chat'}).then(r=>r.error?null:r.data)]];
+  const res=await Promise.allSettled(tries.map(t=>t[1]));
+  res.forEach((r,i)=>{R[tries[i][0]]=r.status==='fulfilled'?r.value:null});
+  S.roles=R;render();
+}
+const roleOf=a=>S.roles[a.id]||(BUILTIN.includes(a.id)?'':(isAdmin()?'Admin':['Manager','Setter','Staff'].includes(S.me.type)?'Staff':'Member'));
+
+// ---------- Views ----------
+function render(){
+  if(S.recovery)return $('#app').innerHTML=pwScreen('Choose a new password','Type a new password for your Übergrippen account.');
+  if(!S.session)return $('#app').innerHTML=loginView();
+  if(!S.me)return $('#app').innerHTML=`<div class="login">${LHERO}<div class="lcard">${BRAND}<h1>Setting up your account…</h1><p class="sm mut" style="margin:0">If this doesn't go away, sign out and back in.</p><button class="btn" data-act="out">Sign out</button></div></div>`;
+  if(S.me.must_change_password)return $('#app').innerHTML=pwScreen('Choose your own password',`Hi ${esc(S.me.name.split(' ')[0])}, you signed in with a temporary password. Pick a new one to keep using the apps.`);
+  try{isAdmin()?localStorage.setItem('ug_dash_ok','1'):localStorage.removeItem('ug_dash_ok')}catch(e){}
+  if(!S.manage)return $('#app').innerHTML=previewView();
+  if(S.onboard)return $('#app').innerHTML=onboardView();
+  if(S.view==='acc'&&!(isAdmin()||isMgr())||S.view==='apps'&&!isAdmin())S.view='dash';
+  const tab=(v,l)=>`<button data-view="${v}" class="${S.view===v?'on':''}">${l}</button>`,u=S.me,n=unread();
+  $('#app').innerHTML=`<header>${BRAND}<div class="who"><button class="bell" data-act="bell" aria-label="Notifications${n?', '+n+' unread':''}">${BELL}${n?`<span class="bdg">${n>9?'9+':n}</span>`:''}</button>${av(u)}</div></header>
+  <nav>${tab('dash','Dashboard')}${isAdmin()||isMgr()?tab('acc',isAdmin()?'Accounts':'Staff'):''}${isAdmin()?tab('apps','Apps'):''}${tab('prof','Profile')}</nav>
+  ${S.view==='acc'?accView():S.view==='apps'?appsView():S.view==='prof'?profView():dashView()}`;
+  setBadge();
+}
+const pwFields=()=>`<label class="l">New password (8+ characters)<input class="in" name="pw1" type="password" autocomplete="new-password"></label><label class="l">Type it again<input class="in" name="pw2" type="password" autocomplete="new-password"></label>`;
+const pwScreen=(h,p)=>`<div class="login">${LHERO}<form class="lcard" id="cpf" data-forced="1" novalidate>${BRAND}<h1>${h}</h1><p class="sm" style="margin:0">${p}</p>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn" type="button" data-act="out">Sign out</button></form></div>`;
+function loginView(){
+  return `<div class="login">${LHERO}<form class="lcard" id="lf" novalidate>${BRAND}<h1>Sign in once, use every crag app</h1>
+  <label class="l">Email<input class="in" name="email" type="email" autocomplete="username" required></label>
+  <label class="l">Password<span class="pw"><input class="in" name="password" type="password" autocomplete="current-password" required><button type="button" class="pwshow" aria-label="Show password">Show</button></span></label>
+  <p class="sm mut" style="margin:0">Juggerknot families: your password is your phone number (10 digits) unless you've changed it.</p>
+  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in</button>
+  <p class="sm" style="margin:0"><button type="button" class="link" data-act="signup">Create an account</button> · <button type="button" class="link" data-act="forgot">Forgot password?</button></p></form></div>`;
+}
+const seg=(attr,cur,opts,lab=o=>o)=>`<div class="seg" role="group">${opts.map(o=>`<button data-${attr}="${o}" class="${o===cur?'on':''}" aria-pressed="${o===cur}">${lab(o)}</button>`).join('')}</div>`;
+// The app list below is now everyone's main dashboard; the tabbed screens open from its "Accounts, apps & profile" / "My profile" button.
+// Each person's own list, in their saved order (dashboard_pins). Before they save one: all their apps, home gym first.
+// Coming soon apps are never in it; they always sit at the bottom.
+function homeApps(){
+  const home=S.me.home_gym||'Castle Rock',v=visible().filter(a=>!a.coming_soon);
+  return S.pins?S.pins.map(A).filter(a=>a&&v.includes(a)):v.sort((a,b)=>(a.locations.length-b.locations.length)||(b.locations.includes(home)-a.locations.includes(home))||(a.sort-b.sort));
+}
+function previewView(){
+  const L=isAdmin()?curLoc():(S.me.home_gym||'Castle Rock'),here=a=>a.locations.includes(L),ed=S.edit;
+  const list=homeApps().filter(here),ids=new Set(homeApps().map(a=>a.id));
+  const add=visible().filter(a=>!a.coming_soon&&!ids.has(a.id)&&here(a)).sort((a,b)=>a.sort-b.sort);
+  const soon=S.apps.filter(a=>a.coming_soon&&(isAdmin()||!a.hidden)&&here(a)).sort((a,b)=>a.sort-b.sort);
+  const txt=a=>`${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span>`;
+  const row=(a,i)=>ed?`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hmv="${esc(a.id)}" data-dir="-1" aria-label="Move ${esc(a.name)} up"${i===0?' disabled':''}>↑</button><button class="btn s" data-hmv="${esc(a.id)}" data-dir="1" aria-label="Move ${esc(a.name)} down"${i===list.length-1?' disabled':''}>↓</button><button class="btn s" data-hrm="${esc(a.id)}">Hide</button></span></div>`
+    :`<a class="applink" href="${esc(appUrl(a))}">${txt(a)}</a>`;
+  return `<div class="login home">${LHERO}<div class="lcard"><h1>Hi ${esc((S.me.name||'').split(' ')[0]||'there')}, open your apps here</h1>
+  <p class="sm" style="margin:-6px 0 0">${ed?'Move apps up or down, hide the ones you don’t use, or add them back below.':'One login for every crag app. Tap an app to open it.'}</p>
+  ${isAdmin()?`<div class="hometop">${seg('loc',L,LOCS)}</div>`:''}
+  <div class="applinks${ed?' editing':''}">${list.map(row).join('')||'<p class="sm mut" style="margin:0">No apps here yet. Tap Edit my dashboard to add some.</p>'}</div>
+  ${ed&&add.length?`<h2 class="homeh">Not on your dashboard</h2><div class="applinks editing">${add.map(a=>`<div class="applink ed">${txt(a)}<span class="hbtns"><button class="btn s" data-hadd="${esc(a.id)}">Add</button></span></div>`).join('')}</div>`:''}
+  ${soon.length?`<h2 class="homeh">Coming soon</h2><div class="applinks">${soon.map(a=>`<span class="applink cs" aria-disabled="true">${txt(a)}</span>`).join('')}</div>`:''}
+  <div class="homeacts"><button class="btn s ${ed?'p':''}" data-act="edit">${ed?'Done':'Edit my dashboard'}</button><button class="btn s" data-act="manage">${isAdmin()||isMgr()?'Accounts, apps &amp; profile':'My profile'}</button>
+  <button class="btn" data-act="out">Sign out</button></div></div></div>`;
+}
+function onboardView(){
+  const home=S.me.home_gym||'Castle Rock',def=DEFPINS[S.me.type]||BUILTIN,apps=visible();
+  const card=a=>`<label class="pick"><input type="checkbox" name="app" value="${esc(a.id)}"${def.includes(a.id)&&a.locations.includes(home)?' checked':''}>${icon(a)}<span><b>${title(a)}</b><small>${esc(a.description||'')}${a.locations.length===1?'':' · both gyms'}</small></span><span class="tick" aria-hidden="true"></span></label>`;
+  const mine=apps.filter(a=>a.locations.includes(home)),other=apps.filter(a=>!a.locations.includes(home));
+  return `<div class="login">${LHERO}<form class="lcard" id="obf" novalidate><p class="step">Step 2 of 2</p><h1>Pick your apps</h1><p class="sm" style="margin:-6px 0 0">Choose what you want on your dashboard. You can add or remove apps any time.</p>
+  <div class="picks"><h3>${esc(home)}</h3>${mine.map(card).join('')}${other.length?`<h3>${esc(LOCS.find(l=>l!==home)||'Other gym')}</h3>${other.map(card).join('')}`:''}</div>
+  <button class="btn p" type="submit">Finish</button></form></div>`;
+}
+function dashView(){
+  const u=S.me,L=curLoc(),here=a=>a.locations.includes(L),all=pinIds(),p=all.filter(id=>here(A(id))),rest=visible().filter(a=>here(a)&&!all.includes(a.id));
+  const tiles=p.map((id,i)=>{const a=A(id),r=roleOf(a),c=unread(id);return `<div class="tile" style="--c:${esc(a.color)}">
+    <button class="open" data-open="${esc(id)}"${S.edit?' disabled':''}><span class="icw">${icon(a)}${c?`<span class="bdg">${c>9?'9+':c}</span>`:''}</span><div><h3>${title(a,true)}</h3><div class="d">${esc(a.description||'')}</div></div>${r?`<span class="role${r==='Turned off'?' warn':''}">${esc(r)}</span>`:''}</button>
+    ${S.edit?`<div class="ed"><button class="btn s" data-mv="${esc(id)}" data-dir="-1" aria-label="Move earlier"${i===0?' disabled':''}>←</button><button class="btn s" data-mv="${esc(id)}" data-dir="1" aria-label="Move later"${i===p.length-1?' disabled':''}>→</button><button class="btn s x" data-rm="${esc(id)}">Remove</button></div>`:''}</div>`}).join('');
+  return `<section class="hero"><h1>Hi ${esc(u.name.split(' ')[0])}, here are your ${esc(L)} apps</h1><p>${esc(u.type)} · home crag ${esc(u.home_gym)} · one login for all of them</p>${seg('loc',L,LOCS)}</section>
+  <main><div class="bar"><h2>${p.length} ${esc(L)} app${p.length===1?'':'s'}</h2><button class="btn ${S.edit?'p':''}" data-act="edit">${S.edit?'Done':'Add or remove apps'}</button></div>
+  ${p.length?`<div class="tiles${S.edit?' editing':''}">${tiles}</div>`:`<div class="empty">No ${esc(L)} apps on your dashboard yet.</div>`}
+  ${S.edit||!p.length?`<div class="drawer"><h2>Add ${esc(L)} apps</h2><p class="sm mut" style="margin:4px 0 6px">No approval needed. Add any app and you're in right away.</p>${rest.length?rest.map(a=>`<div class="add">${icon(a)}<div><b>${title(a,true)}</b><div class="sm mut">${esc(a.description||'')}</div></div><button class="btn s p" data-add="${esc(a.id)}">Add</button></div>`).join(''):`<p class="sm mut" style="margin:0">Every ${esc(L)} app is already on your dashboard.</p>`}</div>`:''}
+  ${soonApps(L).filter(a=>!p.includes(a.id)).length?`<div class="soonwrap"><h2>Coming soon</h2><p class="sm mut" style="margin:0 0 10px">Apps we're working on for ${esc(L)}.</p><div class="tiles">${soonApps(L).filter(a=>!p.includes(a.id)).map(a=>`<div class="tile cs${isAdmin()?' adm':''}" style="--c:${esc(a.color)}"><button class="open"${isAdmin()?` data-open="${esc(a.id)}"`:' disabled aria-disabled="true"'}><span class="icw">${icon(a)}</span><div><h3>${title(a,true)}</h3><div class="d">${esc(a.description||'')}</div></div></button></div>`).join('')}</div></div>`:''}
+  <p class="note">Tap a tile to open the app. You're already signed in there. The label on each tile is your role inside that app.</p></main>`;
+}
+function accView(){
+  const admin=isAdmin(),t=S.q.toLowerCase(),inLoc=u=>S.accLoc==='All'||u.home_gym===S.accLoc;
+  const list=S.people.filter(u=>inLoc(u)&&(S.accType==='All'||u.type===S.accType)&&(!t||[u.name,u.email,u.phone,u.type].join(' ').toLowerCase().includes(t)));
+  const cnt=l=>S.people.filter(u=>l==='All'||u.home_gym===l).length;
+  const canEdit=u=>admin?u.id!==S.me.id||true:MGR_TYPES.includes(u.type)&&u.id!==S.me.id;
+  return `<section class="hero"><h1>${admin?'Accounts':'Staff'}${S.accLoc==='All'?'':' · '+esc(S.accLoc)}</h1><p>${admin?'One account per person. Set their profile type, give temporary passwords, add and remove people.':'As a manager you can add staff, turn members into staff, give temporary passwords and remove staff.'}</p>${seg('accloc',S.accLoc,['All',...LOCS],l=>`${l} (${cnt(l)})`)}</section>
+  <main><div class="bar"><input class="in" id="q" type="search" placeholder="Search name, email or phone" value="${esc(S.q)}" style="flex:1 1 220px;width:auto">
+  <select class="in" id="tf" style="width:auto" aria-label="Profile type"><option value="All">All types</option>${TYPES.map(x=>`<option${x===S.accType?' selected':''}>${x}</option>`).join('')}</select>
+  <button class="btn p" data-act="new">${admin?'Add account':'Add staff'}</button></div>
+  <div class="list">${list.map(u=>{const ed=canEdit(u);return `<button class="urow${ed?'':' ro'}" ${ed?`data-user="${u.id}"`:'disabled'}>${av(u)}<div><b>${esc(u.name)}</b>${typeTag(u.type)}<div class="sm mut">${esc(u.home_gym)} · ${esc(u.email||'')}${u.phone?' · '+esc(u.phone):''}${u.must_change_password?' · <span style="color:var(--acc)">temporary password</span>':''}</div></div><span class="mut sm">${ed?'Edit':'View only'}</span></button>`}).join('')||'<div class="empty">No accounts match.</div>'}</div>
+  <div class="card" style="margin-top:18px"><h2>Profile types</h2>${TYPES.map(x=>`<div class="sm">${typeTag(x)} ${esc(TD[x])}</div>`).join('')}<p class="sm mut" style="margin:0">Roles inside each app (Route Setting setter, Juggerknot admin, Campgrippen staff) are still set inside that app.</p></div></main>`;
+}
+function appsView(){
+  return `<section class="hero"><h1>Apps on the dashboard</h1><p>Only Admins can add apps or change which gym they show at. An app set to <b>Admins only</b> is hidden from everyone else but stays on your dashboard. <b>Coming soon</b> shows a grayed-out tile everyone can see but not open yet (Admins can still open it to test).</p></section>
+  <main><div class="bar"><h2>${S.apps.filter(a=>!a.hidden).length} of ${S.apps.length} apps showing to everyone</h2><button class="btn p" data-act="newapp">Add an app</button></div>
+  <div class="list">${S.apps.map(a=>`<div class="urow ro" style="grid-template-columns:auto minmax(0,1fr)">${icon(a)}<div style="display:grid;gap:6px"><div><b>${title(a)}</b><div class="sm mut">${esc(a.description||'')} · ${esc(a.url||'no link')}</div></div>
+  <div class="checks">${LOCS.map(l=>`<label class="sm"><input type="checkbox" data-appl="${esc(a.id)}" value="${l}"${a.locations.includes(l)?' checked':''}> ${l}</label>`).join('')}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s ${a.hidden?'':'on'}" data-toggle="${esc(a.id)}" aria-pressed="${!a.hidden}">${a.hidden?'Admins only · show to everyone':'Everyone · make Admins only'}</button><button class="btn s ${a.coming_soon?'on':''}" data-soontoggle="${esc(a.id)}" aria-pressed="${!!a.coming_soon}">${a.coming_soon?'Coming soon · mark ready':'Ready · mark Coming soon'}</button><button class="btn s x" data-delapp="${esc(a.id)}">Delete app</button></div></div></div>`).join('')}</div></main>`;
+}
+function profView(){
+  const u=S.me,perm=('Notification' in window)?Notification.permission:'unsupported';
+  const access=visible().map(a=>`<div class="perm">${icon(a)}<b>${title(a)}</b><span class="sm r">${esc(roleOf(a)||'—')}</span></div>`).join('');
+  return `<section class="hero"><h1>${esc(u.name)}</h1><p>${esc(u.type)} · ${esc(u.home_gym)}</p></section>
+  <main style="display:grid;gap:14px;max-width:760px">
+  <div class="card"><h2>Profile picture</h2><div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${av(u,'xl')}<div style="display:grid;gap:8px"><p class="sm" style="margin:0">One photo for every Übergrippen app.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn p s">${u.photo_url?'Change photo':'Upload photo'}<input type="file" id="photo" accept="image/*"></label>${u.photo_url?'<button class="btn s" data-act="nophoto">Remove</button>':''}</div></div></div></div>
+  <div class="card"><h2>Your account</h2><form id="pf" class="two" style="display:grid;gap:10px" novalidate><label class="l">Name<input class="in" name="name" value="${esc(u.name)}" maxlength="80"></label><label class="l">Phone<input class="in" name="phone" type="tel" value="${esc(u.phone||'')}"></label>
+  <label class="l">Home crag<select class="in" name="home_gym">${LOCS.map(x=>`<option${x===u.home_gym?' selected':''}>${x}</option>`).join('')}</select></label><label class="l">Profile type<input class="in" value="${esc(u.type)}" disabled></label>
+  <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn p" type="submit">Save</button><span class="sm mut">Signed in as ${esc(u.email)}</span></div></form></div>
+  <div class="card"><h2>Change password</h2><form id="cpf" style="display:grid;gap:10px;max-width:420px" novalidate>${pwFields()}<div class="err" id="cperr"></div><div><button class="btn p" type="submit">Change password</button></div></form></div>
+  <div class="card"><h2>Notifications</h2><p class="sm" style="margin:0">Pick which apps can put notifications in your bell.</p>
+  ${pinIds().map(id=>A(id)).map(a=>{const on=!(u.notify_off||[]).includes(a.id);return `<div class="perm">${icon(a)}<b>${title(a)}</b><button class="btn s ${on?'on':''}" data-ntog="${esc(a.id)}" aria-pressed="${on}">${on?'On':'Off'}</button></div>`}).join('')}
+  <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
+  <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
+  <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap. It stays signed in.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
+  <div class="card"><h2>Your role in each app</h2>${access}</div>
+  <div class="acts"><button class="btn d" data-act="out">Sign out</button></div></main>`;
+}
+function notePanel(){
+  $('#layer').innerHTML=`<div class="scrim clear" data-close><div class="npanel" role="dialog" aria-label="Notifications"><div class="nhd"><h2>Notifications</h2>${unread()?'<button class="link" data-act="readall">Mark all read</button>':''}</div>
+  ${S.notes.length?S.notes.map(n=>{const a=A(n.app_id)||{name:'Übergrippen',color:'#62666b',icon:'grid',locations:[]};return `<button class="note${n.read_at?'':' new'}" data-note="${n.id}">${icon(a)}<span><span class="nap">${title(a)}</span><b>${esc(n.title)}</b><span class="nb">${esc(n.body||'')}</span><span class="nt">${ago(n.created_at)}</span></span></button>`}).join(''):'<p class="mut sm" style="margin:8px 4px">No notifications yet.</p>'}
+  <p class="sm mut" style="margin:8px 4px 2px">Choose which apps notify you in Profile.</p></div></div>`;
+}
+function installSheet(){
+  const box=(t,steps)=>`<div class="ibox"><h3>${t}</h3><ol class="isteps">${steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>`;
+  $('#layer').innerHTML=`<div class="scrim sheetwrap" data-close><div class="sheet" role="dialog" aria-modal="true" aria-label="Install UG Apps"><div class="grab"></div>
+  <h2>Install UG Apps</h2><p class="mut" style="margin:0">Add the app to your home screen for one-tap access to every crag app.</p>
+  ${installEvt?'<button class="btn p" data-act="install" style="width:100%">Install now</button>':''}
+  ${box('iPhone / iPad (Safari)',['Tap the <b>Share</b> button <span class="ikey">&#x2191;</span>','Choose <b>Add to Home Screen</b>','Tap <b>Add</b>'])}
+  ${box('Android (Chrome)',['Tap the <span class="ikey">&#8942;</span> menu','Choose <b>Install app</b> or <b>Add to Home screen</b>'])}
+  ${box('Computer (Chrome, Edge or Safari)',['Chrome / Edge: click the install icon at the right end of the address bar','Safari on Mac: <b>File</b> &rarr; <b>Add to Dock</b>'])}
+  <button class="btn got" data-close>Got it</button></div></div>`;
+}
+function userForm(u){
+  const admin=isAdmin(),isNew=!u;u=u||{name:'',email:'',phone:'',home_gym:S.accLoc==='All'?S.me.home_gym:S.accLoc,type:admin?'Member':'Staff'};
+  const types=admin?TYPES:MGR_TYPES,self=!isNew&&u.id===S.me.id;
+  const canRemove=!isNew&&!self&&(admin||u.type==='Staff');
+  modal(`<h2>${isNew?(admin?'Add account':'Add staff'):'Edit '+esc(u.name)}</h2><form class="form" id="uf" data-id="${isNew?'':u.id}" novalidate>
+  <label class="l">Name<input class="in" name="name" value="${esc(u.name)}" maxlength="80"></label>
+  <div class="two"><label class="l">Email<input class="in" name="email" type="email" value="${esc(u.email||'')}"${isNew?'':' disabled'}></label><label class="l">Phone<input class="in" name="phone" type="tel" value="${esc(u.phone||'')}"></label></div>
+  <div class="two"><label class="l">Home crag<select class="in" name="home_gym">${LOCS.map(c=>`<option${c===u.home_gym?' selected':''}>${c}</option>`).join('')}</select></label>
+  <label class="l">Profile type<select class="in" name="type"${self?' disabled':''}>${types.map(x=>`<option${x===u.type?' selected':''}>${x}</option>`).join('')}</select></label></div>
+  ${self?'':`<label class="l">${isNew?'Temporary password (8+ characters). They choose their own when they first sign in.':'Give a temporary password (optional, 8+ characters). They\'ll be asked to pick their own when they sign in.'}<input class="in" name="temp" type="text" autocomplete="off" placeholder="e.g. Climb-2026"></label>`}
+  <div class="err" id="uerr"></div>
+  <div class="acts"><div style="display:flex;gap:8px"><button class="btn p" type="submit">${isNew?'Add':'Save'}</button><button class="btn" type="button" data-close>Cancel</button></div>${canRemove?`<button class="btn x" type="button" data-del="${u.id}">Remove</button>`:''}</div></form>`);
+}
+async function loadPeople(){const {data,error}=await sb.from('profiles').select('*').order('name');if(error)return fail(error,'Loading accounts');S.people=data;render()}
+function resizePhoto(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const s=320,c=document.createElement('canvas');c.width=c.height=s;const k=Math.max(s/img.width,s/img.height),w=img.width*k,h=img.height*k;c.getContext('2d').drawImage(img,(s-w)/2,(s-h)/2,w,h);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res(b):rej(new Error('Could not read photo')),'image/jpeg',.85)};img.onerror=()=>rej(new Error("That file isn't a photo this browser can read"));img.src=URL.createObjectURL(file)})}
+async function savePins(p){S.pins=p;render();const {error}=await sb.from('dashboard_pins').upsert({user_id:S.me.id,app_ids:p,updated_at:new Date().toISOString()});if(error)fail(error,'Not saved')}
+async function patchApp(id,patch){const a=A(id);Object.assign(a,patch);render();const {error}=await sb.from('apps').update(patch).eq('id',id);if(error){fail(error,'Not saved');load()}}
+
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('button,[data-close]');if(!t)return;
+  if(t.matches('.scrim')&&e.target!==t)return;
+  const d=t.dataset;
+  if('close' in d){close();return}
+  if(d.view){if(d.view==='dash'){S.manage=false}S.view=d.view;S.edit=false;if(d.view==='acc')loadPeople();render();return}
+  if(d.loc){S.loc=d.loc;render();return}
+  if(d.accloc){S.accLoc=d.accloc;render();return}
+  if(d.open){const a=A(d.open),url=appUrl(a);if(/^https?:/.test(url))window.open(url,'_blank','noopener');else location.href=url;return}
+  if(d.hmv||d.hrm||d.hadd){const ids=homeApps().map(a=>a.id);
+    if(d.hadd)return savePins([...ids,d.hadd]);
+    if(d.hrm)return savePins(ids.filter(x=>x!==d.hrm));
+    const L=isAdmin()?curLoc():(S.me.home_gym||'Castle Rock'),vis=ids.filter(id=>A(id).locations.includes(L)),o=vis[vis.indexOf(d.hmv)+ +d.dir];
+    if(o){const i=ids.indexOf(d.hmv),j=ids.indexOf(o);[ids[i],ids[j]]=[ids[j],ids[i]];savePins(ids)}return}
+  if(d.add){savePins([...pinIds(),d.add]);toast(A(d.add).name+' added');return}
+  if(d.rm){savePins(pinIds().filter(x=>x!==d.rm));return}
+  if(d.mv){const p=pinIds(),L=curLoc(),vis=p.filter(id=>A(id).locations.includes(L)),k=vis.indexOf(d.mv),o=vis[k+ +d.dir];if(o){const i=p.indexOf(d.mv),j=p.indexOf(o);[p[i],p[j]]=[p[j],p[i]];savePins(p)}return}
+  if(d.note){const n=S.notes.find(x=>x.id===+d.note);close();if(!n.read_at){n.read_at=new Date().toISOString();await sb.from('notifications').update({read_at:n.read_at}).eq('id',n.id)}if(n.url)location.href=n.url;else render();return}
+  if(d.ntog){const off=new Set(S.me.notify_off||[]);off.has(d.ntog)?off.delete(d.ntog):off.add(d.ntog);S.me.notify_off=[...off];render();const {error}=await sb.from('profiles').update({notify_off:S.me.notify_off}).eq('id',S.me.id);if(error)fail(error,'Not saved');return}
+  if(d.user){userForm(S.people.find(x=>x.id===d.user));return}
+  if(d.del){const x=S.people.find(y=>y.id===d.del);modal(`<h2>Remove ${esc(x.name)}?</h2><p style="margin:0">They lose their Übergrippen profile, so the dashboard and Crag Chat stop working for them. To delete the login completely, an Admin uses Supabase → Authentication → Users.</p><div style="display:flex;gap:8px"><button class="btn x" data-delok="${x.id}">Remove</button><button class="btn" data-close>Cancel</button></div>`);return}
+  if(d.delok){close();const {error}=await sb.from('profiles').delete().eq('id',d.delok);if(error)return fail(error,'Not removed');toast('Removed');loadPeople();return}
+  if(d.toggle){const a=A(d.toggle);patchApp(a.id,{hidden:!a.hidden});return}
+  if(d.soontoggle){const a=A(d.soontoggle);patchApp(a.id,{coming_soon:!a.coming_soon});return}
+  if(d.delapp){const a=S.apps.find(x=>x.id===d.delapp)||{name:d.delapp};if(!confirm(`Delete ${a.name} from the dashboard?\n\nIt disappears for everyone, and its role settings here (who is Admin, Head Setter, etc. in this app) are removed. The app's own data (routes, scores, check-ins) is NOT deleted.${BUILTIN.includes(d.delapp)?'\n\nThis is one of the main apps. To bring it back, add it again under Add an app with the same address, then set its roles again.':''}`))return;const {error}=await sb.from('apps').delete().eq('id',d.delapp);if(error)return fail(error,'Not deleted');S.apps=S.apps.filter(a=>a.id!==d.delapp);render();return}
+  switch(d.act){
+    case'edit':S.edit=!S.edit;render();break;
+    case'bell':notePanel();break;
+    case'readall':{const ids=S.notes.filter(n=>!n.read_at).map(n=>n.id),now=new Date().toISOString();S.notes.forEach(n=>n.read_at=n.read_at||now);notePanel();render();if(ids.length)await sb.from('notifications').update({read_at:now}).in('id',ids);break}
+    case'allow':if('Notification' in window)Notification.requestPermission().then(()=>render());break;
+    case'isheet':installSheet();break;
+    case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;close()})}break;
+    case'new':userForm(null);break;
+    case'newapp':modal(`<h2>Add an app</h2><form class="form" id="af" novalidate><label class="l">App name<input class="in" name="name" placeholder="Crag Akademie"></label><label class="l">Short description<input class="in" name="d"></label><label class="l">Link (https://… or a folder like /crag-akademie/)<input class="in" name="url"></label><div><span class="sm mut">Show at</span><div class="checks">${LOCS.map(l=>`<label><input type="checkbox" name="locs" value="${l}" checked> ${l}</label>`).join('')}</div></div><div class="err" id="aerr"></div><div style="display:flex;gap:8px"><button class="btn p" type="submit">Add app</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'nophoto':{const {error}=await sb.from('profiles').update({photo_url:null}).eq('id',S.me.id);if(error)return fail(error);S.me.photo_url=null;render();break}
+    case'signup':modal(`<p class="step">Step 1 of 2</p><h2>Create your Übergrippen account</h2><form id="sf" class="form" novalidate><label class="l">Name<input class="in" name="name" maxlength="80"></label><div class="two"><label class="l">Email<input class="in" name="email" type="email" autocomplete="username"></label><label class="l">Phone<input class="in" name="phone" type="tel"></label></div><div class="two"><label class="l">Home crag<select class="in" name="home_gym"><option>Castle Rock</option><option>Denver</option></select></label><label class="l">I'm a<select class="in" name="type"><option>Member</option><option>Parent</option></select></label></div><label class="l">Password (8+ characters)<input class="in" name="password" type="password" autocomplete="new-password"></label><p class="sm mut" style="margin:0">One account for every crag app. Staff accounts are set up by a manager.</p><div class="err" id="serr"></div><div class="acts"><button class="btn p" type="submit">Create account</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'forgot':modal(`<h2>Reset your password</h2><form id="ff" class="form" novalidate><label class="l">Email<input class="in" name="email" type="email"></label><p class="sm mut" style="margin:0">No email? A gym manager can give you a temporary password.</p><div class="err" id="ferr"></div><div class="acts"><button class="btn p" type="submit">Send reset link</button><button class="btn" type="button" data-close>Cancel</button></div></form>`);break;
+    case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':'prof';if(S.view==='acc')loadPeople();render();break;
+    case'out':await sb.auth.signOut();S.recovery=false;S.manage=false;break;
+  }
+});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='tf'){S.accType=t.value;render()}
+  if(t.id==='photo'&&t.files[0]){try{const blob=await resizePhoto(t.files[0]),path=`${S.me.id}/avatar.jpg`;
+    const up=await sb.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg',upsert:true});if(up.error)throw up.error;
+    const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+    const {error}=await sb.from('profiles').update({photo_url:url}).eq('id',S.me.id);if(error)throw error;S.me.photo_url=url;render();toast('Photo updated in every app')}catch(err){fail(err,'Photo not saved')}}
+  if(t.dataset.appl){const a=A(t.dataset.appl),l=new Set(a.locations);t.checked?l.add(t.value):l.delete(t.value);if(!l.size){t.checked=true;return toast('An app needs at least one gym')}patchApp(a.id,{locations:LOCS.filter(x=>l.has(x))})}
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),err=(id,m)=>{const x=$('#'+id);if(x)x.textContent=m};
+  if(f.id==='lf'){const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}
+  if(f.id==='sf'){const pw=String(fd.get('password')||'');if(!g('name')||!g('email'))return err('serr','Name and email are required.');if(pw.length<8)return err('serr','Password needs 8 or more characters.');
+    try{localStorage.setItem('ug_onboard','1')}catch(e){}
+    const {data,error}=await sb.auth.signUp({email:g('email').toLowerCase(),password:pw,options:{data:{name:g('name'),display_name:g('name'),phone:g('phone'),home_gym:g('home_gym'),home_loc:g('home_gym')==='Denver'?'D':'C',type:g('type')},emailRedirectTo:new URL('./',location.href).href}});
+    if(error){try{localStorage.removeItem('ug_onboard')}catch(e){}return err('serr',error.message)}close();if(!data.session)toast('Check your email to confirm your account');return}
+  if(f.id==='obf'){const ids=fd.getAll('app').map(String);try{localStorage.removeItem('ug_onboard')}catch(e){}S.onboard=false;S.view='dash';S.edit=false;await savePins(ids);toast(ids.length?"You're all set!":'You can add apps any time from your dashboard');return}
+  if(f.id==='ff'){const {error}=await sb.auth.resetPasswordForEmail(g('email'),{redirectTo:new URL('./',location.href).href});if(error)return err('ferr',error.message);close();toast('If that email has an account, a reset link is on its way');return}
+  if(f.id==='cpf'){const a=String(fd.get('pw1')||''),b=String(fd.get('pw2')||'');if(a.length<8)return err('cperr','Password needs 8 or more characters.');if(a!==b)return err('cperr',"The two passwords don't match.");
+    const {error}=await sb.auth.updateUser({password:a});if(error)return err('cperr',error.message);
+    if(S.me?.must_change_password){await sb.from('profiles').update({must_change_password:false}).eq('id',S.me.id);S.me.must_change_password=false}
+    S.recovery=false;f.reset();toast('Password changed');if(!S.me&&S.session)load();else render();return}
+  if(f.id==='pf'){if(!g('name'))return toast('Name is required');const patch={name:g('name'),phone:g('phone')||null,home_gym:g('home_gym')};const {error}=await sb.from('profiles').update(patch).eq('id',S.me.id);if(error)return fail(error,'Not saved');Object.assign(S.me,patch);render();toast('Saved');return}
+  if(f.id==='uf'){if(!g('name'))return err('uerr','Name is required.');const temp=g('temp');if(temp&&temp.length<8)return err('uerr','Temporary password needs 8 or more characters.');
+    try{
+      if(!f.dataset.id){if(!temp)return err('uerr','Give them a temporary password.');
+        const r=await sb.rpc('ug_create_account',{p_email:g('email'),p_name:g('name'),p_phone:g('phone'),p_home_gym:g('home_gym'),p_type:g('type'),p_temp_password:temp});if(r.error)throw r.error;
+        close();toast(`Account added. Tell ${g('name').split(' ')[0]} the temporary password: ${temp}`);return loadPeople()}
+      const u=S.people.find(x=>x.id===f.dataset.id),patch={name:g('name'),phone:g('phone')||null,home_gym:g('home_gym')};if(fd.get('type'))patch.type=g('type');
+      const r=await sb.from('profiles').update(patch).eq('id',u.id);if(r.error)throw r.error;
+      if(temp){const t2=await sb.rpc('set_temp_password',{p_email:u.email,p_temp:temp});if(t2.error)throw t2.error}
+      close();toast(temp?`Saved. Tell ${u.name.split(' ')[0]} the temporary password: ${temp}`:'Saved');loadPeople();
+    }catch(x){err('uerr',x.message)}
+    return}
+  if(f.id==='af'){const locs=fd.getAll('locs'),name=g('name'),url=g('url');if(!name)return err('aerr','Give the app a name.');if(!locs.length)return err('aerr','Pick at least one gym.');if(url&&!/^(https:\/\/|\/)/.test(url))return err('aerr','Links start with https:// or /');
+    const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||('app-'+Date.now());
+    const {data,error}=await sb.from('apps').insert({id,name,description:g('d'),url:url||null,locations:locs,color:'#7a4cc2',icon:'grid',sort:100+S.apps.length}).select().single();
+    if(error)return err('aerr',error.message);S.apps.push(data);close();render();toast(name+' added')}
+});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.pwshow');if(!b)return;e.preventDefault();const i=b.previousElementSibling,show=i.type==='password';i.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-label',show?'Hide password':'Show password')});
+</script>
+</body>
+</html>

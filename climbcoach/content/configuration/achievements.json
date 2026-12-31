@@ -1,0 +1,695 @@
+{
+  "_note": "Achievement rules. 'rule.type' must be one the engine understands (see js/engine.js RULES). Climbing sessions are counted as separate climbing days, so two entries on one day count once.",
+  "version": 1,
+  "categories": {
+    "participation": "Participation",
+    "consistency": "Consistency",
+    "technique": "Technique",
+    "wellness": "Wellness",
+    "program": "Program"
+  },
+  "achievements": [
+    {
+      "id": "first-ascent",
+      "title": "First Ascent",
+      "description": "Log your first climbing session.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "bronze",
+      "rule": {
+        "type": "climbingDays",
+        "count": 1
+      },
+      "image": "assets/achievements/first-ascent.webp"
+    },
+    {
+      "id": "getting-started",
+      "title": "Getting Started",
+      "description": "Complete five climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "bronze",
+      "rule": {
+        "type": "climbingDays",
+        "count": 5
+      },
+      "image": "assets/achievements/getting-started.webp"
+    },
+    {
+      "id": "into-the-groove",
+      "title": "Into the Groove",
+      "description": "Complete ten climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "silver",
+      "rule": {
+        "type": "climbingDays",
+        "count": 10
+      },
+      "image": "assets/achievements/into-the-groove.webp"
+    },
+    {
+      "id": "quarter-century",
+      "title": "Quarter Century",
+      "description": "Complete 25 climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "silver",
+      "rule": {
+        "type": "climbingDays",
+        "count": 25
+      },
+      "image": "assets/achievements/quarter-century.webp"
+    },
+    {
+      "id": "fifty-strong",
+      "title": "Fifty Strong",
+      "description": "Complete 50 climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "gold",
+      "rule": {
+        "type": "climbingDays",
+        "count": 50
+      },
+      "image": "assets/achievements/fifty-strong.webp"
+    },
+    {
+      "id": "century-club",
+      "title": "Century Club",
+      "description": "Complete 100 climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "gold",
+      "rule": {
+        "type": "climbingDays",
+        "count": 100
+      },
+      "image": "assets/achievements/century-club.webp"
+    },
+    {
+      "id": "sessions-250",
+      "title": "Wall Regular",
+      "description": "Complete 250 climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "platinum",
+      "rule": {
+        "type": "climbingDays",
+        "count": 250
+      },
+      "image": "assets/achievements/sessions-250.webp"
+    },
+    {
+      "id": "sessions-500",
+      "title": "Lifer",
+      "description": "Complete 500 climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "platinum",
+      "rule": {
+        "type": "climbingDays",
+        "count": 500
+      },
+      "image": "assets/achievements/sessions-500.webp"
+    },
+    {
+      "id": "sessions-1000",
+      "title": "Thousand Club",
+      "description": "Complete 1,000 climbing sessions.",
+      "category": "participation",
+      "icon": "peak",
+      "tier": "platinum",
+      "rule": {
+        "type": "climbingDays",
+        "count": 1000
+      },
+      "image": "assets/achievements/sessions-1000.webp"
+    },
+    {
+      "id": "double-up",
+      "title": "Double Up",
+      "description": "Climb on two separate days in one week.",
+      "category": "consistency",
+      "icon": "calendar",
+      "tier": "bronze",
+      "rule": {
+        "type": "climbingDaysInWeek",
+        "count": 2
+      },
+      "image": "assets/achievements/double-up.webp"
+    },
+    {
+      "id": "triple-threat",
+      "title": "Triple Threat",
+      "description": "Climb on three separate days in one week.",
+      "category": "consistency",
+      "icon": "calendar",
+      "tier": "silver",
+      "rule": {
+        "type": "climbingDaysInWeek",
+        "count": 3
+      },
+      "image": "assets/achievements/triple-threat.webp"
+    },
+    {
+      "id": "fantastic-four",
+      "title": "Fantastic Four",
+      "description": "Climb on four separate days in one week.",
+      "category": "consistency",
+      "icon": "calendar",
+      "tier": "gold",
+      "rule": {
+        "type": "climbingDaysInWeek",
+        "count": 4
+      },
+      "hideProgress": true,
+      "image": "assets/achievements/fantastic-four.webp"
+    },
+    {
+      "id": "personal-best-week",
+      "title": "Showed Up",
+      "description": "Meet your weekly activity goal.",
+      "category": "consistency",
+      "icon": "check",
+      "tier": "bronze",
+      "rule": {
+        "type": "showUpWeeks",
+        "count": 1
+      },
+      "image": "assets/achievements/personal-best-week.webp"
+    },
+    {
+      "id": "habit-builder",
+      "title": "Habit Builder",
+      "description": "Show up for your weekly goal in four weeks.",
+      "category": "consistency",
+      "icon": "check",
+      "tier": "silver",
+      "rule": {
+        "type": "showUpWeeks",
+        "count": 4
+      },
+      "image": "assets/achievements/habit-builder.webp"
+    },
+    {
+      "id": "consistency-champion",
+      "title": "Consistency Champion",
+      "description": "Show up for your weekly goal in eight weeks.",
+      "category": "consistency",
+      "icon": "check",
+      "tier": "gold",
+      "rule": {
+        "type": "showUpWeeks",
+        "count": 8
+      },
+      "image": "assets/achievements/consistency-champion.webp"
+    },
+    {
+      "id": "season-of-climbing",
+      "title": "Season of Climbing",
+      "description": "Twelve successful weeks.",
+      "category": "consistency",
+      "icon": "check",
+      "tier": "gold",
+      "rule": {
+        "type": "showUpWeeks",
+        "count": 12
+      },
+      "image": "assets/achievements/season-of-climbing.webp"
+    },
+    {
+      "id": "half-year-habit",
+      "title": "Half-Year Habit",
+      "description": "Twenty-five successful weeks.",
+      "category": "consistency",
+      "icon": "check",
+      "tier": "platinum",
+      "rule": {
+        "type": "showUpWeeks",
+        "count": 25
+      },
+      "image": "assets/achievements/half-year-habit.webp"
+    },
+    {
+      "id": "climbing-for-life",
+      "title": "Climbing for Life",
+      "description": "Fifty successful weeks.",
+      "category": "consistency",
+      "icon": "check",
+      "tier": "platinum",
+      "rule": {
+        "type": "showUpWeeks",
+        "count": 50
+      },
+      "image": "assets/achievements/climbing-for-life.webp"
+    },
+    {
+      "id": "on-a-roll",
+      "title": "On a Roll",
+      "description": "Three successful weeks in a row (planned breaks don't count against you).",
+      "category": "consistency",
+      "icon": "calendar",
+      "tier": "bronze",
+      "rule": {
+        "type": "streakWeeks",
+        "count": 3
+      },
+      "image": "assets/achievements/on-a-roll.webp"
+    },
+    {
+      "id": "steady-rhythm",
+      "title": "Steady Rhythm",
+      "description": "Six successful weeks in a row (planned breaks don't count against you).",
+      "category": "consistency",
+      "icon": "calendar",
+      "tier": "silver",
+      "rule": {
+        "type": "streakWeeks",
+        "count": 6
+      },
+      "image": "assets/achievements/steady-rhythm.webp"
+    },
+    {
+      "id": "full-week",
+      "title": "Show Up and Learn",
+      "description": "Meet your activity goal and make learning progress in the same week.",
+      "category": "consistency",
+      "icon": "star",
+      "tier": "silver",
+      "rule": {
+        "type": "fullWeeks",
+        "count": 1
+      },
+      "image": "assets/achievements/full-week.webp"
+    },
+    {
+      "id": "silent-ninja",
+      "title": "Silent Ninja",
+      "description": "Complete the footwork challenge.",
+      "category": "technique",
+      "icon": "foot",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "silent-feet"
+      },
+      "image": "assets/achievements/silent-ninja.webp"
+    },
+    {
+      "id": "curious-climber",
+      "title": "Curious Climber",
+      "description": "Complete five lessons.",
+      "category": "technique",
+      "icon": "book",
+      "tier": "bronze",
+      "rule": {
+        "type": "lessonsCompleted",
+        "count": 5
+      },
+      "image": "assets/achievements/curious-climber.webp"
+    },
+    {
+      "id": "grip-smart",
+      "title": "Grip Smart",
+      "description": "Complete the grip efficiency challenge.",
+      "category": "technique",
+      "icon": "hand",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "relax-your-grip"
+      },
+      "image": "assets/achievements/grip-smart.webp"
+    },
+    {
+      "id": "finding-balance",
+      "title": "Finding Balance",
+      "description": "Complete the balance challenge.",
+      "category": "technique",
+      "icon": "balance",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "move-your-hips"
+      },
+      "image": "assets/achievements/finding-balance.webp"
+    },
+    {
+      "id": "just-breathe",
+      "title": "Just Breathe",
+      "description": "Complete the breathing challenge.",
+      "category": "technique",
+      "icon": "breath",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "remember-to-breathe"
+      },
+      "image": "assets/achievements/just-breathe.webp"
+    },
+    {
+      "id": "route-detective",
+      "title": "Route Detective",
+      "description": "Complete the route reading challenge.",
+      "category": "technique",
+      "icon": "eye",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "read-before-you-climb"
+      },
+      "image": "assets/achievements/route-detective.webp"
+    },
+    {
+      "id": "smooth-operator",
+      "title": "Smooth Operator",
+      "description": "Complete the movement efficiency challenge.",
+      "category": "technique",
+      "icon": "wave",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "find-your-flow"
+      },
+      "image": "assets/achievements/smooth-operator.webp"
+    },
+    {
+      "id": "problem-solver",
+      "title": "Problem Solver",
+      "description": "Complete a personal climbing project.",
+      "category": "technique",
+      "icon": "puzzle",
+      "tier": "silver",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "become-a-problem-solver"
+      },
+      "image": "assets/achievements/problem-solver.webp"
+    },
+    {
+      "id": "smart-climber",
+      "title": "Smart Climber",
+      "description": "Complete ten educational lessons.",
+      "category": "technique",
+      "icon": "book",
+      "tier": "silver",
+      "rule": {
+        "type": "lessonsCompleted",
+        "count": 10
+      },
+      "image": "assets/achievements/smart-climber.webp"
+    },
+    {
+      "id": "technique-taster",
+      "title": "Technique Taster",
+      "description": "Practice five different techniques.",
+      "category": "technique",
+      "icon": "compass",
+      "tier": "bronze",
+      "rule": {
+        "type": "techniquesPracticed",
+        "count": 5
+      },
+      "image": "assets/achievements/technique-taster.webp"
+    },
+    {
+      "id": "technique-explorer",
+      "title": "Technique Explorer",
+      "description": "Practice eight different techniques.",
+      "category": "technique",
+      "icon": "compass",
+      "tier": "silver",
+      "rule": {
+        "type": "techniquesPracticed",
+        "count": 8
+      },
+      "image": "assets/achievements/technique-explorer.webp"
+    },
+    {
+      "id": "technique-collector",
+      "title": "Technique Collector",
+      "description": "Practice ten different techniques.",
+      "category": "technique",
+      "icon": "compass",
+      "tier": "gold",
+      "rule": {
+        "type": "techniquesPracticed",
+        "count": 10
+      },
+      "image": "assets/achievements/technique-collector.webp"
+    },
+    {
+      "id": "well-practiced",
+      "title": "Well Practiced",
+      "description": "Log a technique you practiced in six different weeks.",
+      "category": "technique",
+      "icon": "compass",
+      "tier": "silver",
+      "rule": {
+        "type": "practiceWeeks",
+        "count": 6
+      },
+      "image": "assets/achievements/well-practiced.webp"
+    },
+    {
+      "id": "finding-flexibility",
+      "title": "Finding Flexibility",
+      "description": "Attend your first yoga or mobility session.",
+      "category": "wellness",
+      "icon": "lotus",
+      "tier": "bronze",
+      "rule": {
+        "type": "activityAny",
+        "types": [
+          "yoga",
+          "mobility"
+        ],
+        "count": 1
+      },
+      "image": "assets/achievements/finding-flexibility.webp"
+    },
+    {
+      "id": "mobility-5",
+      "title": "Mobility Regular",
+      "description": "5 yoga or mobility sessions.",
+      "category": "wellness",
+      "icon": "lotus",
+      "tier": "bronze",
+      "rule": {
+        "type": "activityAny",
+        "types": [
+          "yoga",
+          "mobility"
+        ],
+        "count": 5
+      },
+      "image": "assets/achievements/mobility-5.webp"
+    },
+    {
+      "id": "mobility-10",
+      "title": "Flexible Habit",
+      "description": "10 yoga or mobility sessions.",
+      "category": "wellness",
+      "icon": "lotus",
+      "tier": "silver",
+      "rule": {
+        "type": "activityAny",
+        "types": [
+          "yoga",
+          "mobility"
+        ],
+        "count": 10
+      },
+      "image": "assets/achievements/mobility-10.webp"
+    },
+    {
+      "id": "mobility-25",
+      "title": "Mobility Devotee",
+      "description": "25 yoga or mobility sessions.",
+      "category": "wellness",
+      "icon": "lotus",
+      "tier": "gold",
+      "rule": {
+        "type": "activityAny",
+        "types": [
+          "yoga",
+          "mobility"
+        ],
+        "count": 25
+      },
+      "image": "assets/achievements/mobility-25.webp"
+    },
+    {
+      "id": "mobility-50",
+      "title": "Moving Well for Life",
+      "description": "50 yoga or mobility sessions.",
+      "category": "wellness",
+      "icon": "lotus",
+      "tier": "platinum",
+      "rule": {
+        "type": "activityAny",
+        "types": [
+          "yoga",
+          "mobility"
+        ],
+        "count": 50
+      },
+      "image": "assets/achievements/mobility-50.webp"
+    },
+    {
+      "id": "balanced-routine",
+      "title": "Balanced Routine",
+      "description": "Meet your climbing and complementary activity goals in the same week.",
+      "category": "wellness",
+      "icon": "balance",
+      "tier": "silver",
+      "rule": {
+        "type": "balancedWeek"
+      },
+      "image": "assets/achievements/balanced-routine.webp"
+    },
+    {
+      "id": "recovery-matters",
+      "title": "Recovery Matters",
+      "description": "Complete the recovery challenge.",
+      "category": "wellness",
+      "icon": "moon",
+      "tier": "bronze",
+      "rule": {
+        "type": "challenge",
+        "lessonId": "climb-for-life"
+      },
+      "image": "assets/achievements/recovery-matters.webp"
+    },
+    {
+      "id": "back-on-the-wall",
+      "title": "Back on the Wall",
+      "description": "Return to climbing after three or more weeks away.",
+      "category": "wellness",
+      "icon": "return",
+      "tier": "bronze",
+      "rule": {
+        "type": "returnAfterGap",
+        "days": 21
+      },
+      "image": "assets/achievements/back-on-the-wall.webp"
+    },
+    {
+      "id": "well-rounded",
+      "title": "Well-Rounded Climber",
+      "description": "Log climbing, a fitness workout and a mobility or yoga session.",
+      "category": "wellness",
+      "icon": "circle",
+      "tier": "silver",
+      "rule": {
+        "type": "activityGroups",
+        "groups": [
+          [
+            "rope",
+            "boulder"
+          ],
+          [
+            "strength",
+            "cardio"
+          ],
+          [
+            "yoga",
+            "mobility"
+          ]
+        ]
+      },
+      "image": "assets/achievements/well-rounded.webp"
+    },
+    {
+      "id": "good-recovery",
+      "title": "Rest Is Training",
+      "description": "Take a planned rest week when your body needs it.",
+      "category": "wellness",
+      "icon": "moon",
+      "tier": "bronze",
+      "rule": {
+        "type": "restWeek"
+      },
+      "image": "assets/achievements/good-recovery.webp"
+    },
+    {
+      "id": "base-camp",
+      "title": "Base Camp",
+      "description": "Start your 90-day journey.",
+      "category": "program",
+      "icon": "flag",
+      "tier": "bronze",
+      "rule": {
+        "type": "journeyStarted"
+      },
+      "image": "assets/achievements/base-camp.webp"
+    },
+    {
+      "id": "first-month",
+      "title": "First Month",
+      "description": "Reach Day 30 of your journey.",
+      "category": "program",
+      "icon": "flag",
+      "tier": "bronze",
+      "rule": {
+        "type": "programDay",
+        "day": 30
+      },
+      "image": "assets/achievements/first-month.webp"
+    },
+    {
+      "id": "halfway-there",
+      "title": "Halfway There",
+      "description": "Reach Day 45 of your journey.",
+      "category": "program",
+      "icon": "flag",
+      "tier": "silver",
+      "rule": {
+        "type": "programDay",
+        "day": 45
+      },
+      "image": "assets/achievements/halfway-there.webp"
+    },
+    {
+      "id": "two-months-strong",
+      "title": "Two Months Strong",
+      "description": "Reach Day 60 of your journey.",
+      "category": "program",
+      "icon": "flag",
+      "tier": "silver",
+      "rule": {
+        "type": "programDay",
+        "day": 60
+      },
+      "image": "assets/achievements/two-months-strong.webp"
+    },
+    {
+      "id": "ninety-day-climber",
+      "title": "90-Day Climber",
+      "description": "Complete your 90-day journey objectives.",
+      "category": "program",
+      "icon": "medal",
+      "tier": "gold",
+      "rule": {
+        "type": "programComplete"
+      },
+      "image": "assets/achievements/ninety-day-climber.webp"
+    },
+    
+    {
+      "id": "getting-to-know-you",
+      "title": "Getting to Know You",
+      "description": "Answer three questions that help personalize your journey.",
+      "category": "program",
+      "icon": "user",
+      "tier": "bronze",
+      "rule": {
+        "type": "questionsAnswered",
+        "count": 3
+      },
+      "image": "assets/achievements/getting-to-know-you.webp"
+    }
+  ],
+  "_imageNote": "Optional per-achievement artwork: 'image' points to a square transparent medallion (assets/achievements/<id>.webp, 256 px). Achievements without one fall back to the tier medal and icon. Locked and 'new' looks are added by the app."
+}

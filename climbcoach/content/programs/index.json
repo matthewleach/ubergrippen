@@ -1,0 +1,17 @@
+{
+  "_note": "Levels in order. The first is the 90-day program (Beginner). The others are follow-on journeys ordered by unit. Lesson ids must be unique across all of them.",
+  "programs": [
+    {
+      "id": "90-day-foundations",
+      "level": "beginner"
+    },
+    {
+      "id": "move-better",
+      "level": "intermediate"
+    },
+    {
+      "id": "climb-your-best",
+      "level": "advanced"
+    }
+  ]
+}

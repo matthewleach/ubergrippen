@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ÜG Stronger Together</title>
+<!-- Based on the owner's League demo (matthewleach.github.io/League), restyled to match the other Übergrippen apps -->
+<meta name="description" content="A working demo of a climbing league and community app for an indoor climbing crag. Members log climbs, confirm sessions with new partners, find teammates and check rankings. Staff manage scoring and photos, and a full-screen TV display shows animated leaderboards and celebrations. Deep teal with orange and yellow. All people and scores are fictional.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/ubergrippen-icon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/league.css">
+<link rel="stylesheet" href="../assets/ug-shell.css">
+<link rel="stylesheet" href="css/ug-family.css">
+<link rel="stylesheet" href="css/tv.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="../assets/ug-shell.js" data-app="league" defer></script>
+</head>
+<body>
+<div id="app"><div class="boot"><img src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag" width="250"><p>Stronger Together</p></div></div>
+<div id="sheet"></div>
+<div id="party" aria-live="polite"></div>
+<div id="toasts"></div>
+<noscript>This app needs JavaScript.</noscript>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

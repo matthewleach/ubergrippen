@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -3 140 122" width="140" height="122" role="img" aria-label="ClimbCoach"><g class="cc-mark">
+  <rect x="78.1" y="1.2" width="2.8" height="30" rx="1.4" fill="#FDBC37"/>
+  <path d="M80 1.6 L108.2 13.1 L80.8 24.6 Z" fill="#FDBC37" stroke="#FDBC37" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="13.5,107 41.8,61.3 54.2,74.2 79.4,40.6 118.6,107" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <polygon points="13.5,107 41.8,61.3 54.2,74.2 79.4,40.6 118.6,107" fill="#0B505B"/>
+  <g stroke="#F26E21" stroke-width="5.4" stroke-linecap="round" fill="none"><path d="M70.8 54.6 L80.6 75.6 L50.2 99.7"/></g>
+  <circle cx="80.6" cy="75.6" r="7.35" fill="#FFFFFF" stroke="#F26E21" stroke-width="4.9"/>
+  <circle cx="50.2" cy="99.7" r="7.35" fill="#FFFFFF" stroke="#F26E21" stroke-width="4.9"/>
+</g></svg>

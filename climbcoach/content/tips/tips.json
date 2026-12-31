@@ -1,0 +1,151 @@
+{
+  "_note": "Tips of the week, shown in FOCUS. 'drills' links a tip to related drills so it can match today's focus.",
+  "tips": [
+    {
+      "id": "tip-101",
+      "text": "Find your balance before you reach.",
+      "drills": [
+        "three-second-hover",
+        "weight-transfer"
+      ]
+    },
+    {
+      "id": "tip-102",
+      "text": "Watch your foot until it reaches the hold.",
+      "drills": [
+        "silent-feet",
+        "sticky-feet",
+        "climb-with-your-legs"
+      ]
+    },
+    {
+      "id": "tip-103",
+      "text": "Use only as much grip as you need.",
+      "drills": [
+        "relax-your-grip",
+        "breathing-awareness"
+      ]
+    },
+    {
+      "id": "tip-104",
+      "text": "Rest before you become exhausted.",
+      "drills": [
+        "microrests",
+        "rest-positions",
+        "straight-arms"
+      ]
+    },
+    {
+      "id": "tip-105",
+      "text": "Move your hips, not just your hands.",
+      "drills": [
+        "hip-swivels",
+        "backsteps",
+        "flagging"
+      ]
+    },
+    {
+      "id": "tip-106",
+      "text": "A warm-up should prepare you, not exhaust you.",
+      "drills": []
+    },
+    {
+      "id": "tip-107",
+      "text": "Decide where your hand goes before you reach.",
+      "drills": [
+        "sticky-hands",
+        "route-preview"
+      ]
+    },
+    {
+      "id": "tip-108",
+      "text": "Breathe out on the hard move, then relax again.",
+      "drills": [
+        "try-hard-switch",
+        "breathing-awareness"
+      ]
+    },
+    {
+      "id": "tip-109",
+      "text": "Being lowered is part of climbing. Practice letting go near the ground first.",
+      "drills": [
+        "lower-and-let-go"
+      ]
+    },
+    {
+      "id": "tip-001",
+      "text": "Chalk lightly and often. A thin layer helps more than a thick coat.",
+      "drills": []
+    },
+    {
+      "id": "tip-002",
+      "text": "Downclimb easy routes when you can. It's great footwork practice and gentle on your fingers.",
+      "drills": []
+    },
+    {
+      "id": "tip-003",
+      "text": "Watch your foot until it touches the hold. Your eyes guide your feet.",
+      "drills": []
+    },
+    {
+      "id": "tip-004",
+      "text": "Rest at least as long as you climbed before your next attempt.",
+      "drills": []
+    },
+    {
+      "id": "tip-005",
+      "text": "Climbing the same route twice is a great way to learn it. Repetition builds smooth movement.",
+      "drills": []
+    },
+    {
+      "id": "tip-006",
+      "text": "Say hello to the people around you. Climbing partners often start as wall neighbors.",
+      "drills": []
+    },
+    {
+      "id": "tip-007",
+      "text": "Hydrate before you feel thirsty, especially at Colorado altitude.",
+      "drills": []
+    },
+    {
+      "id": "tip-008",
+      "text": "If a move feels impossible, try changing your feet before pulling harder.",
+      "drills": []
+    },
+    {
+      "id": "tip-009",
+      "text": "End your session on a climb that feels good. It's how you'll remember the day.",
+      "drills": []
+    },
+    {
+      "id": "tip-010",
+      "text": "Ask a staff member which routes were set most recently. Fresh routes are fun to read.",
+      "drills": []
+    },
+    {
+      "id": "tip-011",
+      "text": "Keep your fingernails trimmed. It makes small holds more comfortable.",
+      "drills": []
+    },
+    {
+      "id": "tip-012",
+      "text": "A short walk or easy stretch on rest days helps you feel fresh for your next climb.",
+      "drills": []
+    },
+    {
+      "id": "tip-013",
+      "text": "Celebrate the climb, not the grade.",
+      "drills": []
+    },
+    {
+      "id": "tip-014",
+      "text": "Do your harder climbing on ropes, where you can stop, rest and lower whenever you need to.",
+      "drills": []
+    },
+    {
+      "id": "tip-015",
+      "text": "On an auto belay, practice letting go near the top once or twice. Getting comfortable being lowered builds confidence fast.",
+      "drills": []
+    }
+  ]
+}

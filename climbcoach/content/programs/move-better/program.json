@@ -1,0 +1,150 @@
+{
+  "id": "move-better",
+  "title": "Move Better",
+  "levelLabel": "Intermediate",
+  "tagline": "New moves, new holds, steeper walls and a body that lasts.",
+  "version": 1,
+  "unitLabel": "Unit",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Footwork",
+      "lessons": [
+        {
+          "id": "edging-inside-outside",
+          "file": "edging-inside-outside.md"
+        },
+        {
+          "id": "high-steps-and-rockovers",
+          "file": "high-steps-and-rockovers.md"
+        },
+        {
+          "id": "drop-knees",
+          "file": "drop-knees.md"
+        },
+        {
+          "id": "heel-hooks",
+          "file": "heel-hooks.md"
+        },
+        {
+          "id": "toe-hooks",
+          "file": "toe-hooks.md"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Holds and Terrain",
+      "lessons": [
+        {
+          "id": "grip-for-small-holds",
+          "file": "grip-for-small-holds.md"
+        },
+        {
+          "id": "slopers-and-pinches",
+          "file": "slopers-and-pinches.md"
+        },
+        {
+          "id": "sidepulls-underclings-gastons",
+          "file": "sidepulls-underclings-gastons.md"
+        },
+        {
+          "id": "pockets-safely",
+          "file": "pockets-safely.md"
+        },
+        {
+          "id": "mantling",
+          "file": "mantling.md"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Steep Terrain",
+      "lessons": [
+        {
+          "id": "overhang-basics",
+          "file": "overhang-basics.md"
+        },
+        {
+          "id": "body-tension-and-core",
+          "file": "body-tension-and-core.md"
+        },
+        {
+          "id": "resting-on-steep-terrain",
+          "file": "resting-on-steep-terrain.md"
+        },
+        {
+          "id": "deadpoint-basics",
+          "file": "deadpoint-basics.md"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "Climb Smarter",
+      "lessons": [
+        {
+          "id": "reading-sequences",
+          "file": "reading-sequences.md"
+        },
+        {
+          "id": "mileage-vs-limit-days",
+          "file": "mileage-vs-limit-days.md"
+        },
+        {
+          "id": "warm-up-for-harder-days",
+          "file": "warm-up-for-harder-days.md"
+        },
+        {
+          "id": "climb-all-styles",
+          "file": "climb-all-styles.md"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Resilient Body",
+      "lessons": [
+        {
+          "id": "push-pull-balance",
+          "file": "push-pull-balance.md"
+        },
+        {
+          "id": "shoulder-safe-steep-climbing",
+          "file": "shoulder-safe-steep-climbing.md"
+        },
+        {
+          "id": "knee-safe-leg-moves",
+          "file": "knee-safe-leg-moves.md"
+        },
+        {
+          "id": "build-up-gradually",
+          "file": "build-up-gradually.md"
+        },
+        {
+          "id": "coming-back-after-a-break",
+          "file": "coming-back-after-a-break.md"
+        },
+        {
+          "id": "skin-and-finger-care",
+          "file": "skin-and-finger-care.md"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Planning Your Climbing",
+      "lessons": [
+        {
+          "id": "planning-your-week",
+          "file": "planning-your-week.md"
+        },
+        {
+          "id": "goals-beyond-grades",
+          "file": "goals-beyond-grades.md"
+        }
+      ]
+    }
+  ]
+}

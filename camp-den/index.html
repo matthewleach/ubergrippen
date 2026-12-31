@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#231f20" media="(prefers-color-scheme: dark)">
+<title>Camp Check-In · Denver · Übergrippen</title>
+<!-- Browser tab + home-screen icons (the same ones ugclimbing.com uses) -->
+<link rel="icon" href="https://ugclimbing.com/wp-content/uploads/2025/06/UG-Favicon.png">
+<link rel="icon" sizes="192x192" href="https://ugclimbing.com/wp-content/uploads/2025/06/Android-Favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://ugclimbing.com/wp-content/uploads/2025/06/Apple-Favicon.png">
+<meta name="msapplication-TileImage" content="https://ugclimbing.com/wp-content/uploads/2025/06/Edge-Favicon.png">
+<meta name="apple-mobile-web-app-title" content="Camp Denver">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--BACKEND-->
+<script src="../assets/demo/seed.js"></script><script src="../assets/demo/mock-supabase.js"></script><script src="../assets/demo/demo-bar.js" defer></script>
+<script src="config.js"></script>
+<!--/BACKEND-->
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  /* Theme matches the Übergrippen Route Setting app */
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f2f3f4, #1a1718);
+    --card: light-dark(#fff, #262223);
+    --ink: light-dark(#231f20, #f1efe9);
+    --mut: light-dark(#62666b, #a3a7ac);
+    --line: light-dark(#dfe1e3, #3a3536);
+    --soft: light-dark(#eceef0, #2f2a2b);
+    --acc: #b8561a;
+    --accs: light-dark(#fdeee2, #3d2615);
+    --ok: #147a52;
+    --oks: light-dark(#e3f6ee, #173328);
+    --bad: #c8412f;
+    --bads: light-dark(#fbe8e5, #3d1d18);
+    --band: #231f20;
+    --hbg: light-dark(#fff, #231f20);
+    --r: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, .disp { font-family: Archivo, Inter, sans-serif; font-weight: 800; letter-spacing: -.01em; }
+
+  /* Header: white bar, orange rule, dark nav band */
+  header.top { background: var(--hbg); border-bottom: 3px solid var(--acc); padding: calc(10px + env(safe-area-inset-top)) 16px 10px; }
+  .brand { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 12px; min-height: 40px; }
+  .brand picture, .brand img { display: block; height: 30px; width: auto; }
+  .brand .div { width: 1px; align-self: stretch; background: var(--line); margin: 4px 0; }
+  .brand h1 { margin: 0; font-size: 19px; line-height: 1.1; }
+  .brand .sub { color: var(--mut); font-size: 13px; margin-top: 1px; }
+  nav.band { background: var(--band); }
+  nav.band .in { max-width: 960px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 8px; }
+  nav.band button { background: none; color: #d9dadc; border: 0; border-radius: 0; padding: 13px 14px 11px; font: 600 14px Inter, sans-serif;
+    border-bottom: 3px solid transparent; white-space: nowrap; cursor: pointer; }
+  nav.band button.on { color: #fff; border-bottom-color: var(--acc); }
+  nav.band button:hover { color: #fff; }
+  nav.band .sp { flex: 1; }
+  .tabbar, .sheet-bg { display: none; }
+  nav.band select.yearsel { width: auto; align-self: center; margin: 0 6px; padding: 6px 28px 6px 10px; background-color: #3a3536; color: #fff; border: 0; font: 600 14px Inter, sans-serif; }
+
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+  main.narrow { max-width: 560px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 12px; font-size: 17px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--mut); margin: 0 0 6px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--acc); outline-offset: -1px; border-color: transparent; }
+  .big { font-size: 22px; letter-spacing: 1px; text-align: center; font-family: Archivo, Inter, sans-serif; font-weight: 600; }
+  button { font: 600 15px Inter, sans-serif; border: 0; border-radius: 8px; padding: 11px 16px; cursor: pointer; background: var(--acc); color: #fff; }
+  button.block { width: 100%; padding: 14px; font-size: 16px; }
+  button.go { background: var(--ok); } button.out { background: var(--acc); }
+  button.ghost { background: transparent; color: var(--mut); padding: 8px 10px; }
+  button.light { background: var(--soft); color: var(--ink); }
+  button.danger { background: var(--bads); color: var(--bad); }
+  button.sm { padding: 7px 11px; font-size: 13px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .row { display: flex; gap: 10px; align-items: center; }
+  .row > * { flex: 1; }
+  .between { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .muted { color: var(--mut); } .small { font-size: 13px; } .center { text-align: center; }
+  .empty { text-align: center; padding: 28px 12px; color: var(--mut); }
+  .staffcard { border-left: 4px solid var(--band); }
+  .acct { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: var(--r); padding: 10px 12px 10px 14px; margin-bottom: 12px; }
+  .acct b { font-family: Archivo, Inter, sans-serif; font-weight: 800; }
+  label.keep { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; }
+  label.keep input { width: 18px; height: 18px; accent-color: var(--acc); }
+  .docs-need.req { background: var(--bads); } .docs-need.req b { color: var(--bad); } .docs-need.req a span { color: var(--bad); }
+  .docs-need { margin-top: 10px; background: var(--accs); border-radius: 8px; padding: 10px 12px; }
+  .docs-need b { display: block; font-size: 13.5px; color: var(--acc); margin-bottom: 4px; }
+  .docs-need a { display: flex; justify-content: space-between; gap: 8px; align-items: center; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; padding: 8px 0; border-top: 1px solid rgba(220,111,32,.25); }
+  .docs-need a:first-of-type { border-top: 0; }
+  .docs-need a span { color: var(--acc); white-space: nowrap; font-size: 13px; }
+  .docs-need p { margin: 6px 0 0; font-size: 12.5px; color: var(--mut); }
+  .kidwrap { display: block; }
+  .dk { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+  .dk button { padding: 4px 8px; font-size: 12px; border-radius: 99px; background: var(--bads); color: var(--bad); }
+  .dk button.ok { background: var(--oks); color: var(--ok); }
+  .dk button.opt { background: var(--soft); color: var(--mut); }
+  .docchip.opt { background: var(--soft); color: var(--mut); }
+  .docchip { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 99px; background: var(--oks); color: var(--ok); }
+  .docchip.miss { background: var(--bads); color: var(--bad); }
+  .kid { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .kid .name { font-family: Archivo, Inter, sans-serif; font-weight: 800; font-size: 18px; }
+  .kid button { min-width: 112px; }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--soft); color: var(--mut); margin-top: 4px; }
+  .pill.in { background: var(--oks); color: var(--ok); } .pill.done { background: var(--accs); color: var(--acc); }
+  .seg { display: inline-flex; background: var(--soft); border-radius: 8px; padding: 3px; gap: 2px; }
+  .seg button { background: transparent; color: var(--mut); padding: 7px 12px; font-size: 13px; }
+  .seg button.on { background: var(--acc); color: #fff; }
+  #toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(140px);
+    background: var(--band); color: #fff; padding: 12px 18px; border-radius: 10px; transition: transform .25s; z-index: 20; max-width: 90vw; font-weight: 500; }
+  #toast.show { transform: translateX(-50%) translateY(0); } #toast.bad { background: var(--bad); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+  .stat b { display: block; font: 800 28px/1.1 Archivo, Inter, sans-serif; }
+  .stat span { font-size: 13px; color: var(--mut); }
+  .stat.ok b { color: var(--ok); } .stat.acc b { color: var(--acc); }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { font-size: 12px; font-weight: 600; background: var(--accs); color: var(--acc); padding: 2px 8px; border-radius: 99px; }
+  .checks label { display: flex; align-items: center; gap: 8px; font-weight: 500; color: var(--ink); font-size: 15px; margin: 8px 0; }
+  .checks input { width: 18px; height: 18px; accent-color: var(--acc); }
+  .field { margin-bottom: 14px; }
+  .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 2px 0 10px; font-size: 14px; }
+  .crumbs button { background: none; color: var(--acc); padding: 4px 6px; font-size: 14px; }
+  .crumbs b { padding: 4px 6px; } .crumbs span { color: var(--mut); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 10px; margin-bottom: 14px; }
+  .tile { text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .tile:hover { border-color: var(--acc); }
+  .tile .t { font: 800 17px/1.2 Archivo, Inter, sans-serif; }
+  .tile .m { font-size: 13px; color: var(--mut); font-weight: 500; }
+  .tile .k { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--acc); }
+  .tile.now { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+  .bulk { width: 100%; border-collapse: collapse; }
+  .bulk td { padding: 4px 3px; border: 0; vertical-align: middle; }
+  .bulk th { padding: 4px 3px; }
+  .bulk input { padding: 9px 10px; }
+  .bulk tr.bad input { border-color: var(--bad); background: var(--bads); }
+  .bulk .n { width: 26px; color: var(--mut); font-size: 13px; text-align: right; }
+  @media (max-width: 760px) { .bulk thead { display: none; } .bulk tr { display: grid; grid-template-columns: 26px 1fr 1fr; gap: 4px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .bulk td.nm { grid-column: 2 / 4; } .bulk td:nth-child(n+3) { grid-column: auto; } .bulk td:first-child { grid-row: span 3; } .bulk td:last-child { grid-column: 2 / 4; text-align: right; } .bulk td { padding: 0; } }
+  .sechead { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 2px 8px; }
+  .sechead h3 { margin: 0; font-size: 16px; }
+  .qr { display: flex; justify-content: center; margin: 8px 0; } .qr svg { width: 260px; height: auto; background: #fff; padding: 6px; border-radius: 8px; }
+  .qrlogo { height: 46px; width: auto; margin: 6px auto 10px; display: block; }
+  /* demo-only bits (hidden in the real app) */
+  .demo-bar { background: var(--acc); color: #fff; font-size: 13px; }
+  .demo-bar .in { max-width: 960px; margin: 0 auto; padding: 7px 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .demo-bar b { font-weight: 800; letter-spacing: .04em; }
+  .demo-bar .seg { background: rgba(255,255,255,.2); }
+  .demo-bar .seg button { color: #fff; } .demo-bar .seg button.on { background: #fff; color: var(--acc); }
+  .demo-bar .sp { flex: 1; }
+  .demo-bar .lnk { background: none; color: #fff; text-decoration: underline; padding: 4px; font-size: 13px; }
+  .tryme { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+  .tryme button { background: var(--accs); color: var(--acc); font-size: 13px; padding: 7px 10px; }
+  @media (max-width: 520px) { .stat b { font-size: 24px; } }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 760px) {
+    html, body { font-size: 15px; }
+    header.top { padding: calc(8px + env(safe-area-inset-top)) 14px 8px; }
+    .brand { gap: 10px; min-height: 34px; }
+    .brand picture, .brand img { height: 22px; }
+    .brand h1 { font-size: 16px; }
+    .brand .sub { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52vw; }
+    main { padding: 12px 12px calc(96px + env(safe-area-inset-bottom)); }
+    main.narrow { padding-bottom: 24px; }
+    .card { padding: 14px; }
+    /* top menu becomes a bottom tab bar */
+    nav.band { display: none !important; }
+    .tabbar { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15;
+      background: var(--band); padding: 0 4px env(safe-area-inset-bottom); box-shadow: 0 -1px 0 rgba(255,255,255,.06); }
+    .tabbar[hidden] { display: none; }
+    .tabbar button { background: none; color: #b9bbbe; border-radius: 0; padding: 8px 2px 7px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font: 600 11px Inter, sans-serif; border-top: 3px solid transparent; min-height: 56px; }
+    .tabbar button svg { width: 22px; height: 22px; }
+    .tabbar button.on { color: #fff; border-top-color: var(--acc); }
+    .sheet-bg { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 16; }
+    .sheet-bg[hidden] { display: none; }
+    .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: 16px 16px 0 0; padding: 8px 16px calc(16px + env(safe-area-inset-bottom)); }
+    .sheet .grab { width: 40px; height: 4px; border-radius: 4px; background: var(--line); margin: 4px auto 12px; }
+    .sheet button.item { width: 100%; display: flex; align-items: center; gap: 12px; background: none; color: var(--ink); padding: 14px 4px; border-bottom: 1px solid var(--line); border-radius: 0; font-size: 16px; text-align: left; }
+    .sheet button.item svg { width: 22px; height: 22px; color: var(--acc); }
+    .sheet button.item.on { color: var(--acc); }
+    .sheet label { margin-top: 14px; }
+    #toast { bottom: calc(76px + env(safe-area-inset-bottom)); }
+    main.narrow ~ #toast { bottom: calc(20px + env(safe-area-inset-bottom)); }
+    /* controls wrap instead of squeezing */
+    .row { flex-wrap: wrap; }
+    .row > * { min-width: min(100%, 140px); }
+    .row > button { flex: 1 1 auto; }
+    #wk, #dy, #dWeek, #srch, #dSrch { flex-basis: 100%; }
+    button.sm { padding: 9px 12px; font-size: 14px; }
+    .stats { gap: 8px; } .stat { padding: 10px; }
+    .tiles { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tile { padding: 12px; } .tile .t { font-size: 15px; }
+    .sechead { flex-wrap: wrap; gap: 6px; }
+    .crumbs { font-size: 15px; }
+    td { padding: 12px 4px; }
+    /* attendance + staff tables turn into stacked cards */
+    table.stack thead { display: none; }
+    table.stack tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: 0; }
+    table.stack td { border: 0; padding: 0; }
+    table.stack td.full { grid-column: 1 / -1; }
+    table.stack td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); margin-bottom: 2px; }
+    table.stack td.acts { grid-column: 1 / -1; display: flex; gap: 8px; text-align: left !important; }
+    table.stack td.acts:empty { display: none; }
+    table.stack td.acts button { flex: 1; padding: 12px; font-size: 15px; }
+    table.stack td input, table.stack td select { max-width: none !important; width: 100%; }
+    .dk button { padding: 7px 10px; font-size: 13px; }
+    .bulk input { font-size: 16px; }
+  }
+  @media print {
+    header.top, nav.band, .demo-bar, .noprint, #toast { display: none !important; }
+    html, body, main { background: #fff; color: #000; } .card { border: 0; }
+    .qr svg { width: 420px; }
+  }
+</style>
+<link rel="stylesheet" href="../assets/ug-shell.css">
+<script src="../assets/ug-shell.js" data-app="camp" defer></script>
+</head>
+<body>
+<div id="demoBar"></div>
+<header class="top">
+  <div class="brand">
+    <picture>
+      <source srcset="https://ugclimbing.com/wp-content/uploads/2020/01/ubergrippen-logo-white.png" media="(prefers-color-scheme: dark)">
+      <img src="https://ugclimbing.com/wp-content/uploads/2020/01/Ubergrippen-logo-x2.png" alt="Übergrippen Indoor Climbing Crag" onerror="const p=this.closest('picture');p.style.display='none';p.nextElementSibling.style.display='none'">
+    </picture>
+    <div class="div"></div>
+    <div><h1 id="title">Camp Check-In · Denver</h1><div class="sub" id="subtitle"></div></div>
+  </div>
+</header>
+<nav class="band" id="nav" hidden></nav>
+<nav class="tabbar" id="tabbar" hidden aria-label="Sections"></nav>
+<div class="sheet-bg" id="sheetBg" hidden><div class="sheet" id="sheet" role="dialog" aria-label="More"></div></div>
+<main id="app"></main>
+<div id="toast"></div>
+
+<script>
+/* ===== Settings ===== */
+// Your Supabase keys live in config.js (next to this file), so updating index.html never overwrites them.
+const CFG = window.CAMP_CONFIG || {};
+const CAMP_NAME = "Camp Check-In · Denver";
+const LOGO_URL = "https://ugclimbing.com/wp-content/uploads/2020/01/Ubergrippen-logo-x2.png";
+// Camp documents. The real list lives in the camp_doc_types table (edit it in Supabase); this is only a fallback.
+// required: parents can't sign the camper in until staff tick it off. Optional ones are reminders only.
+let DOCS = [
+  { key: "release", name: "Release of Liability", short: "Release", url: "https://portal.ugclimbing.com/denver/agreements/release", required: true },
+  { key: "top_rope", name: "Youth Top Rope Agreement", short: "Top rope", url: "https://portal.ugclimbing.com/denver/agreements/youth-top-rope-policy-and-certification", required: false },
+  { key: "enrollment", name: "Campgrippen Registration Form", short: "Registration", url: "https://portal.ugclimbing.com/denver/agreements/campgrippen-enrollment", required: true },
+];
+const missingDocs = (have) => DOCS.filter((d) => !(have || []).includes(d.key));
+const requiredMissing = (have) => missingDocs(have).filter((d) => d.required);
+const optionalMissing = (have) => missingDocs(have).filter((d) => !d.required);
+
+/* ===== Backend ===== */
+//BACKEND-JS
+const DEMO = false;
+if (!CFG.supabaseUrl || !CFG.supabaseKey || /YOUR-/.test(CFG.supabaseUrl + CFG.supabaseKey)) {
+  document.addEventListener("DOMContentLoaded", () => { $("#app").innerHTML = `<div class="card"><h3>Almost there</h3><p>Add your Supabase URL and anon key to <b>config.js</b> (next to index.html), then upload the site again.</p></div>`; });
+  throw new Error("config.js is missing your Supabase keys");
+}
+const sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey, { db: { schema: "camp_den" } });  // shared Übergrippen project
+//BACKEND-JS-END
+// supabase-js returns {data, error}; this turns errors into exceptions
+async function q(promise) { const { data, error } = await promise; if (error) throw error; return data; }
+
+/* ===== Helpers ===== */
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
+const todayStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const digits = (s) => String(s || "").replace(/\D/g, "").slice(-10);
+const fmtPhone = (p) => (p.length === 10 ? `(${p.slice(0, 3)}) ${p.slice(3, 6)}-${p.slice(6)}` : p);
+const fmtTime = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "");
+const ymdDate = (ymd) => { const [y, m, d] = ymd.split("-").map(Number); return new Date(y, m - 1, d); };
+const fmtDay = (ymd, opts = { weekday: "short", month: "short", day: "numeric" }) => ymdDate(ymd).toLocaleDateString([], opts);
+const fmtRange = (w) => `${fmtDay(w.start, { month: "short", day: "numeric" })} – ${fmtDay(w.end, { month: "short", day: "numeric" })}`;
+const errMsg = (e) => e?.message || "Something went wrong.";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+let toastTimer;
+function toast(msg, bad = false) {
+  const t = $("#toast");
+  t.textContent = msg; t.className = "show" + (bad ? " bad" : "");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.className = bad ? "bad" : ""), 2600);
+}
+function setHeader(title, sub = "") { $("#title").textContent = title; $("#subtitle").textContent = sub; }
+function setNav(html) {
+  const n = $("#nav"); n.hidden = !html; n.innerHTML = html ? `<div class="in">${html}</div>` : "";
+  if (!html) { $("#tabbar").hidden = true; $("#tabbar").innerHTML = ""; $("#sheetBg").hidden = true; }
+}
+const ICONS = {
+  today: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+  campers: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 6 4.8"/>',
+  docs: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/>',
+  weeks: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  staff: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 17h4v4h-4"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  out: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
+};
+const icon = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k] || ""}</svg>`;
+
+/* =====================================================================
+   PARENT SCREEN  (what the QR code opens)
+   ===================================================================== */
+const P = { phone: store.get("camp_phone") || "", by: "", data: null, keep: true, staffEmail: "", staffIn: false, staffRole: null };
+// Name to prefill: what this device used last time for this number, else the name on file for the number
+const nameFor = (phone, onFile) => store.get("camp_by_" + phone) || onFile || "";
+
+async function parentStart() {
+  $("#app").className = "narrow";
+  setNav("");
+  setHeader(CAMP_NAME, "Sign in / Sign out");
+  if (P.phone) { await parentLookup(true); } else { P.data = null; renderParent(); }
+}
+
+async function parentLookup(quiet = false) {
+  try {
+    const prevPhone = P.data ? P.data._phone : null;
+    P.data = await q(sb.rpc("camp_lookup", { p_phone: P.phone }));
+    P.data._phone = P.phone;
+    if (Array.isArray(P.data.doc_types) && P.data.doc_types.length) DOCS = P.data.doc_types;
+    if (prevPhone !== P.phone || !P.by) P.by = nameFor(P.phone, P.data.parent_name);
+    if (P.keep) store.set("camp_phone", P.phone); // stays logged in on this phone until they log out
+    // A staff or admin's number: find their login so they can enter a password (or jump straight in if already logged in)
+    P.staffEmail = ""; P.staffIn = false; P.staffRole = null;
+    if (P.data.staff) {
+      P.staffEmail = (await q(sb.rpc("camp_staff_email", { p_phone: P.phone }))) || "";
+      const { data: ses } = await sb.auth.getSession();
+      const sesEmail = (ses.session?.user?.email || "").toLowerCase();
+      if (sesEmail && sesEmail === P.staffEmail.toLowerCase()) { P.staffRole = await myRole(); P.staffIn = !!P.staffRole; }
+    }
+  } catch (e) {
+    P.data = null;
+    if (!quiet) toast(errMsg(e), true);
+  }
+  renderParent();
+}
+
+function renderParent() {
+  const app = $("#app");
+  const d = P.data;
+
+  if (!d) {
+    setHeader(CAMP_NAME, "Sign in / Sign out");
+    app.innerHTML = `
+      <div class="card">
+        <h3>Drop-off &amp; pickup</h3>
+        <form id="phoneForm">
+          <label for="phone">Your phone number</label>
+          <input id="phone" class="big" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-1234" value="${esc(P.phone ? fmtPhone(P.phone) : "")}">
+          <label class="keep"><input type="checkbox" id="keep" ${P.keep ? "checked" : ""}> Keep me logged in on this phone</label>
+          <button class="block" type="submit">Find my campers</button>
+        </form>
+      </div>
+      <p class="center muted small">Use the phone number you gave us at registration.</p>
+      ${DEMO ? demoPhoneHints() : ""}`;
+    $("#phoneForm").onsubmit = (ev) => {
+      ev.preventDefault();
+      const p = digits($("#phone").value);
+      if (p.length !== 10) return toast("Enter a 10-digit phone number", true);
+      P.phone = p; P.keep = $("#keep").checked; parentLookup();
+    };
+    if (DEMO) app.querySelectorAll("[data-try]").forEach((b) => (b.onclick = () => { P.phone = b.dataset.try; parentLookup(); }));
+    return;
+  }
+
+  if (!d.week) {
+    setHeader(CAMP_NAME, "Sign in / Sign out");
+    app.innerHTML = `${accountBar()}${staffCard()}<div class="card empty"><b>No camp is running today.</b><br>See you at the next session!</div>`;
+    bindChange(); return;
+  }
+
+  setHeader(CAMP_NAME, `${d.week.theme ? d.week.theme + " · " : ""}${d.week.name} · ${fmtRange(d.week)}`);
+
+  if (!d.kids.length) {
+    app.innerHTML = `${accountBar()}${staffCard()}${d.staff ? "" : `<div class="card empty">${d.notEnrolled
+      ? "<b>Your campers aren't enrolled in this week.</b><br>Please check in with a staff member."
+      : `<b>No campers found for ${esc(fmtPhone(P.phone))}.</b><br>Please check in with a staff member.`}</div>`}`;
+    bindChange(); return;
+  }
+
+  const needIn = d.kids.filter((k) => !k.in_at && !requiredMissing(k.docs).length);
+  const needOut = d.kids.filter((k) => k.in_at && !k.out_at);
+
+  app.innerHTML = `
+    ${accountBar()}${staffCard()}
+    <div class="card">
+      <label for="by">${P.by ? "Signing in / out as" : "Your name (adult dropping off / picking up)"}</label>
+      <input id="by" autocomplete="name" placeholder="First and last name" value="${esc(P.by)}">
+      ${P.by ? `<div class="small muted" style="margin-top:6px">Someone else picking up? Just change the name.</div>` : ""}
+    </div>
+    <div class="muted small" style="margin:4px 4px 8px;font-weight:600">${esc(fmtDay(d.today || todayStr(), { weekday: "long", month: "long", day: "numeric" }))}</div>
+    ${d.kids.map(kidCard).join("")}
+    ${needIn.length > 1 ? `<button class="block go" data-all="in">Sign in all ${needIn.length}</button><div style="height:8px"></div>` : ""}
+    ${needOut.length > 1 ? `<button class="block out" data-all="out">Sign out all ${needOut.length}</button><div style="height:8px"></div>` : ""}
+    `;
+
+  $("#by").oninput = (ev) => (P.by = ev.target.value);
+  app.querySelectorAll("[data-id]").forEach((b) => (b.onclick = () => parentAction([b.dataset.id], b.dataset.act, b)));
+  app.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => {
+    const act = b.dataset.all;
+    parentAction((act === "in" ? needIn : needOut).map((k) => k.id), act, b);
+  }));
+  bindChange();
+}
+
+function kidCard(k) {
+  const first = esc(k.name.split(" ")[0]);
+  const req = requiredMissing(k.docs), opt = optionalMissing(k.docs);
+  const links = (list) => list.map((d) => `<a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.name)} <span>Open →</span></a>`).join("");
+  let status, btn = "", docs = "";
+  if (!k.in_at) {
+    if (req.length) {
+      status = `<span class="pill" style="background:var(--bads);color:var(--bad)">Documents needed</span>`;
+      btn = `<span class="small" style="color:var(--bad);font-weight:600;text-align:right">Can't sign in yet</span>`;
+    } else {
+      status = `<span class="pill">Not signed in</span>`;
+      btn = `<button class="go" data-id="${k.id}" data-act="in">Sign in</button>`;
+    }
+  } else if (!k.out_at) {
+    status = `<span class="pill in">Here since ${fmtTime(k.in_at)}</span>`;
+    btn = `<button class="out" data-id="${k.id}" data-act="out">Sign out</button>`;
+  } else {
+    status = `<span class="pill done">Picked up ${fmtTime(k.out_at)} by ${esc(k.out_by)}</span>`;
+    btn = `<span class="muted small" style="font-weight:600">Done ✓</span>`;
+  }
+  if (req.length && !k.out_at) {
+    docs = `<div class="docs-need req"><b>Before ${first} can be signed in, please complete:</b>${links(req)}
+      <p>Then show the confirmation email to a staff member so they can check it off.</p></div>`;
+  } else if (k.in_at && !k.out_at && opt.length) {
+    docs = `<div class="docs-need opt"><b>If ${first} will be top roping, please also complete:</b>${links(opt)}
+      <p>Optional. ${first} can come to camp without it. Show staff the confirmation email once it's done.</p></div>`;
+  }
+  return `<div class="card kidwrap"><div class="kid"><div><div class="name">${esc(k.name)}</div>${status}</div>${btn}</div>${docs}</div>`;
+}
+
+function staffCard() {
+  const d = P.data;
+  if (!d || !d.staff || !P.staffEmail) return "";
+  if (P.staffIn) return `<div class="card staffcard"><div class="between"><div><b>${P.staffRole === "admin" ? "Admin" : "Staff"} access</b><div class="small muted">You're logged in to the ${P.staffRole === "admin" ? "admin" : "staff"} side.</div></div>
+    <button id="openAdmin" style="flex:0 0 auto">Open ${P.staffRole === "admin" ? "admin" : "staff"} →</button></div></div>`;
+  return `<div class="card staffcard"><form id="staffForm">
+    <b>This number has staff access</b>
+    <div class="small muted" style="margin:2px 0 10px">Enter your password to open the staff &amp; admin side.</div>
+    <div class="row"><input id="staffPw" type="password" autocomplete="current-password" placeholder="Password"><button type="submit" style="flex:0 0 auto">Log in</button></div>
+    ${d.kids && d.kids.length ? `<div class="small muted" style="margin-top:8px">Dropping off your own kids? They're below.</div>` : ""}
+  </form></div>`;
+}
+function bindStaff() {
+  const open = $("#openAdmin"); if (open) open.onclick = () => { location.hash = "#admin"; };
+  const f = $("#staffForm");
+  if (f) f.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const btn = f.querySelector("button"); btn.disabled = true;
+    try {
+      await q(sb.auth.signInWithPassword({ email: P.staffEmail, password: $("#staffPw").value }));
+      toast("Logged in"); location.hash = "#admin";
+    } catch (e) { btn.disabled = false; toast(e.message && /invalid/i.test(e.message) ? "Wrong password" : errMsg(e), true); }
+  };
+}
+function accountBar() {
+  return `<div class="acct"><div><div class="small muted">${P.keep ? "Logged in as" : "Using"}</div><b>${esc(fmtPhone(P.phone))}</b>${P.by ? `<span class="muted"> · ${esc(P.by)}</span>` : ""}</div>
+    <button class="light sm" id="logout">Log out</button></div>`;
+}
+function bindChange() {
+  bindStaff();
+  const b = $("#logout");
+  if (b) b.onclick = () => {
+    store.del("camp_phone"); store.del("camp_by_" + P.phone);
+    P.phone = ""; P.by = ""; P.data = null; P.keep = true; renderParent(); toast("Logged out");
+  };
+}
+
+async function parentAction(ids, action, btn) {
+  const by = ($("#by")?.value || "").trim();
+  if (!by) { toast("Please enter your name first", true); $("#by")?.focus(); return; }
+  P.by = by; if (P.keep) store.set("camp_by_" + P.phone, by);
+  if (btn) btn.disabled = true;
+  try {
+    await q(sb.rpc("camp_action", { p_phone: P.phone, p_ids: ids, p_action: action, p_by: by }));
+    const optDocs = action === "in" && P.data.kids.some((k) => ids.includes(k.id) && optionalMissing(k.docs).length);
+    toast(action === "in" ? (optDocs ? "Signed in ✓ See the note about the top rope agreement" : "Signed in ✓") : "Signed out ✓ Have a great day!");
+  } catch (e) {
+    toast(errMsg(e), true);
+  }
+  await parentLookup(true);
+}
+
+/* =====================================================================
+   STAFF / ADMIN  (open the page with #admin on the end)
+   ===================================================================== */
+const A = { tab: "today", weeks: [], campers: [], checkins: [], weekId: "", day: "", search: "", filterWeek: "", theme: "", year: "", editing: null, bulk: null, contacts: {}, role: null, me: "", staff: [], docWeek: "", docSearch: "", docMiss: false, timer: null };
+const currentWeek = () => { const t = todayStr(); return A.weeks.find((w) => w.start <= t && w.end >= t); };
+const weekById = (id) => A.weeks.find((w) => w.id === id);
+const NO_THEME = "No theme";
+const themeOf = (w) => (w && w.theme ? w.theme : NO_THEME);
+const wkLabel = (w) => (w.theme ? `${w.name} · ${w.theme}` : w.name) + (A.year === "all" ? ` · ${yearOf(w)}` : "");
+// ---- Camp years: every week belongs to the year it starts in ----
+const yearOf = (w) => w.start.slice(0, 4);
+const yearList = () => [...new Set(A.weeks.map(yearOf))].sort().reverse();
+const yw = () => (A.year === "all" ? A.weeks : A.weeks.filter((w) => yearOf(w) === A.year)); // weeks in the chosen year
+const inYear = (c) => A.year === "all" || (c.weeks || []).some((id) => { const w = weekById(id); return w && yearOf(w) === A.year; });
+const yearCampers = () => A.campers.filter(inYear);
+const yearLabel = () => (A.year === "all" ? "all years" : A.year);
+function pickYear() {
+  const ys = yearList();
+  if (A.year === "all" || ys.includes(A.year)) return;
+  const saved = store.get("camp_year");
+  if (saved && (saved === "all" || ys.includes(saved))) { A.year = saved; return; }
+  const cw = currentWeek(), next = A.weeks.find((w) => w.start >= todayStr());
+  A.year = cw ? yearOf(cw) : next ? yearOf(next) : ys[0] || String(new Date().getFullYear());
+}
+function setYear(y) {
+  A.year = y; store.set("camp_year", y);
+  A.theme = ""; A.filterWeek = ""; A.editing = null; A.bulk = null;
+  if (!yw().some((w) => w.id === A.weekId)) { A.weekId = (yw().find((w) => w.id === currentWeek()?.id) || yw().find((w) => w.start >= todayStr()) || yw()[yw().length - 1] || {}).id || ""; A.day = ""; pickDefaultDay(); }
+  if (A.docWeek !== "all" && !yw().some((w) => w.id === A.docWeek)) A.docWeek = "";
+}
+function themeList() { // themes in calendar order of their first week
+  const seen = new Map();
+  for (const w of yw()) { const t = themeOf(w); if (!seen.has(t)) seen.set(t, []); seen.get(t).push(w); }
+  return [...seen.entries()].map(([name, weeks]) => ({ name, weeks }));
+}
+const kidsInWeeks = (ids) => A.campers.filter((c) => (c.weeks || []).some((w) => ids.includes(w)));
+function daysOf(w) {
+  const out = []; if (!w) return out;
+  for (let d = ymdDate(w.start); todayStr(d) <= w.end && out.length < 31; d.setDate(d.getDate() + 1)) out.push(todayStr(d));
+  return out;
+}
+async function myRole() { // "admin", "staff" or null
+  const { data } = await sb.auth.getSession();
+  if (!data.session) return null;
+  A.me = (data.session.user?.email || "").toLowerCase();
+  try { return (await q(sb.rpc("camp_my_role"))) || null; } catch { return null; }
+}
+const isAdminRole = () => A.role === "admin";
+
+async function adminStart() {
+  $("#app").className = "";
+  setHeader(CAMP_NAME, "Staff");
+  const { data: s } = await sb.auth.getSession();
+  A.role = await myRole();
+  if (!A.role) return renderLogin(s.session ? "This login hasn't been given access yet. Ask an admin to add your email in the Staff tab." : "");
+  setHeader(CAMP_NAME, A.role === "admin" ? "Admin" : "Staff · documents");
+  if (A.role !== "admin") A.tab = "docs";
+  try { await loadBase(); } catch (e) { return renderLogin(errMsg(e)); }
+  pickYear();
+  A.weekId = yw().some((w) => w.id === A.weekId) ? A.weekId : ((yw().find((w) => w.id === currentWeek()?.id) || yw().find((w) => w.start >= todayStr()) || yw()[yw().length - 1] || {}).id || "");
+  pickDefaultDay();
+  renderAdmin();
+}
+
+function renderLogin(msg = "", signup = false, good = "") {
+  clearInterval(A.timer);
+  setNav("");
+  setHeader(CAMP_NAME, "Staff & admin");
+  $("#app").className = "narrow";
+  $("#app").innerHTML = `
+    <div class="card">
+      <h3>${signup ? "Create a staff login" : "Staff & admin log in"}</h3>
+      <form id="loginForm">
+        <div class="field"><label>Email</label><input id="em" type="email" autocomplete="username"></div>
+        <div class="field"><label>Password</label><input id="pw" type="password" autocomplete="${signup ? "new-password" : "current-password"}" ${signup ? 'minlength="8"' : ""}></div>
+        <button class="block" type="submit">${signup ? "Create login" : "Log in"}</button>
+        ${msg ? `<p class="small" style="color:var(--bad)">${esc(msg)}</p>` : ""}
+        ${good ? `<p class="small" style="color:var(--ok);font-weight:600">${esc(good)}</p>` : ""}
+        ${DEMO && !signup ? `<p class="small muted center">Demo: any email and password works. Use the orange bar to switch between Staff and Admin.</p>` : ""}
+      </form>
+      <div class="center" style="margin-top:8px"><button class="ghost sm" id="swap">${signup ? "Already have a login? Log in" : "New staff member? Create a login"}</button></div>
+    </div>
+    <p class="small muted center">Parents don't need a login. They just scan the QR code.</p>`;
+  $("#swap").onclick = () => renderLogin("", !signup);
+  $("#loginForm").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const email = $("#em").value.trim(), password = $("#pw").value;
+    try {
+      if (signup) {
+        await q(sb.auth.signUp({ email, password }));
+        renderLogin("", false, "Login created. Check your email to confirm it, then ask an admin to give you access.");
+      } else {
+        await q(sb.auth.signInWithPassword({ email, password }));
+        adminStart();
+      }
+    } catch (e) { renderLogin(errMsg(e), signup); }
+  };
+}
+
+async function loadBase() {
+  const [weeks, campers, contacts, docTypes] = await Promise.all([
+    q(sb.from("camp_weeks").select("id, name, theme, start:start_date, end:end_date").order("start_date")),
+    q(sb.from("camp_campers").select("id, name, phones, notes, docs, docs_meta, camp_enrollments(week_id)").order("name")),
+    A.role === "admin" ? q(sb.from("camp_contacts").select("phone, name")) : Promise.resolve([]),
+    q(sb.from("camp_doc_types").select("key, name, short, url, required").order("sort")),
+  ]);
+  if (docTypes && docTypes.length) DOCS = docTypes;
+  A.contacts = Object.fromEntries(contacts.map((c) => [c.phone, c.name]));
+  A.weeks = weeks;
+  A.campers = campers.map(fromDbCamper);
+}
+function fromDbCamper(c) {
+  return { id: c.id, name: c.name, phones: c.phones || [], notes: c.notes || "", docs: c.docs || [], docs_meta: c.docs_meta || {}, weeks: (c.camp_enrollments || []).map((e) => e.week_id) };
+}
+async function toggleDoc(camperId, key) {
+  const c = A.campers.find((x) => x.id === camperId); if (!c) return;
+  const has = c.docs.includes(key);
+  try {
+    const r = await q(sb.rpc("camp_set_doc", { p_camper: camperId, p_key: key, p_received: !has }));
+    c.docs = r.docs || []; c.docs_meta = r.docs_meta || {};
+    const d = DOCS.find((x) => x.key === key);
+    toast(`${d ? d.short : "Document"} ${has ? "unchecked" : "checked off"} for ${c.name.split(" ")[0]}`);
+  } catch (e) { toast(errMsg(e), true); }
+}
+function docTitle(c, d) {
+  const m = (c.docs_meta || {})[d.key];
+  if (c.docs.includes(d.key)) return `${d.name}: confirmed${m ? ` by ${m.by}, ${new Date(m.at).toLocaleDateString([], { month: "short", day: "numeric" })}` : ""} (tap to undo)`;
+  return `${d.name}: ${d.required ? "missing, required to sign in" : "missing (optional)"}. Tap once you've seen the confirmation email.`;
+}
+const docToggles = (c) => `<span class="dk">${DOCS.map((d) => {
+  const ok = c.docs.includes(d.key);
+  return `<button class="${ok ? "ok" : d.required ? "" : "opt"}" data-doc="${d.key}" data-c="${c.id}" title="${esc(docTitle(c, d))}">${ok ? "✓" : d.required ? "✕" : "○"} ${esc(d.short)}${d.required ? "" : " (opt.)"}</button>`;
+}).join("")}</span>`;
+const docChips = (c) => {
+  const req = requiredMissing(c.docs), opt = optionalMissing(c.docs);
+  if (!req.length && !opt.length) return `<span class="docchip">All documents ✓</span>`;
+  return (req.length ? `<span class="docchip miss">Can't sign in: needs ${req.map((d) => esc(d.short)).join(", ")}</span> ` : `<span class="docchip">Required documents ✓</span> `)
+    + (opt.length ? `<span class="docchip opt">No ${opt.map((d) => esc(d.short.toLowerCase())).join(", ")} (optional)</span>` : "");
+};
+
+// who/when for documents ticked in the camper form or bulk add
+function docsMetaFor(docs, prev, meta) {
+  const m = { ...meta }, now = new Date().toISOString();
+  docs.forEach((k) => { if (!prev.includes(k) || !m[k]) m[k] = { by: A.me || "admin", at: now }; });
+  Object.keys(m).forEach((k) => { if (!docs.includes(k)) delete m[k]; });
+  return m;
+}
+
+/* ---------- Documents (staff + admin) ---------- */
+function paneDocs() {
+  const pane = $("#pane");
+  if (!yw().some((w) => w.id === A.docWeek) && A.docWeek !== "all") A.docWeek = (yw().find((w) => w.id === currentWeek()?.id) || yw().find((w) => w.start >= todayStr()))?.id || "all";
+  const scope = A.docWeek === "all" ? yearCampers() : A.campers.filter((c) => (c.weeks || []).includes(A.docWeek));
+  const qs = A.docSearch.toLowerCase();
+  const list = scope.filter((c) => (!A.docMiss || requiredMissing(c.docs).length) && (!qs || c.name.toLowerCase().includes(qs)));
+  const blocked = scope.filter((c) => requiredMissing(c.docs).length).length;
+  pane.innerHTML = `
+    <div class="card" style="background:var(--accs);border-color:transparent">
+      <b>Tick a document only after you've seen the parent's confirmation email.</b>
+      <div class="small" style="margin-top:4px">${DOCS.map((d) => `${esc(d.name)} ${d.required ? "<b>(required to sign in)</b>" : "(optional)"}`).join(" · ")}. Your name and the time are saved with each tick.</div>
+    </div>
+    <div class="row" style="margin-bottom:10px;flex-wrap:wrap">
+      <select id="dWeek" style="flex:1 1 220px"><option value="all" ${A.docWeek === "all" ? "selected" : ""}>All campers (${yearLabel()})</option>${yw().map((w) => `<option value="${w.id}" ${w.id === A.docWeek ? "selected" : ""}>${esc(wkLabel(w))} (${fmtRange(w)})</option>`).join("")}</select>
+      <input id="dSrch" placeholder="Search camper" value="${esc(A.docSearch)}" style="flex:1 1 180px">
+      <label class="keep" style="margin:0;flex:0 0 auto;white-space:nowrap"><input type="checkbox" id="dMiss" ${A.docMiss ? "checked" : ""}> Can't sign in yet</label>
+    </div>
+    <div class="small" style="margin:0 2px 8px;font-weight:600;color:${blocked ? "var(--bad)" : "var(--ok)"}">${blocked ? `${blocked} camper${blocked === 1 ? " is" : "s are"} missing required documents` : scope.length ? "Everyone has their required documents ✓" : ""}</div>
+    <div class="card" style="padding:4px 14px">
+      ${list.length ? `<table><tbody>${list.map((c) => `
+        <tr><td><b>${esc(c.name)}</b><div style="margin-top:6px">${docToggles(c)}</div>
+          <div class="small muted" style="margin-top:4px">${DOCS.filter((d) => c.docs.includes(d.key) && (c.docs_meta || {})[d.key]).map((d) => `${esc(d.short)} ✓ ${esc(c.docs_meta[d.key].by)}`).join(" · ")}</div></td></tr>`).join("")}</tbody></table>`
+        : `<div class="empty">${A.docMiss ? "Nobody is missing required documents 🎉" : "No campers here."}</div>`}
+    </div>`;
+  $("#dWeek").onchange = (e) => { A.docWeek = e.target.value; paneDocs(); };
+  $("#dMiss").onchange = (e) => { A.docMiss = e.target.checked; paneDocs(); };
+  const s = $("#dSrch");
+  s.oninput = (e) => { A.docSearch = e.target.value; const pos = s.selectionStart; paneDocs(); const n = $("#dSrch"); n.focus(); n.setSelectionRange(pos, pos); };
+  pane.querySelectorAll("[data-doc]").forEach((b) => (b.onclick = async () => { b.disabled = true; await toggleDoc(b.dataset.c, b.dataset.doc); paneDocs(); }));
+}
+
+/* ---------- Staff list (admin) ---------- */
+async function paneStaff() {
+  const pane = $("#pane");
+  try { A.staff = await q(sb.from("camp_staff").select("email, name, role, phone").order("email")); }
+  catch (e) { toast(errMsg(e), true); A.staff = []; }
+  if (!pane.isConnected || A.tab !== "staff") return;
+  pane.innerHTML = `
+    <div class="card">
+      <h3>Give someone access</h3>
+      <div class="row field" style="flex-wrap:wrap">
+        <div style="flex:2 1 220px"><label>Email</label><input id="sEm" type="email" placeholder="name@ugclimbing.com"></div>
+        <div style="flex:1 1 160px"><label>Name</label><input id="sNm" placeholder="Shown on document ticks"></div>
+        <div style="flex:1 1 150px"><label>Phone (optional)</label><input id="sPh" type="tel" inputmode="tel" placeholder="(303) 555-1234"></div>
+        <div style="flex:1 1 140px"><label>Role</label><select id="sRole"><option value="staff">Staff: documents only</option><option value="admin">Admin: everything</option></select></div>
+      </div>
+      <button id="sAdd">Add</button>
+      <p class="small muted" style="margin-bottom:0">With a phone number, they can also log in from the parent screen: enter the number, then their password. They also need a login with the same email. They can tap <b>New staff member? Create a login</b> on the log-in page, or you can create one in Supabase → Authentication → Add user.</p>
+    </div>
+    <div class="card" style="padding:4px 14px">
+      <table class="stack"><thead><tr><th>Person</th><th>Phone login</th><th>Role</th><th></th></tr></thead><tbody>
+      ${A.staff.map((p) => { const me = p.email.toLowerCase() === A.me; return `<tr>
+        <td class="full"><b>${esc(p.name || p.email)}</b>${me ? ` <span class="chip">you</span>` : ""}<div class="small muted">${esc(p.email)}</div></td>
+        <td data-l="Phone login"><input data-phone="${esc(p.email)}" type="tel" inputmode="tel" value="${esc(p.phone ? fmtPhone(p.phone) : "")}" placeholder="Add phone" style="padding:7px 9px;max-width:160px"></td>
+        <td data-l="Role">${me ? `<span class="small" style="font-weight:600">${p.role === "admin" ? "Admin" : "Staff"}</span>` : `<select data-role="${esc(p.email)}" style="padding:7px 9px"><option value="staff" ${p.role === "staff" ? "selected" : ""}>Staff</option><option value="admin" ${p.role === "admin" ? "selected" : ""}>Admin</option></select>`}</td>
+        <td class="acts" style="text-align:right">${me ? "" : `<button class="danger sm" data-unstaff="${esc(p.email)}">Remove</button>`}</td></tr>`; }).join("")}
+      </tbody></table>
+    </div>
+    <p class="small muted center">Staff can only tick off documents. Admins can do everything, including this page. You can't change or remove your own access.</p>`;
+  $("#sAdd").onclick = async () => {
+    const email = $("#sEm").value.trim().toLowerCase(), name = $("#sNm").value.trim(), role = $("#sRole").value;
+    const phone = digits($("#sPh").value) || null;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast("Enter a valid email", true);
+    if (phone && phone.length !== 10) return toast("Phone needs 10 digits", true);
+    if (A.staff.some((p) => p.email.toLowerCase() === email)) return toast("That email already has access", true);
+    try { await q(sb.from("camp_staff").insert({ email, name, role, phone })); toast(`Added ${name || email} as ${role}`); paneStaff(); }
+    catch (e) { toast(errMsg(e), true); }
+  };
+  pane.querySelectorAll("[data-phone]").forEach((inp) => (inp.onchange = async () => {
+    const phone = digits(inp.value) || null;
+    if (phone && phone.length !== 10) return toast("Phone needs 10 digits", true);
+    try { await q(sb.from("camp_staff").update({ phone }).eq("email", inp.dataset.phone)); toast(phone ? "Phone saved. They can now log in from the parent screen." : "Phone removed"); paneStaff(); }
+    catch (e) { toast(/duplicate|unique/i.test(e.message || "") ? "Another staff member already uses that number" : errMsg(e), true); }
+  }));
+  pane.querySelectorAll("[data-role]").forEach((sel) => (sel.onchange = async () => {
+    try { await q(sb.from("camp_staff").update({ role: sel.value }).eq("email", sel.dataset.role)); toast("Role updated"); paneStaff(); }
+    catch (e) { toast(errMsg(e), true); }
+  }));
+  pane.querySelectorAll("[data-unstaff]").forEach((b) => (b.onclick = async () => {
+    if (!confirm(`Remove access for ${b.dataset.unstaff}?`)) return;
+    try { await q(sb.from("camp_staff").delete().eq("email", b.dataset.unstaff)); toast("Removed"); paneStaff(); }
+    catch (e) { toast(errMsg(e), true); }
+  }));
+}
+
+const fmtContact = (p) => fmtPhone(p) + (A.contacts[p] ? ` ${A.contacts[p]}` : "");
+// Save parent names for numbers (blank names are left alone)
+async function saveContacts(pairs) {
+  const rows = []; const seen = new Set();
+  for (const [phone, name] of pairs) { const n = (name || "").trim(); if (phone.length === 10 && n && !seen.has(phone) && A.contacts[phone] !== n) { seen.add(phone); rows.push({ phone, name: n }); } }
+  if (!rows.length) return;
+  await q(sb.from("camp_contacts").upsert(rows, { onConflict: "phone" }));
+  rows.forEach((r) => (A.contacts[r.phone] = r.name));
+}
+
+function pickDefaultDay() {
+  const days = daysOf(weekById(A.weekId));
+  const t = todayStr();
+  if (!days.includes(A.day)) A.day = days.includes(t) ? t : days[0] || "";
+}
+
+function renderAdmin() {
+  clearInterval(A.timer);
+  const tabs = isAdminRole()
+    ? [["today", "Attendance"], ["campers", "Campers"], ["docs", "Documents"], ["weeks", "Weeks"], ["staff", "Staff"], ["qr", "QR Code"]]
+    : [["docs", "Documents"]];
+  if (!tabs.some(([k]) => k === A.tab)) A.tab = tabs[0][0];
+  const yearOpts = `${[...new Set([...yearList(), A.year].filter((y) => y && y !== "all"))].sort().reverse().map((y) => `<option value="${y}" ${y === A.year ? "selected" : ""}>${y} camps</option>`).join("")}<option value="all" ${A.year === "all" ? "selected" : ""}>All years</option>`;
+  // computers: menu along the top
+  setNav(tabs.map(([k, l]) => `<button class="${A.tab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")
+    + `<span class="sp"></span><select class="yearsel" data-year aria-label="Camp year">${yearOpts}</select><button data-logout>Log out</button>`);
+  // phones: tab bar along the bottom, the rest under "More"
+  const main = isAdminRole() ? tabs.slice(0, 4) : tabs, extra = isAdminRole() ? tabs.slice(4) : [];
+  const short = { today: "Attendance", campers: "Campers", docs: "Documents", weeks: "Weeks" };
+  const tb = $("#tabbar"); tb.hidden = false;
+  tb.innerHTML = main.map(([k, l]) => `<button class="${A.tab === k ? "on" : ""}" data-tab="${k}">${icon(k)}<span>${short[k] || l}</span></button>`).join("")
+    + `<button class="${extra.some(([k]) => k === A.tab) ? "on" : ""}" id="moreBtn">${icon("more")}<span>More</span></button>`;
+  $("#sheet").innerHTML = `<div class="grab"></div>
+    ${extra.map(([k, l]) => `<button class="item ${A.tab === k ? "on" : ""}" data-tab="${k}">${icon(k)}${l}</button>`).join("")}
+    <label>Camp year</label><select data-year aria-label="Camp year">${yearOpts}</select>
+    <button class="item" data-logout style="margin-top:8px">${icon("out")}Log out${A.me ? ` <span class="muted small">(${esc(A.me)})</span>` : ""}</button>`;
+  const closeSheet = () => ($("#sheetBg").hidden = true);
+  $("#moreBtn").onclick = () => ($("#sheetBg").hidden = false);
+  $("#sheetBg").onclick = (e) => { if (e.target.id === "sheetBg") closeSheet(); };
+  setHeader(CAMP_NAME, `${A.role === "admin" ? "Admin" : "Staff"} · ${A.year === "all" ? "All years" : A.year + " camps"}`);
+  $("#app").innerHTML = `<div id="pane"></div>`;
+  document.querySelectorAll("[data-tab]").forEach((b) => (b.onclick = () => { closeSheet(); A.tab = b.dataset.tab; A.editing = null; renderAdmin(); window.scrollTo(0, 0); }));
+  document.querySelectorAll("[data-year]").forEach((sel) => (sel.onchange = (e) => { closeSheet(); setYear(e.target.value); renderAdmin(); }));
+  document.querySelectorAll("[data-logout]").forEach((b) => (b.onclick = async () => { closeSheet(); clearInterval(A.timer); await sb.auth.signOut(); renderLogin(); }));
+  ({ today: paneToday, campers: paneCampers, docs: paneDocs, weeks: paneWeeks, staff: paneStaff, qr: paneQR })[A.tab]();
+}
+
+/* ---------- Attendance ---------- */
+async function paneToday() {
+  const pane = $("#pane");
+  if (!pane) return;
+  if (!yw().length) { pane.innerHTML = `<div class="card empty">No camp weeks in ${yearLabel()} yet. Add them in the Weeks tab.</div>`; return; }
+  try {
+    A.checkins = A.day ? await q(sb.from("camp_checkins").select("id, camper:camper_id, in_at, in_by, out_at, out_by").eq("day", A.day)) : [];
+  } catch (e) { toast(errMsg(e), true); A.checkins = []; }
+  if (!pane.isConnected || A.tab !== "today") return; // user moved on while this loaded
+
+  const w = weekById(A.weekId);
+  const kids = A.campers.filter((c) => (c.weeks || []).includes(A.weekId));
+  const byKid = Object.fromEntries(A.checkins.map((c) => [c.camper, c]));
+  const isToday = A.day === todayStr();
+  const here = kids.filter((k) => byKid[k.id]?.in_at && !byKid[k.id]?.out_at).length;
+  const gone = kids.filter((k) => byKid[k.id]?.out_at).length;
+  const notYet = kids.length - here - gone;
+
+  pane.innerHTML = `
+    <div class="row noprint" style="margin-bottom:12px">
+      <select id="wk">${yw().map((x) => `<option value="${x.id}" ${x.id === A.weekId ? "selected" : ""}>${esc(wkLabel(x))} (${fmtRange(x)})</option>`).join("")}</select>
+      <select id="dy">${daysOf(w).map((d) => `<option value="${d}" ${d === A.day ? "selected" : ""}>${fmtDay(d)}${d === todayStr() ? " · today" : ""}</option>`).join("")}</select>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${notYet}</b><span>not in yet</span></div>
+      <div class="stat ok"><b>${here}</b><span>here now</span></div>
+      <div class="stat acc"><b>${gone}</b><span>picked up</span></div>
+    </div>
+    ${(() => { const n = kids.filter((k) => requiredMissing(k.docs).length).length; return n ? `<div class="small" style="margin:0 2px 8px;color:var(--bad);font-weight:600">${n} camper${n === 1 ? " can't" : "s can't"} be signed in by a parent yet (missing required documents). Tap a document once you've seen the confirmation email.</div>` : kids.length ? `<div class="small" style="margin:0 2px 8px;color:var(--ok);font-weight:600">Everyone has their required documents ✓</div>` : ""; })()}
+    <div class="card" style="padding:4px 14px">
+      ${kids.length ? `<table class="stack">
+        <thead><tr><th>Camper</th><th>In</th><th>Out</th><th class="noprint"></th></tr></thead>
+        <tbody>${kids.map((k) => {
+          const c = byKid[k.id] || {};
+          let act = "";
+          if (isToday && !c.in_at) act = `<button class="sm go" data-sign="in" data-k="${k.id}">Sign in</button>`;
+          else if (isToday && !c.out_at) act = `<button class="sm out" data-sign="out" data-k="${k.id}">Sign out</button>`;
+          if (c.id) act += ` <button class="sm danger" data-reset="${c.id}" title="Clear this day's record">Reset</button>`;
+          return `<tr>
+            <td class="full"><b>${esc(k.name)}</b>${k.notes ? `<div class="small muted">${esc(k.notes)}</div>` : ""}<div style="margin-top:5px">${docToggles(k)}</div></td>
+            <td data-l="In">${c.in_at ? `${fmtTime(c.in_at)}<div class="small muted">${esc(c.in_by)}</div>` : `<span class="muted">—</span>`}</td>
+            <td data-l="Out">${c.out_at ? `${fmtTime(c.out_at)}<div class="small muted">${esc(c.out_by)}</div>` : `<span class="muted">—</span>`}</td>
+            <td class="noprint acts" style="white-space:nowrap;text-align:right">${act.trim()}</td></tr>`;
+        }).join("")}</tbody></table>` : `<div class="empty">No campers enrolled in this week yet.</div>`}
+    </div>
+    <div class="between noprint"><span class="small muted">${isToday ? "Refreshes every 20 seconds." : ""}</span>
+      <span><button class="light sm" id="printBtn">Print</button> <button class="light sm" id="refresh">Refresh</button></span></div>`;
+
+  $("#wk").onchange = (e) => { A.weekId = e.target.value; pickDefaultDay(); paneToday(); };
+  $("#dy").onchange = (e) => { A.day = e.target.value; paneToday(); };
+  $("#refresh").onclick = paneToday;
+  $("#printBtn").onclick = () => window.print();
+  pane.querySelectorAll("[data-sign]").forEach((b) => (b.onclick = () => adminSign(b.dataset.k, b.dataset.sign, byKid[b.dataset.k])));
+  pane.querySelectorAll("[data-doc]").forEach((b) => (b.onclick = async () => { await toggleDoc(b.dataset.c, b.dataset.doc); paneToday(); }));
+  pane.querySelectorAll("[data-reset]").forEach((b) => (b.onclick = async () => {
+    if (!confirm("Clear this camper's sign-in/out for this day?")) return;
+    try { await q(sb.from("camp_checkins").delete().eq("id", b.dataset.reset)); paneToday(); } catch (e) { toast(errMsg(e), true); }
+  }));
+
+  clearInterval(A.timer);
+  if (isToday) A.timer = setInterval(() => { if (A.tab === "today" && !document.hidden && $("#pane")) paneToday(); }, 20000);
+}
+
+async function adminSign(camperId, action, existing) {
+  const kid = A.campers.find((c) => c.id === camperId);
+  const req = kid ? requiredMissing(kid.docs) : [];
+  if (action === "in" && req.length && !confirm(`${kid.name} is missing: ${req.map((d) => d.name).join(", ")}. Sign in anyway?`)) return;
+  const now = new Date().toISOString();
+  const patch = action === "in" ? { in_at: now, in_by: "Staff" } : { out_at: now, out_by: "Staff" };
+  try {
+    if (existing) await q(sb.from("camp_checkins").update(patch).eq("id", existing.id));
+    else await q(sb.from("camp_checkins").insert({ camper_id: camperId, week_id: A.weekId, day: A.day, ...patch }));
+    paneToday();
+  } catch (e) { toast(errMsg(e), true); }
+}
+
+/* ---------- Campers ---------- */
+function paneCampers() {
+  const pane = $("#pane");
+  if (A.editing) return camperForm();
+  if (A.bulk) return bulkForm();
+  const themes = themeList();
+  if (A.theme && !themes.some((t) => t.name === A.theme)) { A.theme = ""; A.filterWeek = ""; }
+  const theme = themes.find((t) => t.name === A.theme);
+  const week = weekById(A.filterWeek);
+  const cw = currentWeek();
+
+  // which campers the list shows: one week, one theme, or everyone
+  const scope = week ? A.campers.filter((c) => (c.weeks || []).includes(week.id))
+    : theme ? kidsInWeeks(theme.weeks.map((w) => w.id)) : yearCampers();
+  const qs = A.search.toLowerCase(), qd = digits(A.search);
+  const list = scope.filter((c) => !A.onlyMiss || requiredMissing(c.docs).length).filter((c) => !qs || c.name.toLowerCase().includes(qs) || c.phones.some((p) => (A.contacts[p] || "").toLowerCase().includes(qs)) || (qd.length >= 3 && c.phones.some((p) => p.includes(qd))));
+
+  const crumbs = `<div class="crumbs">
+      ${A.theme ? `<button data-crumb="all">All themes</button><span>›</span>` : `<b>All themes</b>`}
+      ${theme ? (week ? `<button data-crumb="theme">${esc(theme.name)}</button><span>›</span><b>${esc(week.name)}</b>` : `<b>${esc(theme.name)}</b>`) : ""}
+    </div>`;
+
+  let tiles = "";
+  if (!theme) {
+    tiles = yw().length ? `<div class="tiles">${themes.map((t) => {
+      const ids = t.weeks.map((w) => w.id);
+      const running = cw && ids.includes(cw.id);
+      return `<button class="tile ${running ? "now" : ""}" data-theme="${esc(t.name)}">
+        <span class="t">${esc(t.name)}</span>
+        <span class="m">${t.weeks.length} week${t.weeks.length === 1 ? "" : "s"} · ${fmtDay(t.weeks[0].start, { month: "short", day: "numeric" })} – ${fmtDay(t.weeks[t.weeks.length - 1].end, { month: "short", day: "numeric" })}</span>
+        <span class="k">${kidsInWeeks(ids).length} campers${running ? " · running now" : ""}</span></button>`;
+    }).join("")}</div>` : `<div class="card empty">No camp weeks in ${yearLabel()} yet. Add weeks (with a theme) in the Weeks tab.</div>`;
+  } else {
+    tiles = `<div class="tiles">${theme.weeks.map((w) => {
+      const n = A.campers.filter((c) => (c.weeks || []).includes(w.id)).length;
+      return `<button class="tile ${cw?.id === w.id ? "now" : ""}" data-week="${w.id}" style="${A.filterWeek === w.id ? "border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)" : ""}">
+        <span class="t">${esc(w.name)}</span>
+        <span class="m">${fmtDay(w.start)} – ${fmtDay(w.end)}</span>
+        <span class="k">${n} camper${n === 1 ? "" : "s"}${cw?.id === w.id ? " · this week" : ""}</span></button>`;
+    }).join("")}${theme.name !== NO_THEME ? `<button class="tile" data-addweek style="border-style:dashed;justify-content:center;align-items:center;color:var(--mut)"><span class="t" style="font-size:15px">+ Add a week</span></button>` : ""}</div>`;
+  }
+
+  const title = week ? `${esc(week.name)} campers` : theme ? `All ${esc(theme.name)} campers` : `All ${yearLabel()} campers`;
+  pane.innerHTML = `
+    ${crumbs}
+    ${tiles}
+    <div class="sechead"><h3>${title}</h3>
+      ${week ? `<button class="light sm" id="goAtt">Attendance for this week →</button>` : `<span class="small muted">${list.length} shown</span>`}</div>
+    <div class="row" style="margin-bottom:10px">
+      <label class="keep" style="margin:0;flex:0;white-space:nowrap"><input type="checkbox" id="onlyMiss" ${A.onlyMiss ? "checked" : ""}> Can't sign in yet</label>
+      <input id="srch" placeholder="Search camper, parent or phone" value="${esc(A.search)}">
+      <button id="addKid" style="flex:0;white-space:nowrap">+ Add camper</button>
+      <button id="addMany" class="light" style="flex:0;white-space:nowrap">+ Add several</button>
+    </div>
+    <div class="card" style="padding:4px 14px">
+      ${list.length ? `<table><tbody>${list.map((c) => `
+        <tr>
+          <td><b>${esc(c.name)}</b>
+            <div class="small muted">${c.phones.map(fmtContact).map(esc).join(" · ")}</div>
+            <div style="margin-top:5px">${docChips(c)}</div>
+            <div class="chips" style="margin-top:5px">${(c.weeks || []).map((id) => weekById(id)).filter((w) => w && (A.year === "all" || yearOf(w) === A.year)).sort((a, b) => a.start.localeCompare(b.start)).map((w) => `<span class="chip">${esc(wkLabel(w))}</span>`).join("")}</div>
+          </td>
+          <td style="text-align:right"><button class="light sm" data-edit="${c.id}">Edit</button></td>
+        </tr>`).join("")}</tbody></table>` : `<div class="empty">No campers${A.search ? " match" : " here yet"}.</div>`}
+    </div>
+    <p class="small muted center">${A.year === "all" ? "" : `${yw().length} week${yw().length === 1 ? "" : "s"} and ${yearCampers().length} campers in ${A.year} · `}${A.campers.length} camper${A.campers.length === 1 ? "" : "s"} across all years.${A.year === "all" ? "" : ` Returning camper? Switch to <b>All years</b>, open them, and tick this year's weeks.`}</p>`;
+
+  pane.querySelectorAll("[data-theme]").forEach((b) => (b.onclick = () => { A.theme = b.dataset.theme; A.filterWeek = ""; paneCampers(); }));
+  pane.querySelectorAll("[data-week]").forEach((b) => (b.onclick = () => { A.filterWeek = A.filterWeek === b.dataset.week ? "" : b.dataset.week; paneCampers(); }));
+  pane.querySelectorAll("[data-crumb]").forEach((b) => (b.onclick = () => {
+    if (b.dataset.crumb === "all") A.theme = "";
+    A.filterWeek = ""; paneCampers();
+  }));
+  if ($("[data-addweek]")) $("[data-addweek]").onclick = () => { A.prefillTheme = theme.name; A.tab = "weeks"; renderAdmin(); $("#wn")?.focus(); };
+  if ($("#goAtt")) $("#goAtt").onclick = () => { A.weekId = week.id; A.day = ""; pickDefaultDay(); A.tab = "today"; renderAdmin(); };
+  $("#onlyMiss").onchange = (e) => { A.onlyMiss = e.target.checked; paneCampers(); };
+  const s = $("#srch");
+  s.oninput = (e) => { A.search = e.target.value; const pos = s.selectionStart; paneCampers(); const n = $("#srch"); n.focus(); n.setSelectionRange(pos, pos); };
+  $("#addKid").onclick = () => {
+    const pre = week ? [week.id] : theme ? [] : (cw ? [cw.id] : []);
+    A.editing = { name: "", phones: [], weeks: pre, notes: "", docs: [] }; paneCampers();
+  };
+  $("#addMany").onclick = () => {
+    const pre = week ? [week.id] : theme ? [] : (cw ? [cw.id] : []);
+    A.bulk = { weeks: pre, rows: Array.from({ length: 5 }, () => (blankRow())) }; paneCampers();
+  };
+  pane.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => { A.editing = { ...A.campers.find((c) => c.id === b.dataset.edit) }; paneCampers(); }));
+}
+
+/* ---------- Add several campers at once ---------- */
+const blankRow = () => ({ name: "", p1: "", n1: "", p2: "", n2: "", bad: false });
+function bulkSync() { // copy what's typed into A.bulk before re-rendering
+  document.querySelectorAll(".bulk tbody tr").forEach((tr, i) => {
+    const r = A.bulk.rows[i]; if (!r) return;
+    r.name = tr.querySelector(".bn").value; r.p1 = tr.querySelector(".b1").value; r.n1 = tr.querySelector(".c1").value;
+    r.p2 = tr.querySelector(".b2").value; r.n2 = tr.querySelector(".c2").value;
+  });
+  A.bulk.weeks = [...document.querySelectorAll("#weekChecks input:checked")].map((i) => i.value);
+  A.bulk.docs = [...document.querySelectorAll("#docChecks input:checked")].map((i) => i.value);
+}
+function parsePasted(text) { // one kid per line: Camper name, phone, parent name, phone, parent name (tabs from a spreadsheet also work)
+  return text.split(/\r?\n/).map((line) => line.split(/\t|,|;/).map((x) => x.trim()).filter(Boolean)).filter((cells) => cells.length).map((cells) => {
+    const nameParts = [], phones = [], parents = [[], []];
+    for (const c of cells) {
+      const d = c.replace(/\D/g, "");
+      if (d.length >= 10) { if (phones.length < 2) phones.push(d.slice(-10)); }
+      else if (!d.length) { if (!phones.length) nameParts.push(c); else if (phones.length <= 2) parents[phones.length - 1].push(c); }
+    }
+    const nm = (i) => parents[i].join(" ") || (phones[i] ? A.contacts[phones[i]] || "" : "");
+    return { name: nameParts.join(" "), p1: phones[0] ? fmtPhone(phones[0]) : "", n1: nm(0), p2: phones[1] ? fmtPhone(phones[1]) : "", n2: nm(1), bad: false };
+  });
+}
+function bulkForm() {
+  const B = A.bulk;
+  const filled = B.rows.filter((r) => r.name.trim() || r.p1.trim() || r.p2.trim()).length;
+  $("#pane").innerHTML = `
+    <div class="card">
+      <h3>Add several campers</h3>
+      <div class="field"><label>Weeks these campers are attending</label>
+        <div class="checks" id="weekChecks">${yw().length ? themeList().map((t) => `<div style="margin-top:6px"><div class="small" style="font-weight:700">${esc(t.name)}</div>${t.weeks.map((w) => `<label><input type="checkbox" value="${w.id}" ${B.weeks.includes(w.id) ? "checked" : ""}> ${esc(w.name)} <span class="muted small">${fmtRange(w)}</span></label>`).join("")}</div>`).join("") : `<span class="muted small">No weeks yet. You can still add campers and pick weeks later.</span>`}</div>
+      </div>
+      <div class="field"><label>Documents already received for all of these campers <span style="font-weight:500">(optional)</span></label>
+        <div class="checks" id="docChecks">${DOCS.map((d) => `<label><input type="checkbox" value="${d.key}" ${(B.docs || []).includes(d.key) ? "checked" : ""}> ${esc(d.name)}</label>`).join("")}</div>
+      </div>
+      <label>Campers <span style="font-weight:500">(blank rows are skipped · ⤒ copies the parents from the row above, for siblings · parent names fill in for parents at sign-in)</span></label>
+      <table class="bulk">
+        <thead><tr><th></th><th>Camper name</th><th>Phone 1</th><th>Parent 1 name</th><th>Phone 2 (optional)</th><th>Parent 2 name</th><th></th></tr></thead>
+        <tbody>${B.rows.map((r, i) => `
+          <tr class="${r.bad ? "bad" : ""}">
+            <td class="n">${i + 1}</td>
+            <td class="nm"><input class="bn" value="${esc(r.name)}" placeholder="First and last name" autocomplete="off"></td>
+            <td><input class="b1" type="tel" inputmode="tel" value="${esc(r.p1)}" placeholder="(303) 555-1234"></td>
+            <td><input class="c1" value="${esc(r.n1)}" placeholder="Parent name"></td>
+            <td><input class="b2" type="tel" inputmode="tel" value="${esc(r.p2)}" placeholder="2nd phone (optional)"></td>
+            <td><input class="c2" value="${esc(r.n2)}" placeholder="2nd parent name"></td>
+            <td style="white-space:nowrap">${i ? `<button class="ghost sm" data-same="${i}" title="Same phones as row above" aria-label="Copy phones from row above">⤒</button>` : ""}<button class="ghost sm" data-rm="${i}" aria-label="Remove row">✕</button></td>
+          </tr>`).join("")}</tbody>
+      </table>
+      <div class="row" style="margin:8px 0 14px;flex-wrap:wrap">
+        <button class="light sm" id="more1" style="flex:0;white-space:nowrap">+ 1 row</button>
+        <button class="light sm" id="more5" style="flex:0;white-space:nowrap">+ 5 rows</button>
+        <span></span>
+      </div>
+      <details style="margin-bottom:14px">
+        <summary class="small" style="cursor:pointer;font-weight:600;color:var(--acc)">Paste a list instead (from a spreadsheet or registration form)</summary>
+        <p class="small muted" style="margin:8px 0">One camper per line: camper name, phone, parent name, and optionally a second phone and parent. Columns copied from Excel or Google Sheets work too.</p>
+        <textarea id="paste" rows="5" placeholder="Ava Smith, 303-555-0101, Jen Smith, 720-555-0102, Mark Smith&#10;Ben Smith, 303-555-0101, Jen Smith"></textarea>
+        <div style="margin-top:8px"><button class="light sm" id="fill">Fill rows from list</button></div>
+      </details>
+      <div class="row">
+        <button class="light" id="bCancel" type="button">Cancel</button>
+        <button id="bSave" type="button">Save ${filled ? filled + " " : ""}camper${filled === 1 ? "" : "s"}</button>
+      </div>
+    </div>`;
+
+  const pane = $("#pane");
+  const refresh = () => { bulkSync(); bulkForm(); };
+  pane.querySelectorAll(".bulk .b1, .bulk .b2").forEach((inp) => inp.addEventListener("change", () => {
+    const nm = inp.closest("td").nextElementSibling.querySelector("input"), known = A.contacts[digits(inp.value)];
+    if (known && !nm.value.trim()) nm.value = known;
+  }));
+  pane.querySelectorAll(".bulk input").forEach((inp) => {
+    inp.addEventListener("change", () => { bulkSync(); const n = A.bulk.rows.filter((r) => r.name.trim() || r.p1.trim() || r.p2.trim()).length; $("#bSave").textContent = `Save ${n ? n + " " : ""}camper${n === 1 ? "" : "s"}`; });
+  });
+  // Enter jumps to the next row's name (adds a row at the end)
+  pane.querySelectorAll(".bulk tbody tr").forEach((tr, i) => tr.querySelectorAll("input").forEach((inp) => inp.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return; e.preventDefault();
+    if (i === A.bulk.rows.length - 1) { bulkSync(); A.bulk.rows.push(blankRow()); bulkForm(); }
+    document.querySelectorAll(".bulk .bn")[i + 1]?.focus();
+  })));
+  pane.querySelectorAll("[data-same]").forEach((b) => (b.onclick = () => {
+    bulkSync(); const i = +b.dataset.same; const r = A.bulk.rows[i], up = A.bulk.rows[i - 1]; r.p1 = up.p1; r.n1 = up.n1; r.p2 = up.p2; r.n2 = up.n2; bulkForm();
+    document.querySelectorAll(".bulk .bn")[i]?.focus();
+  }));
+  pane.querySelectorAll("[data-rm]").forEach((b) => (b.onclick = () => {
+    bulkSync(); A.bulk.rows.splice(+b.dataset.rm, 1); if (!A.bulk.rows.length) A.bulk.rows.push(blankRow()); bulkForm();
+  }));
+  $("#more1").onclick = () => { bulkSync(); A.bulk.rows.push(blankRow()); bulkForm(); document.querySelectorAll(".bulk .bn")[A.bulk.rows.length - 1]?.focus(); };
+  $("#more5").onclick = () => { bulkSync(); for (let i = 0; i < 5; i++) A.bulk.rows.push(blankRow()); bulkForm(); };
+  $("#fill").onclick = () => {
+    const rows = parsePasted($("#paste").value);
+    if (!rows.length) return toast("Nothing to fill. Paste one camper per line.", true);
+    bulkSync();
+    A.bulk.rows = [...A.bulk.rows.filter((r) => r.name.trim() || r.p1.trim() || r.p2.trim()), ...rows];
+    bulkForm(); toast(`Filled ${rows.length} row${rows.length === 1 ? "" : "s"}. Check them, then Save.`);
+  };
+  $("#bCancel").onclick = () => { A.bulk = null; paneCampers(); };
+  $("#bSave").onclick = async () => {
+    bulkSync();
+    const rows = A.bulk.rows.filter((r) => r.name.trim() || r.p1.trim() || r.p2.trim());
+    if (!rows.length) return toast("Type at least one camper", true);
+    let bad = 0;
+    const items = rows.map((r) => {
+      const phones = [...new Set([r.p1, r.p2].filter((x) => x.trim()).map(digits))];
+      r.bad = !r.name.trim() || !phones.length || phones.some((p) => p.length !== 10);
+      if (r.bad) bad++;
+      const docs = [...(A.bulk.docs || [])];
+      return { name: r.name.trim(), phones, notes: "", docs, docs_meta: docsMetaFor(docs, [], {}) };
+    });
+    if (bad) { bulkForm(); return toast(`${bad} row${bad === 1 ? " needs" : "s need"} a name and a 10-digit phone number`, true); }
+    const weeks = A.bulk.weeks;
+    $("#bSave").disabled = true;
+    try {
+      const created = await q(sb.from("camp_campers").insert(items).select("id"));
+      if (weeks.length) await q(sb.from("camp_enrollments").insert(created.flatMap((c) => weeks.map((w) => ({ camper_id: c.id, week_id: w })))));
+      await saveContacts(rows.flatMap((r) => [[digits(r.p1), r.n1], [digits(r.p2), r.n2]]));
+      created.forEach((c, i) => A.campers.push({ id: c.id, ...items[i], weeks: [...weeks] }));
+      A.campers.sort((a, b) => a.name.localeCompare(b.name));
+      A.bulk = null; paneCampers(); toast(`Added ${created.length} camper${created.length === 1 ? "" : "s"}`);
+    } catch (e) { $("#bSave").disabled = false; toast(errMsg(e), true); }
+  };
+  if (!document.activeElement || document.activeElement === document.body) document.querySelector(".bulk .bn")?.focus();
+}
+
+function camperForm() {
+  const c = A.editing;
+  const phones = c.phones.length ? c.phones : [""];
+  $("#pane").innerHTML = `
+    <div class="card" style="max-width:620px;margin:0 auto 12px">
+      <h3>${c.id ? "Edit camper" : "Add camper"}</h3>
+      <div class="field"><label>Camper name</label><input id="cn" value="${esc(c.name)}" placeholder="First and last name"></div>
+      <div class="field"><label>Parents / guardians (phone number + name)</label>
+        <div id="phones">${phones.map(phoneRow).join("")}</div>
+        <button class="light sm" id="addPh" type="button">+ Add another number</button>
+        <div class="small muted" style="margin-top:6px">Any of these numbers can sign this camper in and out. The same number can be used on several campers (siblings).</div>
+      </div>
+      <div class="field"><label>Weeks attending${A.year === "all" ? "" : ` in ${A.year}`}</label>
+        ${A.year !== "all" && (c.weeks || []).some((id) => weekById(id) && yearOf(weekById(id)) !== A.year) ? `<div class="small muted" style="margin-bottom:4px">Also attended: ${(c.weeks || []).map(weekById).filter((w) => w && yearOf(w) !== A.year).map((w) => esc(`${yearOf(w)} ${w.name}${w.theme ? " · " + w.theme : ""}`)).join(", ")}</div>` : ""}
+        <div class="checks" id="weekChecks">${yw().length ? themeList().map((t) => `<div style="margin-top:8px"><div class="small" style="font-weight:700">${esc(t.name)}</div>${t.weeks.map((w) => `<label><input type="checkbox" value="${w.id}" ${(c.weeks || []).includes(w.id) ? "checked" : ""}> ${esc(w.name)} <span class="muted small">${fmtRange(w)}</span></label>`).join("")}</div>`).join("") : `<span class="muted small">No weeks yet. Add them in the Weeks tab.</span>`}</div>
+      </div>
+      <div class="field"><label>Required documents received</label>
+        <div class="checks" id="docChecks">${DOCS.map((d) => `<label><input type="checkbox" value="${d.key}" ${(c.docs || []).includes(d.key) ? "checked" : ""}> ${esc(d.name)} <span class="muted small">${d.required ? "required" : "optional"}</span> <a class="small" href="${esc(d.url)}" target="_blank" rel="noopener" style="color:var(--acc)">open</a></label>`).join("")}</div>
+      </div>
+      <div class="field"><label>Notes (optional: allergies, pickup notes…)</label><textarea id="cnotes" rows="2">${esc(c.notes)}</textarea></div>
+      <div class="row">
+        ${c.id ? `<button class="danger" id="del" type="button" style="flex:0">Delete</button>` : ""}
+        <button class="light" id="cancel" type="button">Cancel</button>
+        <button id="save" type="button">Save</button>
+      </div>
+    </div>`;
+
+  const bindRemove = () => document.querySelectorAll("[data-rmph]").forEach((b) => (b.onclick = () => {
+    if (document.querySelectorAll(".ph").length > 1) b.parentElement.remove(); else b.parentElement.querySelectorAll("input").forEach((i) => (i.value = ""));
+  }));
+  bindRemove();
+  $("#addPh").onclick = () => { $("#phones").insertAdjacentHTML("beforeend", phoneRow("")); bindRemove(); $("#phones").lastElementChild.querySelector("input").focus(); };
+  $("#cancel").onclick = () => { A.editing = null; paneCampers(); };
+  if (c.id) $("#del").onclick = async () => {
+    if (!confirm(`Delete ${c.name}? Their sign-in history is deleted too.`)) return;
+    try { await q(sb.from("camp_campers").delete().eq("id", c.id)); A.campers = A.campers.filter((x) => x.id !== c.id); A.editing = null; paneCampers(); toast("Deleted"); }
+    catch (e) { toast(errMsg(e), true); }
+  };
+  $("#save").onclick = async () => {
+    const name = $("#cn").value.trim();
+    const pairs = [...document.querySelectorAll(".ph")].filter((i) => i.value.trim()).map((i) => [digits(i.value), i.parentElement.querySelector(".pn").value]);
+    const nums = [...new Set(pairs.map(([n]) => n))];
+    if (!name) return toast("Enter the camper's name", true);
+    if (!nums.length) return toast("Add at least one phone number", true);
+    if (nums.some((n) => n.length !== 10)) return toast("Each phone number needs 10 digits", true);
+    const data = { name, phones: nums, notes: $("#cnotes").value.trim() };
+    const shown = new Set(yw().map((w) => w.id));
+    const weeks = [...(c.weeks || []).filter((id) => !shown.has(id)), ...[...document.querySelectorAll("#weekChecks input:checked")].map((i) => i.value)];
+    data.docs = [...document.querySelectorAll("#docChecks input:checked")].map((i) => i.value);
+    data.docs_meta = docsMetaFor(data.docs, c.docs || [], c.docs_meta || {});
+    try {
+      const row = c.id
+        ? await q(sb.from("camp_campers").update(data).eq("id", c.id).select("id").single())
+        : await q(sb.from("camp_campers").insert(data).select("id").single());
+      // replace this camper's week enrollments
+      await q(sb.from("camp_enrollments").delete().eq("camper_id", row.id));
+      if (weeks.length) await q(sb.from("camp_enrollments").insert(weeks.map((w) => ({ camper_id: row.id, week_id: w }))));
+      await saveContacts(pairs);
+      const rec = { id: row.id, ...data, weeks };
+      const i = A.campers.findIndex((x) => x.id === rec.id);
+      if (i >= 0) A.campers[i] = rec; else A.campers.push(rec);
+      A.campers.sort((a, b) => a.name.localeCompare(b.name));
+      toast(c.id ? "Saved" : `Added ${name}`);
+      A.editing = null; paneCampers();
+    } catch (e) { toast(errMsg(e), true); }
+  };
+}
+function phoneRow(p) {
+  return `<div class="row" style="margin-bottom:6px;flex-wrap:wrap"><input class="ph" type="tel" inputmode="tel" placeholder="(303) 555-1234" value="${esc(p ? fmtPhone(p) : "")}" style="flex:1 1 150px"><input class="pn" placeholder="Parent name (fills in at sign-in)" value="${esc(p ? A.contacts[p] || "" : "")}" style="flex:1 1 180px"><button class="ghost sm" data-rmph type="button" style="flex:0" aria-label="Remove number">✕</button></div>`;
+}
+
+/* ---------- Weeks ---------- */
+function paneWeeks() {
+  const pane = $("#pane");
+  const cw = currentWeek();
+  pane.innerHTML = `
+    <div class="card">
+      <h3 id="wkTitle">Add a week</h3>
+      <div class="row field">
+        <div><label>Week name</label><input id="wn" placeholder="Week 1"></div>
+        <div><label>Theme</label><input id="wt" list="themeOpts" placeholder="Boulder Bash" value="${esc(A.prefillTheme || "")}">
+          <datalist id="themeOpts">${themeList().filter((t) => t.name !== NO_THEME).map((t) => `<option value="${esc(t.name)}">`).join("")}</datalist></div>
+      </div>
+      <div class="row field">
+        <div><label>First day</label><input id="ws" type="date"></div>
+        <div><label>Last day</label><input id="we" type="date"></div>
+      </div>
+      <div class="row"><button class="light" id="wCancel" type="button" style="display:none">Cancel</button><button id="wSave">Add week</button></div>
+    </div>
+    <div class="card" style="padding:4px 14px">
+      ${yw().length ? `<table><tbody>${yw().map((w) => `
+        <tr>
+          <td><b>${esc(w.name)}</b> ${w.theme ? `<span class="chip" style="margin-left:4px">${esc(w.theme)}</span>` : ""} ${cw?.id === w.id ? `<span class="pill in" style="margin:0 0 0 4px">This week</span>` : ""}
+            <div class="small muted">${fmtDay(w.start)} – ${fmtDay(w.end)} · ${A.campers.filter((c) => (c.weeks || []).includes(w.id)).length} campers</div></td>
+          <td style="text-align:right;white-space:nowrap"><button class="light sm" data-wedit="${w.id}">Edit</button> <button class="danger sm" data-wdel="${w.id}">Delete</button></td>
+        </tr>`).join("")}</tbody></table>` : `<div class="empty">No camp weeks in ${yearLabel()} yet.</div>`}
+    </div>
+    <p class="small muted center">Parents scanning the QR code land on whichever week includes today's date.</p>`;
+  A.prefillTheme = "";
+
+  let editId = null;
+  $("#wSave").onclick = async () => {
+    const data = { name: $("#wn").value.trim(), theme: $("#wt").value.trim(), start_date: $("#ws").value, end_date: $("#we").value };
+    if (!data.name || !data.start_date || !data.end_date) return toast("Fill in name and both dates", true);
+    if (data.end_date < data.start_date) return toast("Last day is before first day", true);
+    const clash = A.weeks.find((w) => w.id !== editId && w.start <= data.end_date && w.end >= data.start_date);
+    if (clash && !confirm(`These dates overlap "${clash.name}". Parents only see one week per day. Save anyway?`)) return;
+    try {
+      if (editId) await q(sb.from("camp_weeks").update(data).eq("id", editId)); else await q(sb.from("camp_weeks").insert(data));
+      await loadBase();
+      const y = data.start_date.slice(0, 4);
+      if (A.year !== "all" && y !== A.year) { setYear(y); toast(`Saved. Switched to ${y} camps`); renderAdmin(); return; }
+      if (!weekById(A.weekId)) setYear(A.year);
+      toast("Saved"); paneWeeks();
+    } catch (e) { toast(errMsg(e), true); }
+  };
+  $("#wCancel").onclick = paneWeeks;
+  pane.querySelectorAll("[data-wedit]").forEach((b) => (b.onclick = () => {
+    const w = weekById(b.dataset.wedit); editId = w.id;
+    $("#wn").value = w.name; $("#wt").value = w.theme || ""; $("#ws").value = w.start; $("#we").value = w.end;
+    $("#wkTitle").textContent = "Edit week"; $("#wSave").textContent = "Save week"; $("#wCancel").style.display = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  pane.querySelectorAll("[data-wdel]").forEach((b) => (b.onclick = async () => {
+    const w = weekById(b.dataset.wdel);
+    if (!confirm(`Delete "${w.name}"? Its sign-in history is deleted too. Campers stay.`)) return;
+    try {
+      await q(sb.from("camp_weeks").delete().eq("id", w.id));
+      await loadBase(); if (A.weekId === w.id) { A.weekId = ""; setYear(A.year); }
+      paneWeeks();
+    } catch (e) { toast(errMsg(e), true); }
+  }));
+}
+
+/* ---------- QR code ---------- */
+function paneQR() {
+  const url = DEMO ? demoParentUrl() : location.origin + location.pathname;
+  let svg = "";
+  try { const qr = qrcode(0, "M"); qr.addData(url); qr.make(); svg = qr.createSvgTag(10, 20); } catch { svg = "<p>QR library didn't load.</p>"; }
+  $("#pane").innerHTML = `
+    <div class="card center" style="max-width:520px;margin:0 auto 12px">
+      <img class="qrlogo" src="${LOGO_URL}" alt="Übergrippen" onerror="this.remove()">
+      <h2 style="margin:4px 0">Camp Check-In · Denver</h2>
+      <p style="margin:0 0 6px;font-size:17px">Scan to sign your camper in &amp; out</p>
+      <div class="qr">${svg}</div>
+      <p class="small muted" style="word-break:break-all">${esc(url)}</p>
+    </div>
+    <div class="noprint" style="max-width:520px;margin:0 auto">
+      <button class="block" id="pr">Print sign</button>
+      <p class="small muted center">One QR code works all summer. It always opens the week that matches today's date.</p>
+    </div>`;
+  $("#pr").onclick = () => window.print();
+}
+
+/* ===== Router ===== */
+function route() { location.hash.startsWith("#admin") ? adminStart() : parentStart(); }
+window.addEventListener("hashchange", route);
+if (DEMO) demoInit();
+route();
+</script>
+</body>
+</html>

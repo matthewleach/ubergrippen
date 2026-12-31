@@ -1,0 +1,84 @@
+/* ======================================================================
+   Übergrippen family theme for League (the member app).
+   Same look as the other UG apps: stone page, white cards, ink text,
+   white top bar with a stripe in League's own colour (teal), dark tab bar.
+   Only applies while the member app is showing (body:has(.shell)), so the
+   TV board and the Admin screens keep their own dark look.
+   ====================================================================== */
+body:has(.shell) {
+  color-scheme: light;
+  --lg: #00586F;                 /* League's colour */
+  --tx: #231f20; --mu: #5b6166; --ink: #231f20;
+  --card: #ffffff; --line: #e4e2dd;
+  background: #f2f1ee; color: #231f20;
+}
+body:has(.shell) a { color: var(--lg); }
+body:has(.shell) .col { background: #f2f1ee; }
+
+/* Top bar: white, dark logo, teal stripe */
+body:has(.shell) .top { background: #fff; color: #231f20; backdrop-filter: none; border-bottom: 4px solid var(--lg); }
+body:has(.shell) .top img.logo, body:has(.shell) .top > img { content: url(../../assets/ubergrippen-logo.png); }
+body:has(.shell) .tb:hover { background: rgba(35,31,32,.08); }
+body:has(.shell) .demo { border-color: rgba(35,31,32,.35); }
+
+/* Bottom tab bar: dark like every UG app, active tab in teal-on-dark (light teal for contrast) */
+body:has(.shell) .nav { background: #231f20; border-top: 0; box-shadow: 0 -6px 18px rgba(0,0,0,.18); }
+body:has(.shell) .nav button { color: #c9c5bd; }
+body:has(.shell) .nav button.on { color: #fff; box-shadow: inset 0 3px 0 #4fb3c9; }
+
+/* Desktop demo people list */
+body:has(.shell) .side .who:hover { background: rgba(35,31,32,.06); }
+body:has(.shell) .side .who.on { background: #e3eef1; }
+body:has(.shell) .side img { content: url(../../assets/ubergrippen-logo.png); }
+
+/* Cards, buttons, chips, inputs */
+body:has(.shell) .card, body:has(.shell) .go { background: #fff; border: 1px solid var(--line); box-shadow: none; }
+body:has(.shell) .btn { background: rgba(35,31,32,.07); }
+body:has(.shell) .btn:hover { background: rgba(35,31,32,.12); }
+body:has(.shell) .btn.p { background: var(--lg); color: #fff; }
+body:has(.shell) .btn.bad { color: #b3261e; }
+body:has(.shell) .chip { background: rgba(35,31,32,.07); }
+body:has(.shell) .seg { background: #e9e7e2; }
+body:has(.shell) .seg button.on, body:has(.shell) .tog.on { background: #231f20; color: #fff; border-color: #231f20; }
+body:has(.shell) .tog { border-color: rgba(35,31,32,.25); }
+body:has(.shell) .in { background: #fff; border-color: rgba(35,31,32,.22); }
+body:has(.shell) .in::placeholder { color: #8a8f94; }
+body:has(.shell) .pick:hover { background: rgba(35,31,32,.05); }
+body:has(.shell) .res button, body:has(.shell) .bx button { border-color: rgba(35,31,32,.25); }
+body:has(.shell) .bx button { color: #7a5a0e; }
+body:has(.shell) .step button, body:has(.shell) .coin { background: #231f20; color: #fff; }
+body:has(.shell) .coin.none, body:has(.shell) .go.none .coin { background: transparent; color: var(--mu); box-shadow: inset 0 0 0 2px rgba(35,31,32,.25); }
+body:has(.shell) .go.none { background: rgba(35,31,32,.04); }
+body:has(.shell) .go.flash .coin { background: #231f20; color: var(--ye); }
+body:has(.shell) .sw::after { background: radial-gradient(circle at 15px 15px, #fff 0 11px, transparent 12px), rgba(35,31,32,.28); }
+
+/* Avatars, bars, rings, movement arrows */
+body:has(.shell) .av.ghost { border-color: rgba(35,31,32,.35); }
+body:has(.shell) .stack .av { box-shadow: 0 0 0 2.5px #fff; }
+body:has(.shell) .bar, body:has(.shell) .steps i { background: rgba(35,31,32,.1); }
+body:has(.shell) .ring svg { stroke: rgba(35,31,32,.1); }
+body:has(.shell) .mv.up { color: #1f8a4c; }
+body:has(.shell) .mv.dn { color: #b3261e; }
+
+/* Home screen */
+body:has(.shell) .hero p { color: #3b3f48; }
+body:has(.shell) .acts3 button { color: #231f20; }
+body:has(.shell) .acts3 button:nth-child(1) { background: var(--lg); color: #fff; }
+body:has(.shell) .acts3 button:nth-child(3) { background: #fff; border: 1px solid var(--line); }
+body:has(.shell) .pass { background: #fff; color: #231f20; border: 1px solid var(--line); }
+
+/* Pieces that sit on a dark or teal background keep light text */
+body:has(.shell) .fg2, body:has(.shell) .pt, body:has(.shell) .mine em { color: #F4F8F8; }
+body:has(.shell) .pt .pair .av { box-shadow: 0 0 0 5px #fff; }
+
+/* Sheets (pop-ups) and toasts */
+body:has(.shell) .sh, body:has(.shell) .sh .foot { background: #fff; color: #231f20; }
+body:has(.shell) .toast { background: #231f20; color: #fff; }
+body:has(.shell) .toast.bad { background: #fde4e2; color: #231f20; }
+
+/* Yellow text is too light on white: use deep gold instead. The flash-grade card stays dark. */
+body:has(.shell) .lk, body:has(.shell) .pts, body:has(.shell) .pct, body:has(.shell) .tip,
+body:has(.shell) .go.clean .end, body:has(.shell) .go .prj[aria-pressed=true], body:has(.shell) .card.pj > svg:first-child { color: #8a6410; }
+body:has(.shell) .card.pj.on > svg:first-child { color: #231f20; }
+body:has(.shell) .fg2 { background: #231f20; border-color: #231f20; color: #F4F8F8; }
+body:has(.shell) .fg2 .mu, body:has(.shell) .fg2 p { color: #c9c5bd; }

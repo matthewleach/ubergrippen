@@ -1,0 +1,33 @@
+{
+  "_note": "Encouragement library. Messages are picked by context and rotated so the same one doesn't repeat back to back. Keep them calm and adult; never claim improvements the data doesn't show.",
+  "version": 1,
+  "categories": {
+    "greetReady": ["Ready to climb?", "There's always something new to discover."],
+    "greetFirst": ["Every great climber starts somewhere."],
+    "greetNewWeek": ["A new week. New possibilities."],
+    "greetWelcomeBack": ["Welcome back. Your journey continues."],
+    "greetDone": ["Your climbing journey continues.", "There's always something new to discover."],
+    "identity": [
+      "Every climber starts somewhere.",
+      "You don't have to climb harder to become a better climber.",
+      "Your journey belongs to you.",
+      "There is no single way to be a climber.",
+      "You're building habits that will serve you for years.",
+      "Climb smarter, not harder."
+    ],
+    "firstVisit": ["Every great climber started with their first climb.", "Welcome to the wall. Every climber starts somewhere."],
+    "newWeek": ["A fresh week on the wall. Show up, learn one thing, practice it.", "New week, one new skill. That's plenty."],
+    "goalAchieved": ["You made time for yourself this week. Nice work!", "You showed up. That matters.", "Weekly goal reached. Enjoy the rest of your week."],
+    "lessonCompleted": ["One more idea to take to the wall.", "Learning how to move is how climbers are made."],
+    "techniquePracticed": ["Small changes in movement can make a big difference.", "Practice is where reading turns into climbing."],
+    "achievementEarned": ["A milestone worth celebrating.", "Look how far you've come."],
+    "missedGoal": ["Life gets busy. Your next opportunity to climb is still waiting.", "Every visit counts. Ready for a fresh week?"],
+    "plannedBreak": ["Enjoy your break. Everything you've accomplished is still here.", "Breaks are part of a sustainable routine."],
+    "returnAfterBreak": ["Welcome back. Everything you've accomplished is still yours.", "Good to see you. Start gently and enjoy being back on the wall."],
+    "recovery": ["Taking time to recover is part of a sustainable climbing routine.", "Rest is training too."],
+    "programCompletion": ["Your first summit is complete. Your climbing journey continues."],
+    "experienced": ["Even experienced climbers can discover more efficient ways to move."],
+    "sessionHeadline": ["Great work today!", "Nice session!", "Another visit in the books."],
+    "reflectionPrompts": ["What felt better today?", "Did a particular movement feel easier?", "What did you learn?", "What are you proud of?", "What would you like to try next time?"]
+  }
+}

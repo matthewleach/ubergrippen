@@ -1,0 +1,388 @@
+{
+  "id": "90-day-foundations",
+  "title": "The 90-Day Climbing Journey",
+  "tagline": "Climb smarter. Move better. Build confidence. Enjoy the journey.",
+  "version": 1,
+  "lengthDays": 90,
+  "phases": [
+    {
+      "id": "foundation",
+      "title": "Foundation",
+      "fromDay": 1,
+      "toDay": 30,
+      "focus": "Getting comfortable, learning essential movements and building a routine."
+    },
+    {
+      "id": "development",
+      "title": "Development",
+      "fromDay": 31,
+      "toDay": 60,
+      "focus": "Movement efficiency, body position, breathing, route reading and confidence."
+    },
+    {
+      "id": "progression",
+      "title": "Progression",
+      "fromDay": 61,
+      "toDay": 90,
+      "focus": "Pacing, endurance, problem solving, independent climbing and lasting habits."
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Start Strong",
+      "technique": "footwork",
+      "lessons": [
+        {
+          "id": "warm-up-for-climbing",
+          "file": "warm-up-for-climbing.md"
+        },
+        {
+          "id": "why-we-start-with-ropes",
+          "file": "why-we-start-with-ropes.md"
+        },
+        {
+          "id": "climb-with-your-feet",
+          "file": "week-01.md"
+        },
+        {
+          "id": "climb-down-fall-safely",
+          "file": "climb-down-fall-safely.md"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Trust Your Feet",
+      "technique": "silent-feet",
+      "lessons": [
+        {
+          "id": "watch-your-feet",
+          "file": "watch-your-feet.md"
+        },
+        {
+          "id": "silent-feet",
+          "file": "week-02.md"
+        },
+        {
+          "id": "feet-first",
+          "file": "feet-first.md"
+        },
+        {
+          "id": "soreness-vs-pain",
+          "file": "soreness-vs-pain.md"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "Balance and Weight Transfer",
+      "technique": "weight-transfer",
+      "lessons": [
+        {
+          "id": "understanding-weight-transfer",
+          "file": "understanding-weight-transfer.md"
+        },
+        {
+          "id": "balance-before-you-reach",
+          "file": "balance-before-you-reach.md"
+        },
+        {
+          "id": "feet-and-hips-together",
+          "file": "feet-and-hips-together.md"
+        },
+        {
+          "id": "move-slow-stay-in-control",
+          "file": "move-slow-stay-in-control.md"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "Grip and Energy",
+      "technique": "grip",
+      "lessons": [
+        {
+          "id": "relax-your-grip",
+          "file": "week-03.md"
+        },
+        {
+          "id": "straight-arms-and-resting",
+          "file": "week-04.md"
+        },
+        {
+          "id": "the-try-hard-switch",
+          "file": "the-try-hard-switch.md"
+        },
+        {
+          "id": "open-hand-first",
+          "file": "open-hand-first.md"
+        },
+        {
+          "id": "dont-redline",
+          "file": "dont-redline.md"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Hips and Turning",
+      "technique": "hips",
+      "lessons": [
+        {
+          "id": "move-your-hips",
+          "file": "week-05.md"
+        },
+        {
+          "id": "backsteps-and-pivots",
+          "file": "backsteps-and-pivots.md"
+        },
+        {
+          "id": "flagging-and-counterbalance",
+          "file": "flagging-and-counterbalance.md"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Read and Plan",
+      "technique": "route-reading",
+      "lessons": [
+        {
+          "id": "read-before-you-climb",
+          "file": "week-07.md"
+        },
+        {
+          "id": "rave-routine",
+          "file": "rave-routine.md"
+        },
+        {
+          "id": "plan-moves-and-rests",
+          "file": "plan-moves-and-rests.md"
+        },
+        {
+          "id": "come-down-and-reassess",
+          "file": "come-down-and-reassess.md"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "title": "Breathe and Rest",
+      "technique": "breathing",
+      "lessons": [
+        {
+          "id": "remember-to-breathe",
+          "file": "week-06.md"
+        },
+        {
+          "id": "rest-routine",
+          "file": "rest-routine.md"
+        },
+        {
+          "id": "shakeouts-and-microrests",
+          "file": "shakeouts-and-microrests.md"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "title": "Flow",
+      "technique": "flow",
+      "lessons": [
+        {
+          "id": "find-your-flow",
+          "file": "week-08.md"
+        },
+        {
+          "id": "sticky-hands-one-touch",
+          "file": "sticky-hands-one-touch.md"
+        },
+        {
+          "id": "combining-movement-techniques",
+          "file": "combining-movement-techniques.md"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "title": "Holds and Terrain",
+      "technique": "hold-types",
+      "lessons": [
+        {
+          "id": "understand-your-grip",
+          "file": "week-09.md"
+        },
+        {
+          "id": "wall-angles-and-terrain",
+          "file": "wall-angles-and-terrain.md"
+        },
+        {
+          "id": "foot-swaps-and-smearing",
+          "file": "foot-swaps-and-smearing.md"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "title": "Energy and Pacing",
+      "technique": "pacing",
+      "lessons": [
+        {
+          "id": "energy-and-forearm-pump",
+          "file": "energy-and-forearm-pump.md"
+        },
+        {
+          "id": "pace-yourself",
+          "file": "week-10.md"
+        },
+        {
+          "id": "endurance-without-exhaustion",
+          "file": "endurance-without-exhaustion.md"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "title": "Problem Solving",
+      "technique": "projecting",
+      "lessons": [
+        {
+          "id": "become-a-problem-solver",
+          "file": "week-11.md"
+        },
+        {
+          "id": "finding-different-solutions",
+          "file": "finding-different-solutions.md"
+        },
+        {
+          "id": "projecting-with-friends",
+          "file": "projecting-with-friends.md"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "title": "Climb for Life",
+      "technique": "recovery",
+      "lessons": [
+        {
+          "id": "climb-for-life",
+          "file": "week-12.md"
+        },
+        {
+          "id": "strength-training-for-climbers",
+          "file": "strength-training-for-climbers.md"
+        },
+        {
+          "id": "yoga-mobility-and-balanced-fitness",
+          "file": "yoga-mobility-and-balanced-fitness.md"
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "title": "Look How Far You've Come",
+      "lessons": [
+        {
+          "id": "look-how-far-youve-come",
+          "file": "week-13.md"
+        },
+        {
+          "id": "becoming-your-own-coach",
+          "file": "becoming-your-own-coach.md"
+        },
+        {
+          "id": "your-next-climbing-journey",
+          "file": "your-next-climbing-journey.md"
+        }
+      ]
+    }
+  ],
+  "assessmentDays": [
+    0,
+    30,
+    60,
+    90
+  ],
+  "completionCriteria": {
+    "_note": "Configurable milestones, not validated requirements. Grades are never required.",
+    "showUpWeeks": 10,
+    "lessonsCompleted": 10,
+    "techniquesPracticed": 8,
+    "finalReflection": true
+  },
+  "techniques": [
+    {
+      "id": "footwork",
+      "label": "Footwork"
+    },
+    {
+      "id": "silent-feet",
+      "label": "Silent feet"
+    },
+    {
+      "id": "grip",
+      "label": "Relaxed grip"
+    },
+    {
+      "id": "straight-arms",
+      "label": "Straight arms & resting"
+    },
+    {
+      "id": "hips",
+      "label": "Hip position & flagging"
+    },
+    {
+      "id": "breathing",
+      "label": "Breathing"
+    },
+    {
+      "id": "route-reading",
+      "label": "Route reading"
+    },
+    {
+      "id": "flow",
+      "label": "Smooth movement"
+    },
+    {
+      "id": "hold-types",
+      "label": "Hold types"
+    },
+    {
+      "id": "pacing",
+      "label": "Pacing"
+    },
+    {
+      "id": "projecting",
+      "label": "Problem solving"
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery habits"
+    }
+  ],
+  "measures": [
+    {
+      "id": "technique",
+      "label": "Technique"
+    },
+    {
+      "id": "confidence",
+      "label": "Confidence"
+    },
+    {
+      "id": "fitness",
+      "label": "Fitness"
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge"
+    },
+    {
+      "id": "consistency",
+      "label": "Consistency"
+    }
+  ],
+  "_lessonNote": "Each week lists one or more lessons in order. Add lessons to a week's array to expand the curriculum; keep existing ids so climbers' completion history carries over."
+}

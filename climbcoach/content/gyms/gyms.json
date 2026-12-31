@@ -1,0 +1,335 @@
+{
+  "_note": "Per-gym branding, classes and rewards. Class links and availability are sample content until confirmed by each gym. 'onboardingClass' (optional) shows a class during onboarding based on the belay answer.",
+  "gyms": [
+    {
+      "id": "ubergrippen",
+      "name": "Übergrippen",
+      "placeTerm": "crag",
+      "fullName": "Übergrippen Indoor Climbing Crag",
+      "appName": "My Climbing Journey",
+      "branding": {
+        "primary": "#00586F",
+        "accent": "#DB6F1F",
+        "highlight": "#ECAA20",
+        "neutral": "#979DA0",
+        "logoText": "ÜG",
+        "logoOnDark": "assets/ubergrippen-logo-light.png",
+        "_note": "Official Übergrippen brand colours: deep teal (primary surfaces), orange (logo, links, highlights), golden yellow (celebrations), gray (neutral)."
+      },
+      "website": "https://ugclimbing.com",
+      "rewards": [
+        "Journey finisher sticker",
+        "ÜG climbing patch"
+      ],
+      "classes": [
+        {
+          "id": "intro-to-climb",
+          "title": "Climbing Technique Class",
+          "description": "Learn from Matt, owner of Übergrippen Castle Rock, with 30+ years of climbing and 12 years of college teaching. Lessons are tailored to you, from building confidence with heights to climbing harder routes.",
+          "goals": [
+            "comfortable",
+            "fun"
+          ],
+          "categories": [
+            "technique"
+          ],
+          "weeks": [
+            1
+          ],
+          "bookingUrl": "https://portal.ugclimbing.com/castle-rock/programs/learn-to-climb-adult-technique-class",
+          "location": "Castle Rock",
+          "status": "available",
+          "suggestWhen": {
+            "stage": [
+              "new",
+              "starting"
+            ],
+            "priority": 8
+          },
+          "memberPrice": "Free for ÜG members"
+        },
+        {
+          "id": "learn-to-belay",
+          "title": "Learn to Belay",
+          "description": "Expand your climbing opportunities, climb with friends, and get even more out of your Übergrippen membership by learning to belay.",
+          "goals": [
+            "belay",
+            "lead"
+          ],
+          "categories": [
+            "safety"
+          ],
+          "weeks": [],
+          "bookingUrl": "https://portal.ugclimbing.com/castle-rock/programs/learn-to-belay",
+          "location": "Castle Rock",
+          "status": "available",
+          "memberPrice": "Free for ÜG members",
+          "suggestWhen": {
+            "belay": [
+              "not-yet"
+            ],
+            "goals": [
+              "ropes"
+            ],
+            "priority": 10
+          }
+        },
+        {
+          "id": "adult-technique",
+          "title": "Learn to Climb: Adult Technique Class",
+          "description": "Small-group coaching on footwork, body position and efficient movement.",
+          "goals": [
+            "technique",
+            "confidence",
+            "harder-grades"
+          ],
+          "categories": [
+            "technique"
+          ],
+          "weeks": [
+            2,
+            3,
+            5,
+            8,
+            9
+          ],
+          "bookingUrl": "https://portal.ugclimbing.com/castle-rock/programs/learn-to-climb-adult-technique-class",
+          "location": "Castle Rock",
+          "status": "hidden",
+          "memberPrice": "Free for ÜG members",
+          "suggestWhen": {
+            "goals": [
+              "technique",
+              "confidence",
+              "harder"
+            ],
+            "lessonTechniques": [
+              "footwork",
+              "silent-feet"
+            ],
+            "priority": 6
+          },
+          "_note": "Same program as the Climbing Technique Class (same sign-up page); hidden so it is not listed twice."
+        },
+        {
+          "id": "yoga",
+          "title": "Yoga & Fitness",
+          "description": "Yoga, strength, core and mobility classes included with membership.",
+          "goals": [
+            "flexibility",
+            "fitness"
+          ],
+          "categories": [
+            "recovery"
+          ],
+          "weeks": [
+            5,
+            6,
+            12
+          ],
+          "bookingUrl": "https://ugclimbing.com/castle-rock/fitness-schedule/",
+          "location": "Castle Rock",
+          "status": "available",
+          "suggestWhen": {
+            "activities": [
+              "yoga"
+            ],
+            "goals": [
+              "fitness"
+            ],
+            "priority": 4
+          },
+          "memberPrice": "Included with membership"
+        },
+        {
+          "id": "community-night",
+          "title": "Community Climb Night",
+          "description": "Meet other climbers, find partners and enjoy the crag together.",
+          "goals": [
+            "meet",
+            "lifestyle"
+          ],
+          "categories": [],
+          "weeks": [],
+          "bookingUrl": "https://ugclimbing.com/denver",
+          "location": "Denver",
+          "status": "available"
+        },
+        {
+          "id": "ladies-night",
+          "title": "Ladies Night",
+          "description": "A welcoming evening of climbing and community.",
+          "goals": [
+            "meet",
+            "confidence"
+          ],
+          "categories": [],
+          "weeks": [],
+          "bookingUrl": "https://ugclimbing.com/denver",
+          "location": "Denver",
+          "status": "available"
+        },
+        {
+          "id": "mile-high",
+          "title": "Mile High Climbing Challenge",
+          "description": "Climb 132 routes to reach one vertical mile, at your own pace.",
+          "goals": [
+            "lifestyle",
+            "fitness",
+            "fun"
+          ],
+          "categories": [],
+          "weeks": [
+            10,
+            13
+          ],
+          "bookingUrl": "https://ugclimbing.com",
+          "location": "All ÜG locations",
+          "status": "available",
+          "suggestWhen": {
+            "goals": [
+              "fitness",
+              "habit"
+            ],
+            "priority": 3
+          }
+        }
+      ],
+      "onboardingClass": {
+        "classId": "learn-to-belay",
+        "whenBelay": "not-yet",
+        "title": "Learn to Belay — FREE FOR ÜG MEMBERS",
+        "pitch": "Expand your climbing opportunities, climb with friends, and get even more out of your Übergrippen membership by learning to belay.",
+        "buttonText": "Sign Up for Learn to Belay"
+      },
+      "learnInPerson": {
+        "_note": "Cards at the bottom of Home. Edit text, links and the fitness schedule here; no code changes needed.",
+        "cards": [
+          {
+            "id": "intro-to-climb",
+            "kind": "climb",
+            "title": "Climbing Technique Class",
+            "subtitle": "With Matt, owner of Übergrippen Castle Rock.",
+            "description": "Led by Matt, owner of Übergrippen Castle Rock, who brings more than 30 years of climbing experience and 12 years of college teaching. Matt tailors each lesson to you, whether you're building confidence with heights, learning the fundamentals, or working toward harder routes. Climbing isn't just about strength. Good technique makes all the difference, and with a few new skills and some practice, you may be surprised by how quickly you improve.",
+            "mobileDescription": "Matt brings 30+ years of climbing and 12 years of college teaching, and tailors each lesson to you, from building confidence with heights to climbing harder routes. Good technique makes all the difference.",
+            "instructor": {
+              "name": "Matt",
+              "title": "Owner, Übergrippen Castle Rock",
+              "photo": null,
+              "photoAlt": null,
+              "welcome": "I love helping people discover that climbing is about so much more than strength. Whether you're just getting started or looking to become more confident on the wall, I'd love to help you get more out of your climbing journey.",
+              "_note": "The instructor block appears only when an approved photo path is set. Do not use a stock photo."
+            },
+            "url": "https://portal.ugclimbing.com/castle-rock/programs/learn-to-climb-adult-technique-class",
+            "buttonText": "Join the Climbing Technique Class",
+            "badge": "FREE FOR ÜG MEMBERS"
+          },
+          {
+            "id": "learn-to-belay",
+            "kind": "belay",
+            "title": "Learn to Belay",
+            "badge": "FREE FOR ÜG MEMBERS",
+            "description": "Expand your climbing opportunities, climb with friends, and get even more out of your Übergrippen membership by learning to belay.",
+            "url": "https://portal.ugclimbing.com/castle-rock/programs/learn-to-belay",
+            "buttonText": "Sign Up for Learn to Belay"
+          },
+          {
+            "id": "yoga-fitness",
+            "kind": "fitness",
+            "title": "Yoga & Fitness",
+            "badge": "Included with membership",
+            "description": "Balance your climbing with yoga, strength, core and mobility classes, all included with your membership.",
+            "url": "https://ugclimbing.com/castle-rock/fitness-schedule/",
+            "buttonText": "View Current Fitness Schedule",
+            "scheduleTitle": "Weekly schedule",
+            "scheduleNote": "Typical weekly schedule. Classes can change, so check the current fitness schedule before you go.",
+            "schedule": [
+              {
+                "day": "Sunday",
+                "start": "10:00 AM",
+                "end": "11:00 AM",
+                "title": "Vinyasa Yoga",
+                "instructor": "Lauren K.",
+                "kind": "yoga"
+              },
+              {
+                "day": "Monday",
+                "start": "5:30 PM",
+                "end": "6:15 PM",
+                "title": "Alpine Strength & Conditioning",
+                "instructor": "Jennifer R.",
+                "kind": "fitness"
+              },
+              {
+                "day": "Monday",
+                "start": "6:30 PM",
+                "end": "7:45 PM",
+                "title": "Foundations of Yoga",
+                "instructor": "Chelsea R.",
+                "kind": "yoga"
+              },
+              {
+                "day": "Tuesday",
+                "start": "6:00 PM",
+                "end": "6:45 PM",
+                "title": "Core & Recovery",
+                "instructor": "Lauren K.",
+                "kind": "fitness"
+              },
+              {
+                "day": "Thursday",
+                "start": "6:30 PM",
+                "end": "7:15 PM",
+                "title": "Core & Flow Yoga",
+                "instructor": "Rhonda R.",
+                "kind": "yoga"
+              },
+              {
+                "day": "Thursday",
+                "start": "7:30 PM",
+                "end": "8:30 PM",
+                "title": "Candlelight Yin Yoga",
+                "instructor": "Rhonda R.",
+                "kind": "yoga"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "granite-peak-demo",
+      "name": "Granite Peak (demo gym)",
+      "fullName": "Granite Peak Climbing (fictional demo gym)",
+      "appName": "My Climbing Journey",
+      "branding": {
+        "primary": "#3b4a2f",
+        "accent": "#c9a227",
+        "logoText": "GP"
+      },
+      "website": null,
+      "rewards": [
+        "Finisher chalk bag"
+      ],
+      "classes": [
+        {
+          "id": "gp-technique",
+          "title": "Movement Clinic",
+          "description": "Sample class for the fictional second gym.",
+          "goals": [
+            "technique"
+          ],
+          "categories": [
+            "technique"
+          ],
+          "weeks": [
+            2
+          ],
+          "bookingUrl": null,
+          "location": "Granite Peak",
+          "status": "available"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "_note": "Rules for the next best action, consistency streaks and breaks. Priority order follows the engagement spec: recovery first, achievements and extra engagement last. A streak, award or reminder never overrides recovery.",
+  "version": 1,
+  "absenceDays": 21,
+  "recentReadinessDays": 3,
+  "demandingWindowDays": 2,
+  "breakReasons": [
+    {
+      "value": "vacation",
+      "label": "Vacation"
+    },
+    {
+      "value": "recovery",
+      "label": "Recovery"
+    },
+    {
+      "value": "illness",
+      "label": "Feeling unwell"
+    },
+    {
+      "value": "personal",
+      "label": "Personal commitments"
+    },
+    {
+      "value": "schedule",
+      "label": "Busy schedule"
+    },
+    {
+      "value": "other",
+      "label": "Something else"
+    }
+  ],
+  "streak": {
+    "_note": "A successful week = SHOW UP met. Planned-break weeks pause the streak (they don't break it or add to it). A finished week that was neither successful nor a break ends the current streak; lifetime and longest are kept."
+  },
+  "nextActionOrder": [
+    "paused",
+    "recovery",
+    "welcomeBack",
+    "quickStart",
+    "checkin",
+    "goalsMet",
+    "restAfterDemanding",
+    "lesson",
+    "showUp",
+    "explore"
+  ],
+  "_noteOrder": "PRACTICE was replaced by FOCUS (formerly LET'S CLIMB, Dec 3): it's an ongoing resource, not a weekly task, so it isn't in this order."
+}
