@@ -10,3 +10,6 @@
 .ca .coin{width:48px;height:48px;background:rgba(255,255,255,.2);color:#fff}.ca .coin.set{background:var(--tx);color:var(--ink)}.ca .coin.cur{background:var(--ye);color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 0 0 6px var(--ye)}.cmap[data-a]{cursor:crosshair}
 
 .hm{margin-left:auto;display:none}@media(max-width:860px){.hm{display:inline-flex}}
+
+/* phones: the app's icon and back button sit above the page (computers have them in the side menu) */
+.adtop{display:none}.adm>aside>.ug-lead{margin:-12px 0 8px}@media(max-width:860px){.adtop{display:block;margin:-14px 0 0 -2px}}

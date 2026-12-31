@@ -49,6 +49,7 @@
     if (!tabs.some(t => t[0] === tab)) tab = 'overview';
     const views = { overview, participants, content, classes, coaching, branding, staff, security, lessons: (x) => root.CJ.LessonAdmin.render(x) };
     document.getElementById('app').innerHTML = `<div class="shell wide" style="padding-bottom:40px">
+      <div class="apphead"><span class="brandlink" data-ug-sub="Staff console"></span></div>
       ${isAdmin ? '<div class="banner" style="margin-top:12px"><b>Demo mode.</b> Staff console with sample members. Access rules are simulated in the browser until the database is connected.</div>' : ''}
       <header class="top"><div class="grow"><div class="muted small">Staff console · ${esc(role.role)}</div><h1 style="margin:0">${esc(g.fullName)}</h1></div><div class="row nw" style="gap:8px"><button class="btn sm" data-act="staff-app">Open the app</button><button class="btn ghost sm" data-act="adm-signout">Sign out</button></div></header>
       <div class="adm"><nav aria-label="Staff sections">${tabs.map(([k, l]) => `<button data-act="adm-tab" data-t="${k}" aria-current="${tab === k}">${l}</button>`).join('')}<button class="navout" data-act="staff-app">${icon('next')} Open the climber app</button><button class="navout" data-act="adm-signout" style="margin-top:0;border-top:0">${icon('return')} Sign out</button></nav>

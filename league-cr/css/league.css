@@ -20,7 +20,7 @@ a{color:var(--ye)}img,svg{max-width:100%;display:block}
 .side h2{font-size:18px;margin:0 0 10px}.side p{color:var(--mu);font-size:14px;margin-bottom:12px}.side .who{display:flex;gap:10px;align-items:center;width:100%;padding:8px;border-radius:12px;min-height:52px}.side .who:hover{background:rgba(255,255,255,.06)}.side .who.on{background:#0c3340}.side .who b{display:block;line-height:1.15}.side .who small{color:var(--mu)}
 .side .btn{width:100%;margin-top:8px}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(0,88,111,.94);backdrop-filter:blur(8px)}
-.top .logo{height:30px;width:auto;margin-right:auto}.top h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:3px;margin-right:auto}
+.top .ug-lead{margin-right:auto}.pghd{display:flex;align-items:center;gap:6px;margin-bottom:-4px}.pghd h1{font-size:30px;overflow:hidden;text-overflow:ellipsis}.pghd .tb{margin-left:-12px}.top .logo{height:30px;width:auto;margin-right:auto}.top h1{font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:3px;margin-right:auto}
 .tb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;flex:none}.tb:hover{background:rgba(255,255,255,.1)}.tb .dot{position:absolute;top:4px;right:3px;min-width:19px;height:19px;border-radius:10px;background:var(--ye);color:var(--ink);font-size:13px;font-weight:800;line-height:19px;text-align:center;padding:0 5px}
 .demo{font-size:13px;font-weight:700;border:1px dashed rgba(255,255,255,.5);border-radius:99px;padding:0 12px;min-height:34px}
 .nav{position:fixed;z-index:20;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(5,1fr);background:var(--ink);border-top:3px solid var(--or);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
@@ -103,3 +103,5 @@ video.cam{width:100%;border-radius:18px;background:#000;aspect-ratio:1;object-fi
 .pj svg{flex:none}.card.pj>svg:first-child{width:34px;height:34px;color:var(--ye)}.card.pj .big{display:block;font-size:22px;margin:1px 0 3px}.card.pj.on{background:var(--ye);color:var(--ink);text-align:left;width:100%}.card.pj.on .sm{color:var(--ink);display:block}.card.pj.on>svg:first-child{color:var(--ink);fill:currentColor}.card.pj.sg{box-shadow:inset 0 0 0 2px var(--ye)}.pj .coin.xl{background:var(--ye)}
 .go div.rt{padding-right:14px}
 .tip{display:block;color:var(--ye);font-weight:700}
+
+@media(max-width:380px){.hero>[role=img]{flex:none;margin-right:4px}.hero .ring{width:112px}}

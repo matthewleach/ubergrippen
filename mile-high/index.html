@@ -363,7 +363,7 @@ table.t td.num,table.t th.num{text-align:right;font-variant-numeric:tabular-nums
 @media(max-width:820px){
   #admin{flex-direction:column}
   .aside{width:auto;height:auto;position:static;padding:10px}
-  .aside .who,.aside .brandrow{display:none}
+  .aside .who,.aside .brandrow{display:none}.aside .ug-lead{margin:0 4px 10px}
   .aside nav{display:flex;overflow-x:auto;gap:4px}
   .aside nav .grp{display:none}
   .aside nav button{white-space:nowrap;width:auto;padding:9px 12px;font-size:14px}
@@ -546,7 +546,7 @@ img.medal{display:inline-block;vertical-align:middle;object-fit:contain;filter:d
 .rankcard .rk-seg button{flex:1;white-space:nowrap}
 /* Sign-in + first-time setup */
 .signin{max-width:460px;margin:0 auto;padding:28px 18px 40px;min-height:100vh}
-.si-brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+.si-brand{display:flex;align-items:center;gap:12px;margin:8px 0 22px}.signin .ug-lead{margin:-18px 0 18px -4px}
 .si-brand img{width:54px;height:54px}
 .si-brand .t1{font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:.2em;color:var(--orange2);font-size:15px}
 .si-brand .t2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:30px;line-height:.95;color:var(--ink)}
@@ -2709,7 +2709,7 @@ function adminHTML() {
   const nav = ADMIN_PAGES.map(([k, l, perm]) => k === 'grp' ? `<div class="grp">${l.toUpperCase()}</div>` : `<button data-act="apage" data-v="${k}" class="${UIS.adminPage === k || (UIS.adminPage === 'participant' && k === 'participants') ? 'on' : ''}">${l}${!can(perm) ? '<span class="lk" title="Administrators only">🔒</span>' : ''}</button>`).join('');
   const page = { dashboard: aDash, frontdesk: aFrontDesk, access: aAccess, booth: aBooth, participants: aParticipants, participant: aParticipant, teams: aTeams, prizes: aPrizes, challenge: aChallenge, achievements: aAchievements, audit: aAudit, reports: aReports }[UIS.adminPage] || aDash;
   let body; try { body = page(); } catch (e) { if (e.name !== 'PermError') throw e; body = `<div class="lockmsg"><div style="font-size:40px">🔒</div><h2 class="display" style="margin:6px 0">Administrators only</h2><p class="muted">${esc(e.message)}</p><p class="muted" style="font-size:13px">This check runs in the data layer (and in production in Supabase row-level security), so hiding a button isn’t the only protection.</p></div>`; }
-  return `<div id="admin"><aside class="aside"><div class="logo brandrow"><img class="mark-img" src="${UG_LOGO}" alt="Übergrippen"><div><div class="t1">ÜBERGRIPPEN</div><div class="t2">MILE HIGH ${SESSION.role === 'admin' ? 'ADMIN' : 'STAFF'}</div></div></div>
+  return `<div id="admin"><aside class="aside"><div class="logo brandrow" data-ug-sub="${SESSION.role === 'admin' ? 'Admin' : 'Staff'}"><img class="mark-img" src="${UG_LOGO}" alt="Übergrippen"><div><div class="t1">ÜBERGRIPPEN</div><div class="t2">MILE HIGH ${SESSION.role === 'admin' ? 'ADMIN' : 'STAFF'}</div></div></div>
     <div class="who"><span class="avatar" style="width:38px;height:38px;background:${SESSION.role === 'admin' ? 'var(--blue)' : 'var(--orange)'}">${esc(me.name.split(' ').map(x => x[0]).join(''))}</span><div><b>${esc(me.name)}</b><small>${SESSION.role === 'admin' ? 'Full administrator' : 'Front desk staff'}</small></div></div>
     <nav aria-label="Admin">${nav}</nav>${demoPanelHTML(true)}</aside><main class="amain">${body}</main></div>`;
 }

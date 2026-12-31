@@ -79,7 +79,7 @@ function home() {
   const n = round(), c = calc(), t = myTeam(), r = mine().rounds[n.n] || { total: 0 }, ss = S.session();
   const tb = t && ranks('teams').find(x => x.id === t.id), badges = badgesFor(st()).filter(b => b.got), hf = db().acts.filter(a => a.t === 'hf' && a.to === V.me && !a.void).slice(-2).reverse(), sess = t ? db().sessions.filter(s => s.t === t.id && s.when > now()) : [];
   const feed = c.feed.slice(-60).reverse().filter(f => ![f.u, ...(f.ids || [])].some(u => u && (!U(u).priv.profile || S.blocked(V.me, u)))).slice(0, 5);
-  return `<div class="hero"><div><p class="sm" style="margin:0 0 2px;font-weight:700;color:#ecaa20">${LOC[crag()]} League</p><h1>Hi, ${esc(me().dn)}</h1><p>${yo() ? '<span class="chip y">Youth league</span><br>' : ''}<b>Session ${n.n}: ${esc(n.name)}</b><br>Week ${ss.week} of 2, ends ${fDay(ss.end - 1)}</p></div><div role="img" aria-label="${pl(ss.left, 'day')} left in this session">${ring(ss.left, ss.days, ss.left, ss.left === 1 ? 'day left' : 'days left')}</div></div>
+  return `<div class="hero"><div><h1>Hi, ${esc(me().dn)}</h1><p>${yo() ? '<span class="chip y">Youth league</span><br>' : ''}<b>Session ${n.n}: ${esc(n.name)}</b><br>Week ${ss.week} of 2, ends ${fDay(ss.end - 1)}</p></div><div role="img" aria-label="${pl(ss.left, 'day')} left in this session">${ring(ss.left, ss.days, ss.left, ss.left === 1 ? 'day left' : 'days left')}</div></div>
   ${eightCard(r.total)}
   ${gradesCard()}
   <div class="acts3"><button ${A('go', 'climb')}>${icon('climb')}Log a climb</button><button ${A('go', 'connect')}>${icon('connect')}Connect with someone</button><button ${A('hf')}>${icon('hand')}Give a High Five</button></div>

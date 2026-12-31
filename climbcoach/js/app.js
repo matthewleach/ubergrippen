@@ -230,7 +230,8 @@
     const oc = c.g.onboardingClass; const cls = oc && c.g.classes.find(k => k.id === oc.classId && k.status === 'available');
     const promo = q.promoteClassWhen && (val || []).includes(q.promoteClassWhen) && cls ? `<section class="card tint"><h3 style="margin:0 0 6px">${esc(oc.title)}</h3><p class="small">${esc(oc.pitch)}</p>${cls.bookingUrl ? `<a class="btn" href="${esc(cls.bookingUrl)}" target="_blank" rel="noopener">${esc(oc.buttonText)}</a>` : ''}<p class="tiny muted" style="margin:8px 0 0">Optional. You can carry on without signing up.</p></section>` : '';
     const suggested = q.suggestFromStage ? `<p class="small muted" style="margin:-4px 0 0">We've suggested a level from your answer to the first question.</p>` : '';
-    app().innerHTML = `<div class="shell" style="padding-top:18px">
+    app().innerHTML = `<div class="shell">
+      <div class="apphead"><span class="brandlink"></span></div>
       <div class="row sb"><button class="link" data-act="ob-back" ${step === 0 ? 'disabled' : ''}>Back</button><span class="muted small">${step + 1} of ${qs.length}</span><button class="link" data-act="ob-finish">Skip to my journey</button></div>
       <div class="steps" aria-hidden="true">${qs.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>
       ${step === 0 ? `<p class="muted" style="margin:0 0 6px">Welcome, ${esc(c.profile.firstName)}! A few quick taps and you're on your way.</p>` : ''}
