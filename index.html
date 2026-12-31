@@ -158,7 +158,7 @@ nav button{display:inline-flex;align-items:center;gap:8px}nav .nvi{width:20px;he
 .hm .homeacts .btn,.hm .homeacts .btn.p{flex-direction:column;gap:3px;min-height:56px;min-width:0;padding:6px 4px;border:0;border-radius:12px;background:none;box-shadow:none;color:#d6d8db;font:600 13px/1.2 Inter,sans-serif}
 .homeacts .btn .nvi{width:26px;height:26px}.hm .homeacts .btn.p{background:var(--acc);color:#fff}.hm .homeacts .btn:not(.p):active{background:rgba(255,255,255,.12)}
 .homeacts .lg{display:none}.homeacts .sh{display:block}
-body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+html[data-ug-app] body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 #app>nav button{flex-direction:column;justify-content:center;gap:3px}#app>nav .nvi{width:24px;height:24px}}
 .hometop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .homeh{font-size:16px;margin:6px 0 -4px;color:var(--mut)}
@@ -214,7 +214,7 @@ body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .applink.cs.go{pointer-events:auto}.applink.cs em{display:block;margin:4px 0 0 88px;font:600 13px Inter,sans-serif;color:var(--acc)}
 .hm .applink small.accn{color:var(--acc);font-weight:600;font-size:14px}
 .okt{color:var(--ok)}.uacc{display:grid;gap:8px;margin-top:4px;font-weight:400}.uar .ic{width:40px;height:40px;border-radius:10px}
-#layer .scrim{z-index:60}.acd{margin-bottom:10px;padding:0}.acd summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;list-style:none}.acd summary::-webkit-details-marker{display:none}.acd summary span{color:var(--mut);font-size:14px}.acd summary::after{content:"";width:9px;height:9px;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}.acd[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+#layer .scrim{z-index:60}.perm.nt1{grid-template-columns:auto minmax(0,1fr) auto}.nt1 .btn{min-width:64px}.acd{margin-bottom:10px;padding:0}.acd summary{display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap;padding:14px 16px;cursor:pointer;list-style:none}.acd summary::-webkit-details-marker{display:none}.acd summary span{color:var(--mut);font-size:14px}.acd summary::after{content:"";width:9px;height:9px;border:solid var(--acc);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 4px 0 auto}.acd[open] summary::after{transform:rotate(-135deg);margin-top:4px}
 .acd form{display:grid;gap:10px;padding:0 16px 16px}.acd+.bar{margin-top:16px}
 .acr{cursor:default}.acb{display:flex;gap:6px}.acs{display:inline-block;font:600 12px Inter,sans-serif;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--mut)}.acs.on{background:var(--oks);color:light-dark(#11694a,#6fd6ae)}.acs.expired{background:var(--accs);color:light-dark(#8a3d05,#f0a266)}
 .acf{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.acq{display:flex;gap:6px;flex-wrap:wrap}.sechoice{display:grid;gap:8px}.sechoice .btn{white-space:normal;text-align:left;padding:12px 14px}
@@ -227,8 +227,8 @@ body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 /* ---------- Home and "pick your apps": white header, brand-blue greeting band, floating cards ---------- */
 .hm{--blue:#00586f;--hmbg:light-dark(#e9f0f5,#1a1718);min-height:100vh;min-height:100dvh;background:var(--hmbg)}
 .hh{padding:calc(env(safe-area-inset-top) + 12px) max(18px,calc((100vw - 1100px)/2)) 12px;flex-wrap:nowrap;min-height:68px}
-.hh .logo{height:42px;max-width:min(230px,56vw)}
-.hh .avb{border:0;background:none;padding:4px;border-radius:50%;margin-right:-4px}.hh .av{width:42px;height:42px;font-size:17px;background:var(--blue)}
+.hh .logo{height:42px;max-width:min(230px,54vw)}
+.hhr{display:flex;align-items:center;gap:6px;flex:none}.hh .avb{border:0;background:none;padding:4px;border-radius:50%;margin-right:-4px}.hh .av{width:42px;height:42px;font-size:17px;background:var(--blue)}
 .hband{position:relative;background:linear-gradient(180deg,#005d75,#00536a);color:#fff;padding:32px max(20px,calc((100vw - 1100px)/2)) 28px}
 .hband .topo{position:absolute;inset:0;overflow:hidden;pointer-events:none}.hband .topo svg{position:absolute;right:0;top:0;height:100%;width:min(330px,56%);color:#2f9bb5;opacity:.75;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
 .hband h1{position:relative;font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.01em;overflow-wrap:anywhere}
@@ -257,7 +257,7 @@ body:has(.homeacts) .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 .homeacts{display:flex;flex-wrap:wrap;margin-top:12px;gap:12px}.homeacts [data-act=edit]{display:none}.hm .btn.big{width:auto;min-width:240px;justify-self:start}}
 @media(min-width:1050px){.hm .applinks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* admins: keep the DEMO button off the logo */
-@media(max-width:760px){body:has(.hh) #ugdemo{left:auto;right:74px;top:calc(env(safe-area-inset-top) + 14px);transform:none}body:has(.hh) #ugdemo>button{min-width:0;padding:8px 14px;font-size:13px}body:has(.hh) #ugdemo .p{left:auto;right:-60px;transform:none}}
+@media(max-width:760px){body:has(.hh) #ugdemo{top:auto;bottom:calc(82px + env(safe-area-inset-bottom))}body:has(.hh) #ugdemo>button{min-width:0;padding:8px 16px;font-size:13px}body:has(.hh) #ugdemo .p{top:auto;bottom:50px;max-height:70vh}}
 </style>
 <link rel="stylesheet" href="assets/ug-shell.css">
 <script src="assets/ug-shell.js" data-app="dash" defer></script>
@@ -356,7 +356,13 @@ const isStaff=()=>['Admin','Manager','Setter','Staff'].includes(S.me?.type);
 const soonLink=a=>isStaff()?[appUrl(a),'Staff: open to see progress']:null;
 const soonCard=a=>{const l=soonLink(a),t=`<span class="csin">${icon(a)}<span><b>${title(a,true)}</b><small>${esc(a.description||'')}</small></span></span>`;return l?`<a class="applink cs go" href="${esc(l[0])}">${t}<em>${l[1]} ›</em></a>`:`<span class="applink cs" aria-disabled="true">${t}</span>`};
 const A=id=>S.apps.find(a=>a.id===id);
-const unread=app=>S.notes.filter(n=>!n.read_at&&(!app||n.app_id===app)).length;
+// Notifications are on for every active app (ready, and the person has access) unless they turn that app off.
+// notify_off only holds what someone switched off, so an app is on from the moment it becomes active for them.
+const isActive=a=>!!a&&!a.coming_soon&&visible().includes(a)&&myAcc(a).ok;
+const notesOn=a=>isActive(a)&&!(S.me.notify_off||[]).some(id=>R.key(id)===R.key(a.id));
+const activeApps=()=>{const L=curLoc(),seen=new Set();return visible().filter(isActive).sort((a,b)=>(b.locations.includes(L)-a.locations.includes(L))||(a.sort-b.sort)).filter(a=>!seen.has(R.key(a.id))&&seen.add(R.key(a.id))).sort((a,b)=>a.sort-b.sort)};
+const notes=()=>S.notes.filter(n=>{const a=A(n.app_id);return !a||notesOn(a)});
+const unread=app=>notes().filter(n=>!n.read_at&&(!app||n.app_id===app)).length;
 const ago=t=>{const m=Math.round((Date.now()-new Date(t))/60000);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`};
 const appUrl=a=>(a.id==='camp'||a.id==='camp-den')?(S.roles[a.id]==='Parent'?a.url:a.url+'#admin'):a.url||'#';
 function setBadge(){try{const n=unread();if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
@@ -379,7 +385,7 @@ async function load(){
   const [apps,pins,notes,mine]=await Promise.all([
     sb.from('apps').select('*').order('sort'),
     sb.from('dashboard_pins').select('app_ids').eq('user_id',uid).maybeSingle(),
-    sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(60),
+    sb.from('notifications').select('*').eq('user_id',uid).order('created_at',{ascending:false}).limit(60),
     sb.from('app_access').select('*').eq('user_id',uid)]);
   S.mine=mine.data||[];
   if(apps.error)return fail(apps.error,'Loading apps');
@@ -420,7 +426,7 @@ function render(){
   if(S.me.must_change_password)return $('#app').innerHTML=pwScreen('Choose your own password',`Hi ${esc(S.me.name.split(' ')[0])}, you signed in with a temporary password. Pick a new one to keep using the apps.`);
   try{isAdmin()?localStorage.setItem('ug_dash_ok','1'):localStorage.removeItem('ug_dash_ok')}catch(e){}
   if(S.onboard)return $('#app').innerHTML=onboardView();
-  if(!S.manage)return $('#app').innerHTML=previewView();
+  if(!S.manage){$('#app').innerHTML=previewView();setBadge();return}
   if(S.view==='acc'&&!(isAdmin()||isMgr())||S.view==='apps'&&!isAdmin()||S.view==='access'&&!canAccess())S.view='dash';
   const tab=(v,l)=>`<button data-view="${v}" class="${S.view===v?'on':''}">${NV[{apps:'manage',access:'key'}[v]||v]}<span>${l}</span></button>`,u=S.me,n=unread();
   $('#app').innerHTML=`<header>${BRAND}<div class="who"><button class="bell" data-act="bell" aria-label="Notifications${n?', '+n+' unread':''}">${BELL}${n?`<span class="bdg">${n>9?'9+':n}</span>`:''}</button>${av(u)}</div></header>
@@ -448,7 +454,7 @@ function homeApps(){
 }
 // Shared top of the home and "pick your apps" screens. The lines are map contours.
 const TOPO='<svg viewBox="0 0 300 140" preserveAspectRatio="xMaxYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M0 140C34 118 40 88 66 74S118 62 130 38 146 10 152 0"/><path d="M42 140C44 106 62 92 86 84S130 72 148 50 176 18 196 0"/><path d="M66 140C74 112 96 106 118 100S152 86 164 64 196 40 214 28 232 10 240 0"/><path d="M84 140C100 118 124 120 144 110S172 88 184 74 208 62 222 50 240 20 262 18 290 14 300 4"/><path d="M122 140C112 116 134 100 160 104S194 98 200 80 220 66 236 56 246 36 262 36 288 34 300 26"/><path d="M148 140C150 120 166 116 184 118S214 110 218 94 232 78 246 70 252 48 270 44 290 52 300 46"/><path d="M166 140C176 126 196 134 212 126S238 116 238 102 246 86 262 82 286 84 300 80"/><path d="M200 140C212 128 236 138 246 124S256 104 270 100 290 100 300 98"/><path d="M254 140C264 134 266 118 278 110S294 106 300 106"/></svg>';
-const homeTop=(extra='')=>`<header class="hh"><div><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div>${S.onboard?av(S.me):`<button class="avb" data-act="myprof" aria-label="My profile">${av(S.me)}</button>`}</header>
+const homeTop=(extra='')=>`<header class="hh"><div><img class="logo l" src="assets/ubergrippen-logo.png" alt="Übergrippen Indoor Climbing Crag"><img class="logo d" src="assets/ubergrippen-logo-light.png" alt="Übergrippen Indoor Climbing Crag"></div><span class="hhr">${S.onboard?av(S.me):`<button class="bell" data-act="bell" aria-label="Notifications${unread()?', '+unread()+' unread':''}">${BELL}${unread()?`<span class="bdg">${unread()>9?'9+':unread()}</span>`:''}</button><button class="avb" data-act="myprof" aria-label="My profile">${av(S.me)}</button>`}</span></header>
   <section class="hband"><div class="topo">${TOPO}</div><div class="hihi"><h1 class="${hiSize()}">Hi, ${esc(firstName())}!</h1>${cragMenu()}</div>${extra}</section>`;
 const firstName=()=>(S.me.name||'').trim().split(/\s+/)[0]||'there';
 const hiSize=()=>{const n=firstName().length;return n>14?'n4':n>10?'n3':n>7?'n2':n>3?'n1':''}; // longer names get smaller type so they fit beside the crag
@@ -577,8 +583,8 @@ function profView(){
   <label class="l">Home crag<select class="in" name="home_gym">${LOCS.map(x=>`<option${x===u.home_gym?' selected':''}>${x}</option>`).join('')}</select></label><label class="l">Profile type<input class="in" value="${esc(u.type)}" disabled></label>
   <div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn p" type="submit">Save</button><span class="sm mut">Signed in as ${esc(u.email)}</span></div></form></div>
   <div class="card"><h2>Change password</h2><form id="cpf" style="display:grid;gap:10px;max-width:420px" novalidate>${pwFields()}<div class="err" id="cperr"></div><div><button class="btn p" type="submit">Change password</button></div></form></div>
-  <div class="card"><h2>Notifications</h2><p class="sm" style="margin:0">Pick which apps can put notifications in your bell.</p>
-  ${pinIds().map(id=>A(id)).map(a=>{const on=!(u.notify_off||[]).includes(a.id);return `<div class="perm">${icon(a)}<b>${title(a)}</b><button class="btn s ${on?'on':''}" data-ntog="${esc(a.id)}" aria-pressed="${on}">${on?'On':'Off'}</button></div>`}).join('')}
+  <div class="card"><h2>Notifications</h2><p class="sm" style="margin:0">Notifications are on for all your active apps. Turn off any you don’t want. New apps are on when they open for you.</p>
+  ${activeApps().map(a=>{const on=notesOn(a);return `<div class="perm nt1">${icon(a)}<b>${title(a,true)}</b><button class="btn s ${on?'on':''}" data-ntog="${esc(a.id)}" aria-pressed="${on}" aria-label="${esc(a.name)} notifications">${on?'On':'Off'}</button></div>`}).join('')}
   <div>${perm==='granted'?'<span class="installed" style="padding:6px 10px">This device can show notifications</span>':perm==='default'?'<button class="btn s" data-act="allow">Allow notifications on this device</button>':''}</div>
   <p class="sm mut" style="margin:0">Phone pop-up notifications are the next step. For now new notifications show in the bell.</p></div>
   <div class="card"><h2>Install UG Apps</h2>${standalone()?'<div class="installed">You\'re using the installed app.</div>':'<p class="sm" style="margin:0">Add UG Apps to your home screen so it opens like a regular app, with one tap. It stays signed in.</p><div><button class="btn p" data-act="isheet">Install UG Apps</button></div>'}</div>
@@ -587,7 +593,7 @@ function profView(){
 }
 function notePanel(){
   $('#layer').innerHTML=`<div class="scrim clear" data-close><div class="npanel" role="dialog" aria-label="Notifications"><div class="nhd"><h2>Notifications</h2>${unread()?'<button class="link" data-act="readall">Mark all read</button>':''}</div>
-  ${S.notes.length?S.notes.map(n=>{const a=A(n.app_id)||{name:'Übergrippen',color:'#62666b',icon:'grid',locations:[]};return `<button class="note${n.read_at?'':' new'}" data-note="${n.id}">${icon(a)}<span><span class="nap">${title(a)}</span><b>${esc(n.title)}</b><span class="nb">${esc(n.body||'')}</span><span class="nt">${ago(n.created_at)}</span></span></button>`}).join(''):'<p class="mut sm" style="margin:8px 4px">No notifications yet.</p>'}
+  ${notes().length?notes().map(n=>{const a=A(n.app_id)||{name:'Übergrippen',color:'#62666b',icon:'grid',locations:[]};return `<button class="note${n.read_at?'':' new'}" data-note="${n.id}">${icon(a)}<span><span class="nap">${title(a)}</span><b>${esc(n.title)}</b><span class="nb">${esc(n.body||'')}</span><span class="nt">${ago(n.created_at)}</span></span></button>`}).join(''):'<p class="mut sm" style="margin:8px 4px">No notifications yet.</p>'}
   <p class="sm mut" style="margin:8px 4px 2px">Choose which apps notify you in Profile.</p></div></div>`;
 }
 function installSheet(){
@@ -651,7 +657,7 @@ document.addEventListener('click',async e=>{
   if(d.rm){savePins(pinIds().filter(x=>x!==d.rm));return}
   if(d.mv){const p=pinIds(),L=curLoc(),vis=p.filter(id=>A(id).locations.includes(L)),k=vis.indexOf(d.mv),o=vis[k+ +d.dir];if(o){const i=p.indexOf(d.mv),j=p.indexOf(o);[p[i],p[j]]=[p[j],p[i]];savePins(p)}return}
   if(d.note){const n=S.notes.find(x=>x.id===+d.note);close();if(!n.read_at){n.read_at=new Date().toISOString();await sb.from('notifications').update({read_at:n.read_at}).eq('id',n.id)}if(n.url)location.href=n.url;else render();return}
-  if(d.ntog){const off=new Set(S.me.notify_off||[]);off.has(d.ntog)?off.delete(d.ntog):off.add(d.ntog);S.me.notify_off=[...off];render();const {error}=await sb.from('profiles').update({notify_off:S.me.notify_off}).eq('id',S.me.id);if(error)fail(error,'Not saved');return}
+  if(d.ntog){const k=R.key(d.ntog),was=S.me.notify_off||[],rest=was.filter(id=>R.key(id)!==k);S.me.notify_off=rest.length<was.length?rest:[...rest,...S.apps.filter(a=>R.key(a.id)===k).map(a=>a.id)];render();const {error}=await sb.from('profiles').update({notify_off:S.me.notify_off}).eq('id',S.me.id);if(error)fail(error,'Not saved');return}
   if(d.user){userForm(S.people.find(x=>x.id===d.user));return}
   if(d.del){const x=S.people.find(y=>y.id===d.del);modal(`<h2>Remove ${esc(x.name)}?</h2><p style="margin:0">They lose their Übergrippen profile, so the dashboard and Crag Chat stop working for them. To delete the login completely, an Admin uses Supabase → Authentication → Users.</p><div style="display:flex;gap:8px"><button class="btn x" data-delok="${x.id}">Remove</button><button class="btn" data-close>Cancel</button></div>`);return}
   if(d.delok){close();const {error}=await sb.from('profiles').delete().eq('id',d.delok);if(error)return fail(error,'Not removed');toast('Removed');loadPeople();return}
@@ -679,7 +685,7 @@ document.addEventListener('click',async e=>{
   switch(d.act){
     case'edit':S.edit=!S.edit;render();break;
     case'bell':notePanel();break;
-    case'readall':{const ids=S.notes.filter(n=>!n.read_at).map(n=>n.id),now=new Date().toISOString();S.notes.forEach(n=>n.read_at=n.read_at||now);notePanel();render();if(ids.length)await sb.from('notifications').update({read_at:now}).in('id',ids);break}
+    case'readall':{const list=notes(),ids=list.filter(n=>!n.read_at).map(n=>n.id),now=new Date().toISOString();list.forEach(n=>n.read_at=n.read_at||now);notePanel();render();if(ids.length)await sb.from('notifications').update({read_at:now}).in('id',ids);break}
     case'allow':if('Notification' in window)Notification.requestPermission().then(()=>render());break;
     case'isheet':installSheet();break;
     case'install':if(installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;close()})}break;
