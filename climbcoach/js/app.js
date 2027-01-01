@@ -635,6 +635,43 @@
   H['cp-skip'] = () => { draft.climbPlan = null; draft.planOnboarding = false; go('home'); setTimeout(() => welcomeSheet(1), 150); };
   H['cp-clear'] = () => { S.me.update(x => { norm(x); delete x.prefs.climbPlan; }); draft.climbPlan = null; toast('Plan removed'); go('profile'); };
 
+  /* FOCUS "Plan Your Next Visit" (a combination with `planner: true`): the three questions from the Make Time to Climb lesson.
+     Days and times save to the same climbing plan as Profile; the other two answers are prefs.visitPlan = { help: [], practice }. */
+  const PRACTICE_BASE = ['The warm-up', 'Repeat a comfortable climb', 'Notice which moves feel easier'];
+  function practiceIdeas(c) {
+    const own = C.lessons.filter(l => lessonDone(c.data, l)).map(l => (l.focuses || []).map(id => C.combinations.find(x => x.id === id)).find(Boolean)).filter(x => x && !x.lessonOnly).map(x => x.title);
+    return [...new Set(PRACTICE_BASE.concat(own.slice(-5)))];
+  }
+  function nextVisit(c) { for (let i = 0; i < 7; i++) { const d = E.addDays(c.t, i); const pl = planFor(c.data, d); if (pl && !(i === 0 && climbedOn(c.data, d)) && !planSkipped(c.data, d)) return `${i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : DAYS[dow(d)]} ${SLOT[pl]}`; } return ''; }
+  function visitPlanner(c, r) {
+    const saved = (c.data.prefs || {}).visitPlan; const cp = climbPlan(c.data); const order = [1, 2, 3, 4, 5, 6, 0];
+    const top = `<section class="focuscard" aria-label="Today's focus"><div class="tiny" style="letter-spacing:.08em;font-weight:700;opacity:.85">${r.fromLesson ? `FROM THE LESSON: ${esc(((lessonKey(r.fromLesson) || {}).title || '').toUpperCase())}` : 'YOUR CHOSEN FOCUS'}</div>
+      <h2 style="color:#fff;margin:6px 0 4px;font-size:28px">${esc(r.combo.title)}</h2><p style="margin:0">${esc(r.combo.description)}</p></section>`;
+    if (saved && cp && !draft.visitEdit) {
+      const nv = nextVisit(c); const item = (k, v) => `<div class="list-item" style="display:block"><div class="tiny muted" style="letter-spacing:.08em;font-weight:800">${k}</div><div style="font-size:18px;font-weight:600">${esc(v)}</div></div>`;
+      return `${top}<section class="card" style="margin-top:14px" aria-label="My plan">${item('MY NEXT VISIT', nv || 'Pick a day for your next visit')}${saved.help.length ? item('TO HELP ME GET THERE', saved.help.join(', ')) : ''}${saved.practice ? item('ONE THING TO PRACTICE', saved.practice) : ''}
+        <p class="small muted" style="margin:10px 0 0">I'll climb ${esc(planSentence(c.data, c.g))}. If you miss a visit, pick another time and carry on.</p></section>
+        <button class="btn accent block" data-act="plan-calendar">${icon('calendar')} Put it on my calendar</button>
+        <button class="btn ghost block" style="margin-top:10px" data-act="vp-edit">Change my plan</button>`;
+    }
+    const p = draft.climbPlan || (draft.climbPlan = { days: { ...((cp || {}).days || {}) } }); const v = draft.visit || (draft.visit = { help: [...((saved || {}).help || [])], practice: (saved || {}).practice || '' });
+    const n = Object.keys(p.days).length; const chip = (act, t, on) => `<button class="chip" data-act="${act}" data-v="${esc(t)}" aria-pressed="${on}">${esc(t)}</button>`;
+    return `${top}
+      <h2 class="sec">1. When will I visit next?</h2><p class="small muted" style="margin-top:0">Pick two days if you can. If only one fits, start there.</p>
+      <div class="plandays">${order.map(d => `<button class="chip pday" data-act="cp-day" data-d="${d}" aria-label="${DAYS[d]}" aria-pressed="${!!p.days[d]}">${DAYS[d].slice(0, 3)}</button>`).join('')}</div>
+      ${order.filter(d => p.days[d]).map(d => `<div class="pslot"><b>${DAYS[d]}</b><div class="seg">${Object.keys(SLOT_LABEL).map(sl => `<button class="segb" data-act="cp-slot" data-d="${d}" data-s="${sl}" aria-pressed="${p.days[d] === sl}">${SLOT_LABEL[sl]}</button>`).join('')}</div></div>`).join('')}
+      <h2 class="sec">2. What will help me get there?</h2><div class="chips">${(r.combo.helpers || []).map(t => chip('vp-help', t, v.help.includes(t))).join('')}</div>
+      <h2 class="sec">3. What one thing will I practice?</h2><div class="chips">${[...new Set(practiceIdeas(c).concat(v.practice || []))].map(t => chip('vp-practice', t, v.practice === t)).join('')}</div>
+      <button class="btn accent block" style="margin-top:20px" data-act="vp-save" ${n ? '' : 'disabled'}>Save my plan</button>
+      <p class="tiny muted" style="margin:8px 0 0">${n ? 'These days become your weekly climbing plan. Change them any time here or in Profile.' : 'Pick at least one day to save your plan.'}</p>`;
+  }
+  H['vp-help'] = (el) => { const h = draft.visit.help; const i = h.indexOf(el.dataset.v); if (i < 0) h.push(el.dataset.v); else h.splice(i, 1); render(); };
+  H['vp-practice'] = (el) => { draft.visit.practice = draft.visit.practice === el.dataset.v ? '' : el.dataset.v; render(); };
+  H['vp-edit'] = () => { draft.visitEdit = true; draft.climbPlan = null; draft.visit = null; render(); window.scrollTo(0, 0); };
+  H['vp-save'] = () => { const days = { ...draft.climbPlan.days }; const v = draft.visit;
+    S.me.update(x => { norm(x); x.prefs.climbPlan = { days, times: (x.prefs.climbPlan || {}).times, setAt: today() }; x.prefs.visitPlan = { help: v.help, practice: v.practice, setAt: today() }; });
+    draft.climbPlan = null; draft.visit = null; draft.visitEdit = false; render(); window.scrollTo(0, 0); toast('Plan saved'); };
+
   // 2. Welcome-back week: after a week that fell short, offer a light week (goal: show up once).
   function comebackCard(c) {
     const ws = c.weeks; if (c.week < 2 || ws.length < 2) return '';
@@ -700,7 +737,7 @@
     Object.keys(p.days).map(Number).forEach(d => { const tm = (document.getElementById('cal-' + d) || {}).value || SLOT_TIME[p.days[d]]; times[d] = tm; const [h, mi] = tm.split(':').map(Number);
       const day = next(d).replace(/-/g, ''); const end = new Date(2000, 0, 1, h, mi + 90);
       ev.push(['BEGIN:VEVENT', `UID:cc-plan-${d}-${uid()}@climbcoach`, `DTSTAMP:${stamp}`, `DTSTART:${day}T${pad(h)}${pad(mi)}00`, `DTEND:${day}T${pad(end.getHours())}${pad(end.getMinutes())}00`, `RRULE:FREQ=WEEKLY;BYDAY=${BYDAY[d]}`,
-        `SUMMARY:Climbing at ${c.g.name}`, 'DESCRIPTION:Your ClimbCoach plan. Open the app to see today\'s FOCUS.', 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Climbing soon', 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT'].join('\r\n')); });
+        `SUMMARY:Climbing at ${c.g.name}`, `DESCRIPTION:${((c.data.prefs || {}).visitPlan || {}).practice ? `One thing to practice: ${c.data.prefs.visitPlan.practice.replace(/([\\;,])/g, '\\$1')}. ` : ''}Open ClimbCoach to see today's FOCUS.`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Climbing soon', 'TRIGGER:-PT30M', 'END:VALARM', 'END:VEVENT'].join('\r\n')); });
     if ((document.getElementById('cal-sun') || {}).checked) { const day = next(0).replace(/-/g, ''); ev.push(['BEGIN:VEVENT', `UID:cc-weekly-${uid()}@climbcoach`, `DTSTAMP:${stamp}`, `DTSTART:${day}T180000`, `DTEND:${day}T181500`, 'RRULE:FREQ=WEEKLY;BYDAY=SU', 'SUMMARY:Plan your climbing week', 'DESCRIPTION:Check your ClimbCoach plan for the week ahead.', 'END:VEVENT'].join('\r\n')); }
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ClimbCoach//Climbing plan//EN', 'CALSCALE:GREGORIAN', ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
     S.me.update(x => { norm(x); x.prefs.climbPlan.times = times; x.prefs.calendarAddedAt = today(); });
@@ -992,6 +1029,7 @@
       <a class="card row nw" href="#article-recovery-basics" style="text-decoration:none;color:inherit"><div style="flex:1"><b>Recovery Basics</b><div class="small muted">Rest days, sleep and warning signs</div></div>${icon('next')}</a>${exploreMore()}`;
     const recs = (c.data.prefs.recentRecs || []); if (!recs.length || recs[recs.length - 1].id !== r.combo.id) S.me.update(d => { norm(d); d.prefs.recentRecs = [...(d.prefs.recentRecs || []), { id: r.combo.id, date: c.t }].slice(-10); });
     if (dc.guided) return head + guidedView(c, r);
+    if (r.combo.planner) return head + visitPlanner(c, r);
     const feat = r.featured.map(id => C.drills.find(d => d.id === id)).filter(Boolean);
     const lvl = r.level || E.lessonLevel(C, c.data); const def = levelVar(lvl);
     const fromL = r.fromLesson ? lessonKey(r.fromLesson) : null; const lessonPr = fromL ? lessonPractice(fromL, lvl) : '';
