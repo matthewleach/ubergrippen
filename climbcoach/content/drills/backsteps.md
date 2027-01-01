@@ -17,7 +17,7 @@ preferredBeginnerDiscipline: rope
 physicalDemand: adjustable
 timeUnderTension: normal
 requiresGymOrientation: true
-version: 1
+version: 2
 reviewStatus: draft
 summary: "Place the outside edge of your foot on a hold and turn your hip into the wall."
 ---
@@ -28,11 +28,12 @@ Place the outside edge of your foot on a hold and turn your hip into the wall.
 
 1. Find a foothold slightly behind you on the side you're reaching toward.
 2. Place the outside edge of your shoe on it.
-3. Turn that hip toward the wall and reach.
+3. Turn that hip toward the wall, push with your legs and reach with the hand on the same side.
 
 ## Cues
 
 - Outside edge, hip in.
+- Right foot, right hip, right hand. On the other side, left foot, left hip, left hand.
 - It often makes a long reach feel shorter.
 
 ## Make it easier

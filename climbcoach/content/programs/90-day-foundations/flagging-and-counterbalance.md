@@ -14,7 +14,7 @@ focuses:
 relatedDrills:
   - flagging
   - three-second-hover
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: A free leg can balance you like a kickstand and stop you swinging off.
@@ -31,8 +31,11 @@ When you reach with one hand and both feet are on the same side, your body swing
 
 - **Spot the swing.** If you feel your body rotating away from the wall, you need a flag.
 - **Outside flag.** Stretch your free leg out to the side, pressing it against the wall.
-- **Inside flag.** Cross your free leg behind your standing leg.
+- **Inside flag.** Keep one foot on its foothold. Move your free leg across the front of your supporting leg, between that leg and the wall, to help you balance.
+- **Back flag.** Cross your free leg behind your supporting leg instead.
 - **Hold it, then move.** Keep the flag in place until you've caught the next hold.
+
+Climbers don't all use the same names for flags. Where your leg goes matters more than what you call it.
 
 ## Try it on the wall
 

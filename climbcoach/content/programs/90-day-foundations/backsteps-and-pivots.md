@@ -14,7 +14,7 @@ focuses:
 relatedDrills:
   - backsteps
   - hip-swivels
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Use the outside edge of your foot to turn your body and reach further.
@@ -29,10 +29,18 @@ A backstep turns your hip into the wall, which brings your shoulder closer to th
 
 ## How it works
 
-- **Outside edge.** Place the outside edge of your foot (little-toe side) on a foothold.
-- **Turn the hip in.** Let that hip rotate toward the wall.
-- **Reach with the opposite hand.** If your right foot backsteps, reach with your left hand, or try both to feel the difference.
-- **Pivot.** You can pivot on the ball of your foot to switch from inside edge to outside edge without moving it.
+Here's a basic backstep with your right foot:
+
+1. **Outside edge.** Place the outside edge of your right shoe, near the little toe, on the foothold.
+2. **Hip in.** Turn your right hip toward the wall.
+3. **Push up.** Keep your left hand holding on and use your legs to move upward.
+4. **Reach.** Reach for the next hold with your right hand.
+
+Remember it as **right foot, right hip, right hand**. To go the other way, switch everything to the left.
+
+This is a starting pattern, not a rule for every route. Sometimes the holds call for a different move.
+
+**Try a pivot, too.** You can pivot on the ball of your foot to switch from inside edge to outside edge without moving it.
 
 ## Try it on the wall
 

@@ -17,7 +17,7 @@ preferredBeginnerDiscipline: rope
 physicalDemand: adjustable
 timeUnderTension: normal
 requiresGymOrientation: true
-version: 1
+version: 2
 reviewStatus: draft
 summary: "Use a leg as a counterweight when there's no good foothold."
 ---
@@ -41,6 +41,6 @@ Practice a single flag near the bottom of an easy climb.
 
 ## Make it harder
 
-Try flagging inside, behind your standing leg.
+Try an inside flag: move your free leg across the front of your supporting leg, between that leg and the wall.
 
 > **On the wall:** Practice on comfortable rope climbs or auto belays first. Stop if anything feels strained.
