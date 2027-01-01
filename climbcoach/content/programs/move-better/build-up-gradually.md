@@ -12,7 +12,7 @@ focuses:
 relatedDrills:
   - easy-laps
 safety: true
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Increase how much and how hard you climb in small steps.
@@ -27,6 +27,8 @@ Most overuse injuries don't come from one bad move. They come from doing too muc
 ## Why it matters
 
 Your muscles and cardio adapt in weeks. Your tendons take months. When enthusiasm outruns your tendons, pain follows. Building up gradually is the most reliable way to keep climbing all year.
+
+![Build for three weeks, then ease off: weeks 1 to 3 go up, week 4 is lighter, weeks 5 to 7 go up again, week 8 is lighter.](assets/lessons/build-then-ease-off.webp)
 
 ## How it works
 

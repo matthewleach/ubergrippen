@@ -15,7 +15,7 @@ relatedDrills:
   - relax-your-grip
   - easy-laps
 safety: true
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Your fingers get stronger more slowly than your muscles. Stay below your max and stop before your form breaks.
@@ -31,6 +31,10 @@ A car engine has a red line on the dial: you can go past it, but not for long, a
 ## Why it matters
 
 Muscles get stronger in weeks. Tendons and pulleys take months. That gap is why newer climbers often feel strong enough to pull hard before their fingers are ready for it. Research on overuse injuries links them to climbing at high intensity and to previous injuries, and adults over 40 take longer to recover. Staying below your maximum lets your fingers catch up with your muscles.
+
+![Your muscles get ready before your fingers: muscles adapt in weeks, tendons take months. In between, you feel strong but your fingers need time.](assets/lessons/muscles-before-fingers.webp)
+
+*Illustrative. Everyone is different.*
 
 ## How it works
 

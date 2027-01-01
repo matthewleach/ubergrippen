@@ -15,7 +15,7 @@ focuses:
 relatedDrills:
   - try-hard-switch
   - relax-your-grip
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Turn effort on for the hard move, then turn it off again.
@@ -27,6 +27,11 @@ Most routes have one or two hard moves and a lot of easier ones. Most new climbe
 ## Why it matters
 
 Gripping hard, holding your breath and tensing your shoulders on every move burns energy fast. If you can relax on easy moves and save your effort for the hard ones, you'll get much further up the wall.
+
+![Try hard everywhere: effort stays high from the start and you run out of energy before the top.](assets/lessons/try-hard-everywhere.webp)
+![Try hard when it counts: effort stays low, rises for the hard move, then drops again and lasts to the top.](assets/lessons/try-hard-when-it-counts.webp)
+
+*Illustrative. Everyone is different.*
 
 ## How it works
 

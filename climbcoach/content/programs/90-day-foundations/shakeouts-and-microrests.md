@@ -14,7 +14,7 @@ focuses:
 relatedDrills:
   - microrests
   - rest-positions
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: A few seconds of rest on a good hold adds up over a whole route.
@@ -26,6 +26,11 @@ You don't need a ledge to rest. Even a few seconds on a decent hold can bring yo
 ## Why it matters
 
 When your forearms work hard, blood flow to them is squeezed. Shaking out lets blood flow back in and clears that tired, tight feeling. Research on finger flexors shows that gentle movement during short rests helps them recover better than staying still.
+
+![Climb straight through: forearm pump builds without a break until you are too tired to hold on, partway up.](assets/lessons/climb-straight-through.webp)
+![Rest at good holds: pump drops each time you shake out and breathe, so you reach the top with some left.](assets/lessons/rest-at-good-holds.webp)
+
+*Illustrative. Everyone is different.*
 
 ## How it works
 

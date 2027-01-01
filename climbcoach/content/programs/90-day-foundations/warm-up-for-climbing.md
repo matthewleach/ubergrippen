@@ -16,7 +16,7 @@ relatedDrills:
 related:
   - "warmup:progressive-warm-up"
 safety: true
-version: 2
+version: 3
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: A few easy minutes before you climb help your body move well and get ready for harder moves.
@@ -33,6 +33,8 @@ Most climbers who skip the warm-up do it for the same reason: they want to get o
 Climbing asks a lot of small parts of your body: fingers, forearms, elbows and shoulders. Warm muscles and joints move more freely, your grip feels more secure, and your first real effort of the day feels easier. A warm-up also gives you time to settle in, look around the {{place}} and start thinking about movement instead of your to-do list.
 
 On its own, a warm-up doesn't prevent every injury. Research on overuse injuries points to how hard and how often you climb as bigger factors. That's why this program pairs warming up with climbing below your limit, which you'll learn in later lessons.
+
+![Ease in, then climb harder: get warm for 3 to 5 minutes, loosen up for 3 to 5 minutes, climb easy for 8 to 10 minutes, and save small holds for last.](assets/lessons/warm-up-ramp.webp)
 
 ## How it works
 

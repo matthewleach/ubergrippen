@@ -12,7 +12,7 @@ focuses:
 relatedDrills:
   - easy-laps
   - antagonist-circuit
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: A balanced week includes climbing, strength, mobility and rest.
@@ -26,6 +26,8 @@ How you arrange your week matters almost as much as what you do in each session.
 ## Why it matters
 
 Your body gets stronger during rest, not during climbing. A well-planned week gives you enough challenge to improve and enough recovery to stay healthy.
+
+![Sample weeks. Two days: easy Tuesday, hard Friday. Three days: easy Monday, hard Wednesday, easy Friday, yoga Sunday. Four days: easy Monday, hard Tuesday, easy Thursday and Friday. Rest on the other days.](assets/lessons/one-hard-day-a-week.webp)
 
 ## How it works
 

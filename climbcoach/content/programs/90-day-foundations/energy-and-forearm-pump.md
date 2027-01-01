@@ -15,7 +15,7 @@ focuses:
 relatedDrills:
   - microrests
   - relax-your-grip
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Pump is a signal to rest, not a reason to grip harder.
@@ -30,6 +30,11 @@ That tight, burning feeling in your forearms has a name: pump. Every climber get
 ## Why it matters
 
 When you grip, your forearm muscles squeeze the blood vessels that feed them. Grip hard for long enough and they can't clear waste fast enough, so they tighten and weaken. Gripping harder in response only makes it worse. Resting early, before you're badly pumped, keeps you climbing.
+
+![Climb straight through: forearm pump builds without a break until you are too tired to hold on, partway up.](assets/lessons/climb-straight-through.webp)
+![Rest at good holds: pump drops each time you shake out and breathe, so you reach the top with some left.](assets/lessons/rest-at-good-holds.webp)
+
+*Illustrative. Everyone is different.*
 
 ## How it works
 

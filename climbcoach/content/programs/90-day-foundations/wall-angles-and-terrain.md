@@ -16,7 +16,7 @@ relatedDrills:
   - straight-arms
 related:
   - "article:terrain-guide"
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Slab, vertical and overhanging walls each ask for something different.
@@ -28,6 +28,10 @@ The angle of the wall changes how you climb more than almost anything else.
 ## Why it matters
 
 A technique that works perfectly on one angle can be wrong on another. Knowing what each angle asks for helps you choose the right movement and makes new terrain less intimidating.
+
+![Slab: weight on your feet, hands for balance.](assets/lessons/wall-slab.webp)
+![Vertical: hips close to the wall, move from foot to foot.](assets/lessons/wall-vertical.webp)
+![Overhang: arms straight, toes pulling, hips in.](assets/lessons/wall-overhang.webp)
 
 ## How it works
 

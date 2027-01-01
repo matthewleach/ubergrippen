@@ -22,7 +22,7 @@ focuses:
 relatedDrills:
   - climb-with-your-legs
   - lower-and-let-go
-version: 4
+version: 5
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Your legs are the strongest muscles you climb with. This week, let them do more of the work.
@@ -37,24 +37,7 @@ sourceIds:
 
 Welcome to your first week! Many people walk into a climbing {{place}} believing climbing is all about arm strength. It isn't. Your legs are far stronger than your arms, and good climbers use them constantly. This week is about building that habit from your very first climb.
 
-> **Before you start:** Complete the {{place}}'s orientation and any required safety check before climbing. This lesson supports in-person instruction; it doesn't replace it.
-
-## Why we start on ropes
-
-For your first months, we recommend doing most of your climbing on ropes. There are two ways to climb on a rope at the {{place}}:
-
-- **Auto belays:** a device at the top of the wall takes in the rope as you climb and lowers you gently when you let go. After your {{place}} orientation, you can climb on your own.
-- **Top rope:** the rope runs through an anchor above you and a trained partner belays you. Learn to Belay is free for ÜG members.
-
-Ropes are an excellent place for adults to start:
-
-- **Room to practice.** Taller walls give you many moves in a row to practice footwork, balance and breathing, and they build climbing endurance gradually.
-- **Confidence step by step.** You can stop, rest or come down at any point, and go a little higher each visit as you get comfortable.
-- **Gentler on your body.** Easy rope climbs use bigger holds, and you can rest or come down at any point. That suits fingers and tendons, which adapt slowly, especially after 40.
-
-> **Boulders OK:** Bouldering means short walls without a rope, above thick mats. Every climb ends with a climb down or a drop to the mat. It's fun and social, so if you try it, stay on the easiest problems (VB–V1), climb down instead of jumping, and ask staff how to fall safely.
-
-No form of climbing is risk-free. Follow the {{place}}'s orientation and safety checks, climb within your comfort, and come down whenever you need to.
+> **Before you start:** Complete the {{place}}'s orientation and any required safety check before climbing. This lesson supports in-person instruction; it doesn't replace it. No form of climbing is risk-free, so climb within your comfort and come down whenever you need to.
 
 ## Why it matters
 

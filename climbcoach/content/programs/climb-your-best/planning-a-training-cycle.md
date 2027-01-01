@@ -12,7 +12,7 @@ focuses:
 relatedDrills:
   - easy-laps
   - antagonist-circuit
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Build, peak, then rest.
@@ -26,6 +26,8 @@ Climbers who improve steadily for years usually train in cycles, not at one cons
 ## Why it matters
 
 Your body adapts to a stress and then levels off. Cycling the focus, intensity and volume keeps you improving and builds in recovery.
+
+![Build for three weeks, then ease off: weeks 1 to 3 go up, week 4 is lighter, weeks 5 to 7 go up again, week 8 is lighter.](assets/lessons/build-then-ease-off.webp)
 
 ## How it works
 

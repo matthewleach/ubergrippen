@@ -14,7 +14,7 @@ focuses:
 relatedDrills:
   - breathing-awareness
 safety: true
-version: 1
+version: 2
 reviewStatus: draft
 evidenceLevel: research-informed-coaching
 summary: Some muscle soreness after climbing is normal. Sharp or lasting pain is a stop sign.
@@ -29,6 +29,11 @@ After your first climbing sessions, you'll probably feel it in your forearms, ba
 ## Why it matters
 
 Muscles adapt quickly. Tendons, ligaments and the small structures in your fingers adapt much more slowly. Climbing through the wrong kind of pain turns a small problem into a long break. Stopping early almost always means a shorter break.
+
+![Normal soreness: it peaks in a day or two and fades in about three days.](assets/lessons/normal-soreness.webp)
+![A reason to stop: pain that is sharp or in one spot, or still there after a week. Get it checked.](assets/lessons/reason-to-stop.webp)
+
+*Illustrative. Everyone is different.*
 
 ## How it works
 
