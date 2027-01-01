@@ -163,8 +163,8 @@ App only. Lesson and FOCUS wording is unchanged for now (the 39-lesson curriculu
 - **Answers for Everyone**: the Ask page lists answered questions that coaches chose to share, newest first (`GET /api/coach/community`). A question can be shared only if the climber ticked "A coach may share my question…" when asking (off by default). The shared view shows the question, context and coach replies, never the climber's name, email or history.
 - **Sample questions**: the first time staff open the inbox, five sample questions (marked *Sample*) are added once per gym. They appear in Answers for Everyone as soon as a coach answers them; to leave one out, untick its share box or close it without replying.
 - **Who can answer**:
-  - The owner signs in with `COACH_ADMIN_KEY`.
-  - The owner (or a head coach) adds coaches under *Settings & coaches*. Each coach gets a personal access code, shown once. Codes can be reset or switched off.
+  - Only crag staff can answer: My Apps accounts with the type Admin, Manager, Setter or Staff. The server checks the sign-in and account type on every request.
+  - Admins and Managers can change the settings. There are no access codes or owner key.
   - Coaches can answer but can't change settings. Only the owner can create head coaches.
 - **Privacy**:
   - Questions are stored per gym in Netlify Blobs (`coach-questions` store: `t/<gym>/<id>`, an index, and a per-climber list).
@@ -176,7 +176,7 @@ App only. Lesson and FOCUS wording is unchanged for now (the 39-lesson curriculu
   - Without email, everything still works in the app.
 - **Guardrails**: honeypot, minimum fill time, rate limits (5 questions/hour per IP, 10/day per climber, 20 follow-ups/day), 24-hour duplicate protection, length limits. The question screen says Ask a Coach isn't an emergency service, isn't medical diagnosis and doesn't replace in-person instruction.
 - **Current limitation (honest)**: until real accounts are connected (Supabase), a climber's questions are tied to the app on that device. Clearing the browser's data loses access to past questions, although staff still have them. Ask a Coach is off until the owner switches it on in the inbox settings.
-- **Setup**: set `COACH_ADMIN_KEY` (a long random string) in Netlify → Site configuration → Environment variables, then open `#coach-inbox`, sign in with it, switch Ask a Coach on and add coaches. Add `RESEND_API_KEY` and `COACH_FROM_EMAIL` only if you want emails.
+- **Setup**: open `#coach-inbox` signed in as an Admin and switch Ask a Coach on. `SUPABASE_URL` and `SUPABASE_ANON_KEY` must be set in Netlify. Add `RESEND_API_KEY` and `COACH_FROM_EMAIL` only if you want emails.
 
 ## Navigation: app header, no bottom bar (Dec 2026)
 
@@ -223,7 +223,7 @@ App only. Lesson and FOCUS wording is unchanged for now (the 39-lesson curriculu
 - **Technique count by level** (`lets-climb.json → maxTechniques`): Getting Started 1, Developing up to 2, Experienced up to 3, and multi-technique focuses only once every technique in them is familiar. The most recently reviewed lesson is reinforced first. Every authored combination pairs only drills marked compatible (tested).
 - **Ask a Coach**: a button near the end of each lesson (shown only when enabled). Questions go by email through a Netlify Function (`netlify/functions/coach.mjs`) to that gym's coach list; recipients, API keys and the sender address never reach the browser. Reply-To is the climber's email. Server-side checks: honeypot, minimum fill time, length and email validation, rate limits (5/hour per IP, 8/day per email), 24-hour duplicate protection. Success is shown only after the email service accepts the message.
   - **Admin → Coaching questions**: turn on/off, add, edit, remove and pause recipients, send a test email, see recent delivery status (question text isn't stored). Settings are per gym in Netlify Blobs.
-  - **Setup (Netlify → Site configuration → Environment variables):** `RESEND_API_KEY` (from resend.com, with your sending domain verified), `COACH_FROM_EMAIL` (e.g. `My Climbing Journey <coach@ugclimbing.com>`), `COACH_ADMIN_KEY` (a long random string staff enter on the Coaching questions page until staff sign-in is connected).
+  - **Setup (Netlify → Site configuration → Environment variables):** `RESEND_API_KEY` (from resend.com, with your sending domain verified), `COACH_FROM_EMAIL` (e.g. `My Climbing Journey <coach@ugclimbing.com>`).
 
 ## FOCUS (formerly LET'S CLIMB, Dec 2026)
 

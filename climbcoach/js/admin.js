@@ -195,18 +195,26 @@
   H['adm-cross'] = (el) => { const out = document.getElementById('cross-out'); try { const r = S.admin.climbers(el.dataset.g); out.textContent = `Unexpected: returned ${r.length} records.`; } catch (x) { out.innerHTML = `<span class="pill ok">Blocked</span> ${esc(x.message)} The attempt was recorded in the audit log.`; } };
 
   /* Ask a Coach: staff inbox and settings. Everything lives server-side (/api/coach/staff and /api/coach/admin).
-     Staff sign in to the inbox with the owner key (COACH_ADMIN_KEY) or a personal coach access code created by the owner or
-     a head coach. Each answer records which coach wrote it. The credential stays in this browser tab only. */
-  const AUTH_KEY = 'cj-coach-staff-auth';
-  let coach = { auth: null, gym: null, me: null, list: null, counts: null, filter: 'unanswered', cat: '', sel: null, thread: null, settings: null, provider: null, log: null, draft: null, err: null, busy: false, view: 'inbox', redraw: null };
-  try { coach.auth = sessionStorage.getItem(AUTH_KEY); } catch (e) { /* storage unavailable */ }
+     Only crag staff can use it: the server checks the person's My Apps sign-in and account type on every request. */
+  const STAFF = ['Admin', 'Manager', 'Setter', 'Staff'];
+  const account = () => (root.UG_ACCOUNT ? root.UG_ACCOUNT() : undefined);   // undefined: can't tell here, so the server decides
+  const isStaff = () => { const a = account(); return a === undefined || !!(a && STAFF.includes(a.type)); };
+  // The My Apps sign-in saved on this device by Supabase. It's only ever sent to our own server.
+  function signInToken() {
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!/^sb-.+-auth-token$/.test(k)) continue;
+      const v = JSON.parse(localStorage.getItem(k)); if (v && v.access_token && (!v.expires_at || v.expires_at * 1000 > Date.now())) return v.access_token; } } catch (e) { /* storage unavailable */ }
+    return null;
+  }
+  let coach = { gym: null, me: null, list: null, counts: null, filter: 'unanswered', cat: '', sel: null, thread: null, settings: null, provider: null, log: null, draft: null, err: null, busy: false, view: 'inbox', redraw: null };
   const CATS = { technique: 'Climbing technique', lesson: 'Understanding a lesson', confidence: 'Climbing confidence', strength: 'Strength and fitness', yoga: 'Yoga and mobility', 'getting-started': 'Getting started', belay: 'Belaying and instruction', app: 'Using the app', other: 'Other' };
   const STAT = { submitted: 'Unanswered', answered: 'Answered', closed: 'Closed' };
   const redraw = () => coach.redraw && coach.redraw();
   async function api(method, path, body) {
-    const res = await fetch('/api/coach' + path + (path.includes('?') ? '&' : '?') + 'gym=' + encodeURIComponent(coach.gym), { method, headers: { Authorization: coach.auth, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
+    const token = signInToken(); if (!token) throw new Error('Your sign-in has timed out. Open My Apps, then come back here.');
+    const res = await fetch('/api/coach' + path + (path.includes('?') ? '&' : '?') + 'gym=' + encodeURIComponent(coach.gym), { method, headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
     const j = await res.json().catch(() => ({}));
-    if (res.status === 401) { coach.auth = null; coach.me = null; try { sessionStorage.removeItem(AUTH_KEY); } catch (e) { /* ignore */ } }
+    if (res.status === 404 && !j.error) throw new Error('Ask a Coach works in the live app.');
+    if (res.status === 401) { coach.me = null; coach.list = null; coach.thread = null; }
     if (!res.ok) throw new Error(j.error || `Request failed (${res.status})`); return j;
   }
   const run = async (fn) => { coach.busy = true; coach.err = null; redraw(); try { await fn(); } catch (e) { coach.err = e.message; } coach.busy = false; redraw(); };
@@ -216,27 +224,14 @@
   const when = (iso) => new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const staffName = (id) => ((coach.me && coach.me.staff) || []).find(x => x.id === id)?.name || '';
 
-  // TEMPORARY until Supabase sign-in: any app coach or admin for this gym goes straight in (the server can turn this off).
-  function appAdminAuth(gymId) {
-    try {
-      if (!S.me.staffRoles().some(r => r.gymId === gymId && ['admin', 'coach'].includes(r.role))) return null;
-      const p = S.me.profile(); const name = [p.firstName, p.lastName].filter(Boolean).join(' ') || 'ÜG coach';
-      const b = btoa(unescape(encodeURIComponent(JSON.stringify({ id: p.id, name })))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      return 'AppAdmin ' + b;
-    } catch (e) { return null; }
-  }
   function coachInbox(g) {
     coach.gym = g.id;
-    if (!coach.auth && !coach.declinedAdmin) { const a = appAdminAuth(g.id); if (a) { coach.auth = a; coach.me = null; } }
-    if (!location.protocol.startsWith('http')) return '<section class="card"><h2>Ask a Coach</h2><p>Open the app from the website to answer coaching questions.</p></section>';
-    if (!coach.auth) return `<section class="card" style="max-width:520px"><h2>Ask a Coach · staff sign-in</h2><p class="small">Answer climbers' questions for ${esc(g.name)}. Use your personal coach access code, or the owner key. {{Place}} coaches and admins signed in to the app go straight in.</p>
-      <label class="f" for="coach-cred">Access code or owner key</label><input class="t" id="coach-cred" type="password" autocomplete="off" spellcheck="false"><button class="btn" style="margin-top:10px" data-act="coach-signin">Sign in</button>
-      ${coach.err ? `<p class="small" role="alert" style="color:var(--accentInk)">${esc(coach.err)}</p>` : ''}
-      <p class="tiny muted">Access codes are created by the owner or a head coach. The owner key is set in Netlify (COACH_ADMIN_KEY). Your sign-in stays in this browser tab only.</p></section>`;
-    if (!coach.me) { if (!coach.busy && !coach.err) setTimeout(boot, 0); return `<section class="card"><h2>Ask a Coach</h2><p>${coach.err ? esc(coach.err) : 'Loading…'}</p>${coach.err ? '<button class="btn ghost sm" data-act="coach-retry">Try again</button> <button class="btn ghost sm" data-act="coach-signout">Sign out</button>' : ''}</section>`; }
+    if (!isStaff()) return '<section class="card" style="max-width:520px"><h2>Crag staff only</h2><p>Only Übergrippen staff can answer climbers\' questions. If you\'re on our team, sign in to My Apps with your staff account.</p><a class="btn" href="../">Open My Apps</a></section>';
+    if (root.UGDEMO_ADMIN) return '<section class="card" style="max-width:520px"><h2>Ask a Coach</h2><p>You\'re signed in as staff, so you can answer questions here in the live app. The demo doesn\'t send or store questions.</p></section>';
+    if (!coach.me) { if (!coach.busy && !coach.err) setTimeout(boot, 0); return `<section class="card"><h2>Ask a Coach</h2><p>${coach.err ? esc(coach.err) : 'Loading…'}</p>${coach.err ? '<button class="btn ghost sm" data-act="coach-retry">Try again</button>' : ''}</section>`; }
     const me = coach.me; const C2 = coach.counts || {};
-    const head = `<div class="row sb" style="margin-bottom:10px"><div><h2 style="margin:0">Ask a Coach</h2><div class="small muted">Signed in as <b>${esc(me.name)}</b> · ${me.role === 'owner' ? 'Owner' : me.role === 'head' ? 'Head coach' : me.id && me.id.startsWith('admin-') ? '{{Place}} admin' : 'Coach'}</div></div>
-      <div class="row">${me.canManage ? `<button class="btn ghost sm" data-act="coach-view" data-v="${coach.view === 'settings' ? 'inbox' : 'settings'}">${coach.view === 'settings' ? 'Back to inbox' : 'Settings & coaches'}</button>` : ''}<button class="btn ghost sm" data-act="coach-refresh">Refresh</button><button class="btn ghost sm" data-act="coach-signout">Sign out</button></div></div>
+    const head = `<div class="row sb" style="margin-bottom:10px"><div><h2 style="margin:0">Ask a Coach</h2><div class="small muted">Signed in as <b>${esc(me.name)}</b> · ${me.role === 'owner' ? 'Admin' : me.role === 'head' ? 'Manager' : 'Staff'}</div></div>
+      <div class="row">${me.canManage ? `<button class="btn ghost sm" data-act="coach-view" data-v="${coach.view === 'settings' ? 'inbox' : 'settings'}">${coach.view === 'settings' ? 'Back to inbox' : 'Settings'}</button>` : ''}<button class="btn ghost sm" data-act="coach-refresh">Refresh</button></div></div>
       ${coach.err ? `<p class="small" role="alert" style="color:var(--accentInk)">${esc(coach.err)}</p>` : ''}`;
     if (coach.view === 'settings' && me.canManage) return head + coachSettings(g);
     if (coach.sel) return head + threadView();
@@ -268,14 +263,11 @@
   }
   function coachSettings(g) {
     if (!coach.draft) { if (!coach.busy) setTimeout(() => run(loadSettings), 0); return '<section class="card"><p>Loading…</p></section>'; }
-    const D = coach.draft; const P = coach.provider || {}; const isOwner = coach.me.role === 'owner';
+    const D = coach.draft; const P = coach.provider || {};
     return `<section class="card"><h3 style="margin-top:0">Ask a Coach for ${esc(g.name)}</h3>
         <label class="row nw" style="gap:10px;margin:8px 0;cursor:pointer"><input type="checkbox" id="cs-enabled" ${D.enabled ? 'checked' : ''} style="width:22px;height:22px"><span><b>Ask a Coach is ${D.enabled ? 'on' : 'off'}</b><br><span class="small muted">${D.enabled ? 'Climbers can ask questions from the ? at the top of the app.' : 'Climbers see a note to ask staff at the front desk instead.'}</span></span></label>
-        <label class="f" for="cs-owner">Your name on answers</label><input class="t" id="cs-owner" maxlength="60" value="${esc(D.ownerName || '')}" ${isOwner ? '' : 'disabled'}>
       </section>
-      <section class="card"><h3 style="margin-top:0">Coaches</h3><p class="small muted">Each coach gets a personal access code to sign in to this inbox. Codes are shown once; reset one if it's lost. ${isOwner ? 'Head coaches can also manage coaches.' : ''}</p>
-        ${(D.coaches || []).map((x, i) => `<div class="list-item"><div style="flex:1;display:grid;gap:6px"><input class="t" data-cc="${i}" data-cf="name" value="${esc(x.name)}" aria-label="Coach name"><div class="row" style="gap:10px"><select class="t" data-cc="${i}" data-cf="role" style="max-width:180px" ${isOwner ? '' : 'disabled'} aria-label="Role"><option value="coach" ${x.role !== 'head' ? 'selected' : ''}>Coach</option><option value="head" ${x.role === 'head' ? 'selected' : ''}>Head coach</option></select><label class="small row nw" style="gap:6px"><input type="checkbox" data-cc="${i}" data-cf="active" ${x.active !== false ? 'checked' : ''}>Can answer</label><label class="small row nw" style="gap:6px"><input type="checkbox" data-cc="${i}" data-cf="resetCode" ${x.resetCode ? 'checked' : ''}>New code on save</label></div></div></div>`).join('') || '<p class="small muted">No coaches yet. Until you add some, answers come from you.</p>'}
-        <div class="row" style="margin-top:10px"><input class="t" id="cs-newcoach" maxlength="60" placeholder="Coach name, e.g. Lauren K." style="flex:1" aria-label="New coach name"><button class="btn ghost sm" data-act="coach-add-coach">Add coach</button></div></section>
+      <section class="card"><h3 style="margin-top:0">Who can answer</h3><p class="small" style="margin:0">Anyone whose My Apps account type is Admin, Manager, Setter or Staff. Climbers see their name with each answer. To add or remove someone, change their type in My Apps → Accounts.</p></section>
       <section class="card"><h3 style="margin-top:0">Email notifications (optional)</h3>
         ${P.configured ? `<p class="small">${icon('check')} Email service connected. Sending from ${esc(P.from)}.</p>` : '<div class="banner">Email isn\'t connected yet (RESEND_API_KEY and COACH_FROM_EMAIL in Netlify). Ask a Coach still works in the app; only the emails are off.</div>'}
         <label class="row nw small" style="gap:10px;margin:8px 0;cursor:pointer"><input type="checkbox" id="cs-nstaff" ${D.notifyStaffEmail ? 'checked' : ''} style="width:20px;height:20px">Email the addresses below when a question arrives</label>
@@ -287,9 +279,8 @@
       <section class="card"><h3 style="margin-top:0">Recent email activity</h3>${(coach.log || []).length ? coach.log.slice(0, 15).map(x => `<div class="list-item"><span style="flex:1"><b>${{ test: 'Test email', 'staff-notify': 'New question notice', 'climber-notify': 'Reply notice to climber' }[x.kind] || esc(x.kind)}</b><span class="small muted" style="display:block">${esc(when(x.at))}</span>${x.error ? `<span class="tiny" style="color:var(--accentInk)">${esc(x.error)}</span>` : ''}</span><span class="pill ${x.status === 'accepted' ? 'ok' : 'warn'}">${x.status === 'accepted' ? 'Accepted' : 'Failed'}</span></div>`).join('') : '<p class="small muted">Nothing yet.</p>'}</section>`;
   }
   const settingsRead = () => { const D = coach.draft; if (!D) return; const v = (id) => document.getElementById(id);
-    if (v('cs-enabled')) D.enabled = v('cs-enabled').checked; if (v('cs-owner')) D.ownerName = v('cs-owner').value.trim(); if (v('cs-nstaff')) D.notifyStaffEmail = v('cs-nstaff').checked; if (v('cs-nclimber')) D.notifyClimberEmail = v('cs-nclimber').checked;
-    document.querySelectorAll('[data-ci]').forEach(el => { const x = D.recipients[Number(el.dataset.ci)]; if (!x) return; if (el.dataset.cf === 'active') x.active = el.checked; else x[el.dataset.cf] = el.value.trim(); });
-    document.querySelectorAll('[data-cc]').forEach(el => { const x = D.coaches[Number(el.dataset.cc)]; if (!x) return; if (el.type === 'checkbox') x[el.dataset.cf] = el.checked; else x[el.dataset.cf] = el.value.trim(); }); };
+    if (v('cs-enabled')) D.enabled = v('cs-enabled').checked; if (v('cs-nstaff')) D.notifyStaffEmail = v('cs-nstaff').checked; if (v('cs-nclimber')) D.notifyClimberEmail = v('cs-nclimber').checked;
+    document.querySelectorAll('[data-ci]').forEach(el => { const x = D.recipients[Number(el.dataset.ci)]; if (!x) return; if (el.dataset.cf === 'active') x.active = el.checked; else x[el.dataset.cf] = el.value.trim(); }); };
   function coaching({ g }) { coach.redraw = () => render(env); return coachInbox(g); }
   // Standalone inbox (#coach-inbox) for coaches who don't use the staff console.
   function inboxPage({ C, gym, draw }) {
@@ -298,8 +289,6 @@
       ${gyms.length > 1 && !coach.me ? `<label class="f" for="coach-gym">Gym</label><select class="t" id="coach-gym" data-chg="coach-gym" style="max-width:320px">${gyms.map(x => `<option value="${esc(x.id)}" ${x.id === g.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>` : ''}
       ${coachInbox(g)}</div>`;
   }
-  H['coach-signin'] = () => { const v = (document.getElementById('coach-cred').value || '').trim(); if (!v) return; coach.auth = /^[a-z0-9]{4,40}\.[A-Za-z0-9_-]{8,}$/.test(v) ? 'Coach ' + v : 'Bearer ' + v; coach.err = null; coach.me = null; try { sessionStorage.setItem(AUTH_KEY, coach.auth); } catch (e) { /* ignore */ } redraw(); };
-  H['coach-signout'] = () => { coach.declinedAdmin = !!(coach.auth && coach.auth.startsWith('AppAdmin ')); coach.auth = null; coach.me = null; coach.list = null; coach.sel = null; coach.thread = null; coach.draft = null; coach.err = null; coach.view = 'inbox'; try { sessionStorage.removeItem(AUTH_KEY); } catch (e) { /* ignore */ } redraw(); };
   H['coach-retry'] = () => { coach.err = null; coach.me = null; redraw(); };
   H['coach-gym'] = (el) => { coach.gym = el.value; redraw(); };
   H['coach-refresh'] = () => run(async () => { await loadList(); if (coach.sel) coach.thread = (await api('GET', '/staff/thread?id=' + coach.sel)).thread; if (coach.view === 'settings') await loadSettings(); });
@@ -316,11 +305,9 @@
   H['coach-tcat'] = (el) => { upd({ category: el.value || null }); };
   H['coach-faq'] = (el) => upd({ faq: el.checked });
   H['coach-share'] = (el) => run(async () => { coach.thread = (await api('POST', '/staff/update', { id: coach.sel, shared: el.checked })).thread; await loadList(); toast(el.checked ? (coach.thread.answered ? 'Shared with all climbers' : 'Will be shared once it has an answer') : 'Hidden from other climbers'); });
-  H['coach-add-coach'] = () => { settingsRead(); const n = document.getElementById('cs-newcoach').value.trim(); if (!n) return; coach.draft.coaches.push({ name: n, role: 'coach', active: true }); redraw(); };
   H['coach-add'] = () => { settingsRead(); const el = document.getElementById('coach-new'); const v = el.value.trim().toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { coach.err = 'Enter a valid email address.'; redraw(); return; } coach.err = null; if (!coach.draft.recipients.some(x => x.email === v)) coach.draft.recipients.push({ email: v, name: '', active: true }); redraw(); };
   H['coach-rm'] = (el) => { settingsRead(); coach.draft.recipients.splice(Number(el.dataset.i), 1); redraw(); };
-  H['coach-save'] = () => { settingsRead(); run(async () => { const j = await api('PUT', '/admin', coach.draft); coach.settings = j.settings; coach.draft = JSON.parse(JSON.stringify(j.settings)); coach.me = await api('GET', '/staff/me');
-    if ((j.newCodes || []).length) UI.copyDialog('New coach access codes', j.newCodes.map(x => `${x.name}: ${x.code}`).join('\n'), 'Share each code privately with that coach. They\'re shown only now; you can reset a code any time.'); else toast('Settings saved'); }); };
+  H['coach-save'] = () => { settingsRead(); run(async () => { const j = await api('PUT', '/admin', coach.draft); coach.settings = j.settings; coach.draft = JSON.parse(JSON.stringify(j.settings)); coach.me = await api('GET', '/staff/me'); toast('Settings saved'); }); };
   H['coach-test'] = () => run(async () => { const j = await api('POST', '/admin/test'); toast(`Test email accepted for ${plural(j.recipients, 'address', 'addresses')}. Check the inbox.`); await loadSettings(); });
   H['adm-tab'] = (el) => { tab = el.dataset.t; render(env); };
   H['adm-filter'] = (el) => { filter = el.dataset.f; render(env); };

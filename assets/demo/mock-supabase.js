@@ -109,6 +109,8 @@
     reset: function () { var a = demoAdmin(); localStorage.removeItem(KEY); endPreview(); if (a) setSession(a); else localStorage.removeItem(SKEY); location.reload(); },
     users: function () { load(); return DB.users; },
     signInAs: function (email) { load(); var u = DB.users.find(function (x) { return x.email === email; }); var a = demoAdmin(); if (!u || !a) return; if (u.id === a.id) endPreview(); else localStorage.setItem(PKEY, a.id); setSession(u); location.reload(); },
+    // stands in for the link in the confirmation email
+    confirmEmail: function (email) { load(); var u = DB.users.find(function (x) { return x.email === email; }); if (!u) return Promise.resolve(); delete u.unconfirmed; save(); endPreview(); setSession(u); fire('SIGNED_IN'); return Promise.resolve(); },
     signOut: function () { endPreview(); localStorage.removeItem(SKEY); location.reload(); },
     me: function () { return sessionUser(); }
   };
@@ -146,15 +148,16 @@
         var u = DB.users.find(function (x) { return x.email === e || (x.phone && x.phone === e.replace(/\D/g, '').slice(-10)); });
         if (!u) return bad('Demo: no account with that email. Check the spelling, or sign up.');
         if (u.disabled) return bad('User is banned');
+        if (u.unconfirmed) return bad('Email not confirmed');
         endPreview(); setSession(u); setTimeout(function () { fire('SIGNED_IN'); }, 0); return ok(sessionObj());
       },
       signUp: function (o) {
         var e = String(o.email || '').trim().toLowerCase();
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return bad('Enter a valid email address');
-        if (DB.users.some(function (x) { return x.email === e; })) return bad('User already registered');
+        if (DB.users.some(function (x) { return x.email === e; })) return ok({ user: { email: e, identities: [] }, session: null });   // like Supabase with email confirmation on
         var md = (o.options && o.options.data) || {};
-        var u = addUser({ email: e, name: md.name || md.display_name || e.split('@')[0], phone: md.phone || '', home_gym: md.home_gym || 'Castle Rock', type: 'Climber' });
-        endPreview(); setSession(u); save(); setTimeout(function () { fire('SIGNED_IN'); }, 0); var so = sessionObj(); return ok({ session: so, user: so.user });
+        var u = addUser({ email: e, name: md.name || md.display_name || e.split('@')[0], phone: md.phone || '', home_gym: md.home_gym || 'Castle Rock', type: 'Climber', unconfirmed: true });
+        save(); return ok({ session: null, user: { id: u.id, email: e, identities: [{}] } });
       },
       signOut: function () { endPreview(); localStorage.removeItem(SKEY); setTimeout(function () { fire('SIGNED_OUT'); }, 0); return ok(null); },
       updateUser: function (o) {
@@ -164,6 +167,7 @@
         if (o && o.data) Object.assign(u, o.data);
         save(); return ok({ user: sessionObj().user });
       },
+      resend: function () { return ok({}); },
       resetPasswordForEmail: function () { return ok({}); },
       signInWithOtp: function () { return ok({}); },
       verifyOtp: function (o) { return this.signInWithPassword({ email: o.email || o.phone }); },

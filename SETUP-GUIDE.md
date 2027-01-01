@@ -62,6 +62,9 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | Jüggerknots | Off until staff turn a family on after they pay. Then it appears on their home screen, until the end date: **Castle Rock May 16, 2027; Denver May 17, 2027**. After that they can view past scores but can't make changes. Other climbers only find it under Edit, with results to look at |
 | League, Mile High | Off until staff turn a person on after they pay in Redpoint. Now set to end **April 12, 2027** (League at both crags, the last day of session 5) and **December 31, 2027** (Mile High, a placeholder) |
 
+- **New accounts confirm their email** before they can sign in. The app shows **Check your email** with a **Send it again** button. Accounts an Admin or Manager makes under Accounts don't need it.
+- **Jüggerknots uses regular accounts.** Parents join in My Apps like everyone else, then staff turn on Jüggerknots after they pay. Phone numbers can't be passwords; anyone still using one picks a new password the next time they sign in.
+- **Ask a Coach** can be answered only by Admin, Manager, Setter and Staff accounts. The server checks the account on every request (`netlify/functions/lib/coach-core.mjs`). Admins and Managers also see its settings.
 - **Admins, Managers and Staff** can turn people on or off, set dates and paste emails from Redpoint. Only **Admins** set the apps' end dates and choose which apps are free, season or paid (Apps screen).
 - **End dates:** every paid app has one, under Access → the app → **End date** (Jüggerknots and League have one per crag). Everyone who's on follows it, so moving the date moves it for all of them.
 - **Override:** Access → **Edit** next to a person → **Their own date**. They show an **Own date** label, and changes to the app's date don't affect them until you switch them back to **Same as everyone**.
@@ -80,6 +83,8 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - The rule is in `assets/ug-access.js`.
 
 **Before this goes live:** run a backup, then `live-setup/26-app-access.sql` in Supabase. It adds the tables, gives families who have climbers in Jüggerknots access until each crag's end date, and makes the database itself refuse Jüggerknots changes after access ends. It has **not been run or tested on the live project yet**, so try it on a copy first. League, Mile High and ClimbCoach still keep their data in each browser; they need their own tables before access can protect them on the live site.
+
+**Jüggerknots passwords:** run `live-setup/30-one-account.sql` after 27. **Ask a Coach:** copy this folder's `netlify/functions/` (coach.mjs and lib) over the old ones, and delete `COACH_ADMIN_KEY` in Netlify. Test with `node netlify/tests/coach-staff.test.mjs`. The function needs the `@netlify/blobs` package, as before.
 
 ---
 
@@ -129,7 +134,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 | `SUPABASE_SERVICE_ROLE_KEY` | the **secret** key (tick "Contains secret values") | ÜG Route Setting notifications |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | made in ÜG Route Setting → Admin → Notifications (section 6) | ÜG Route Setting notifications |
 | `GITHUB_BACKUP_TOKEN`, `GITHUB_REPO` | fine-grained token with **Actions: Read and write** on `ugapps` only; repo as `username/ugapps` | Back Up Now button |
-| `RESEND_API_KEY`, `COACH_FROM_EMAIL`, `COACH_ADMIN_KEY` | Resend email key, sender address, a long random admin key | ClimbCoach's Ask a Coach |
+| `RESEND_API_KEY`, `COACH_FROM_EMAIL` | Resend email key and sender address, only if you want emails about new questions | ClimbCoach's Ask a Coach |
 
 **GitHub** → `ugapps` → **Settings → Secrets and variables → Actions**:
 
@@ -145,10 +150,10 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 **Supabase** (UG-Apps project):
 
 - **Exposed schemas** (Integrations → Data API → Settings): `public`, `camp`, `camp_den`, `juggerknot_cr`, `juggerknot_den`, `setting`. Never add `migrate`.
-- **Sign-in** (Authentication → Sign In / Providers): follow the private launch security checklist. Ask Matt or Adam for it.
+- **Sign-in** (Authentication → Sign In / Providers): Email on, **Confirm email on**, new sign-ups on, password minimum 8 or more, Phone off. Set up Email below first, or new people won't get their link.
 - **URL Configuration:** Site URL `https://ubergrippen.netlify.app`, Redirect URLs `https://ubergrippen.netlify.app/**`.
 - **Extensions:** `pg_cron` and `pg_net` on.
-- **Email (optional):** Authentication → Emails → SMTP, using Brevo (`smtp-relay.brevo.com`, port 587, sender `no-reply@ugclimbing.com`). Without it, give people a temporary password instead (Accounts → a person).
+- **Email (needed for sign-up):** Authentication → Emails → SMTP, using Brevo (`smtp-relay.brevo.com`, port 587, sender `no-reply@ugclimbing.com`). Confirmation and password reset links go out through it. Send yourself both before launch.
 
 ---
 

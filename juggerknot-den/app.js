@@ -1,5 +1,5 @@
 import { createClient } from '../assets/demo/supabase-esm.js';
-import { SUPABASE_URL, SUPABASE_ANON_KEY, DEFAULT_COUNTRY_CODE, LOGIN_METHODS, OTP_LENGTH, GOOGLE_LOGIN, LOGIN_MODE, GYM_TIMEZONE, ALLOW_SIGNUP, SCHOOL_TOP_N } from './config.js';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, DEFAULT_COUNTRY_CODE, GYM_TIMEZONE, SCHOOL_TOP_N } from './config.js';
 
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   // PKCE keeps the Google sign-in return as ?code=… so it doesn't clash with the #/ page routes.
@@ -313,13 +313,13 @@ async function pageHome() {
         <h1 class="herologo"><img src="img/Juggerknot%20Logo.png" alt="Jüggerknots"></h1>
         <p>Übergrippen's youth climbing competition series. Sign up for the season, then log your scores at each comp right from your phone.</p>
         <div class="row" style="margin-top:14px; position:relative; z-index:1">
-          <a class="btn accent" href="#/login">${PASSWORD_LOGIN ? (ALLOW_SIGNUP ? 'Log in or create account' : 'Log in') : 'Sign up or log in'}</a>
+          <a class="btn accent" href="#/login">Sign in or create account</a>
           <a class="btn ghost" style="color:#fff; box-shadow: inset 0 0 0 1.5px #555" href="#/leaderboards">See results</a>
         </div>
       </section>
       <div class="card">
         <h3>How it works</h3>
-        <p class="muted small">1. ${PASSWORD_LOGIN ? (ALLOW_SIGNUP ? 'Log in with your email and phone number, or create an account if you don\'t have one yet.' : 'Log in with your email and phone number. The gym sets up your account.') : `${GOOGLE_LOGIN ? 'Tap <strong>Continue with Google</strong>, or enter' : 'Enter'} your ${METHODS[0] === 'email' ? 'email' : 'phone number'} and type the ${CODE_LEN}-digit code we ${METHODS[0] === 'email' ? 'email' : 'text'} you. No password.`}<br>
+        <p class="muted small">1. Sign in with your Übergrippen account, or create a free one. Once you've paid for your child, our staff turn on Jüggerknots for you.<br>
         2. Create your climber's season profile: name, grade and school.<br>
         3. At each comp, enter scores. You can come back and edit them until staff lock the results.</p>
         ${open.length ? `<p class="small">Signup is open for <strong>${open.map((s) => esc(s.name)).join(', ')}</strong>.</p>` : ''}
@@ -361,259 +361,14 @@ async function pageHome() {
 }
 
 // ---------------------------------------------------------------------------
-// Login with a one-time code sent by email (or text, if enabled in config.js)
+// Signing in: one Übergrippen account for every app, made and managed in My Apps.
 // ---------------------------------------------------------------------------
-const METHODS = (Array.isArray(LOGIN_METHODS) && LOGIN_METHODS.length ? LOGIN_METHODS : ['email']).filter((m) => m === 'email' || m === 'phone');
-const CODE_LEN = Number(OTP_LENGTH) || 6;
 const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
-// 'email_phone': staff create accounts ahead of time; families log in with email + phone number (the phone is the password).
-const PASSWORD_LOGIN = LOGIN_MODE === 'email_phone';
-// Phone → password: digits only, 10 digits (a leading US 1 is dropped), so "(303) 555-0123" and "303.555.0123" both work.
-function phonePassword(raw) {
-  let d = String(raw || '').replace(/\D/g, '');
-  if (d.length === 11 && d.startsWith(DEFAULT_COUNTRY_CODE)) d = d.slice(1);
-  return d.length === 10 ? d : null;
-}
-
-function pageSignup() {
-  view(`
-    <div class="card" style="max-width:440px;margin:20px auto">
-      <div class="seg" style="margin-bottom:14px">
-        <label><input type="radio" name="mode" value="login"><span>Log in</span></label>
-        <label><input type="radio" name="mode" value="signup" checked><span>Create account</span></label>
-      </div>
-      <h2>Create account</h2>
-      <p class="muted">New to Jüggerknots? Make an account with your email. Your phone number is your password. If the gym already set up an account for you, use <strong>Log in</strong> instead.</p>
-      <form id="f" class="stack" novalidate>
-        <label class="field"><span>Email</span>
-          <input id="em" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="parent@example.com" required></label>
-        <label class="field"><span>Phone number</span>
-          <input id="ph" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="new-password" placeholder="3035550123" required>
-          <small>10 digits, no spaces or dashes. You'll use this to log in.</small></label>
-        <label class="field"><span>Phone number again</span>
-          <input id="ph2" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="10" autocomplete="new-password" placeholder="3035550123" required></label>
-        <div id="e" class="err" hidden></div>
-        <button class="btn accent block" id="go">Create account</button>
-      </form>
-      <p class="small muted" style="margin-top:14px">Your email and phone are for signing in and account help. They’re never shown on score lists or leaderboards, and other families can’t see them unless you choose to show them in your My Apps profile.</p>
-    </div>`);
-  qsa('[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.value === 'login') pagePasswordLogin(); }));
-  qs('#em').focus();
-  ['#ph', '#ph2'].forEach((id) => { const el = qs(id); el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 10); }); });
-  qs('#f').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const e = qs('#e');
-    qsa('.invalid').forEach((x) => x.classList.remove('invalid'));
-    const email = qs('#em').value.trim().toLowerCase();
-    const pw = phonePassword(qs('#ph').value);
-    const fail = (msg, el) => { e.hidden = false; e.textContent = msg; if (el) qs(el).classList.add('invalid'); };
-    if (!isEmail(email)) return fail('Enter a valid email address.', '#em');
-    if (!pw) return fail('Enter your phone number as 10 digits, like 3035550123.', '#ph');
-    if (qs('#ph2').value !== pw) return fail('The two phone numbers don\'t match.', '#ph2');
-    const btn = qs('#go'); btn.disabled = true; btn.textContent = 'Creating account…';
-    const { data, error } = await sb.auth.signUp({ email, password: pw });
-    // Supabase may hide "already registered" by returning a user with no identities.
-    const exists = (error && /already registered|already exists/i.test(error.message)) || (data?.user && data.user.identities?.length === 0);
-    if (exists) { btn.disabled = false; btn.textContent = 'Create account'; return fail('There\'s already an account with this email. Use Log in with the phone number on that account, or ask the front desk.'); }
-    if (error) {
-      btn.disabled = false; btn.textContent = 'Create account';
-      return fail(/signups? not allowed|disabled/i.test(error.message) ? 'New accounts are turned off right now. Please ask the front desk.' : errMsg(error));
-    }
-    if (!data.session) {
-      // Email confirmation is on in Supabase: the account exists but needs confirming first.
-      view(`<div class="card" style="max-width:440px;margin:20px auto"><h2>Check your email</h2>
-        <p class="muted">We sent a confirmation email to <strong>${esc(email)}</strong>. Tap the link in it, then come back and log in with your email and phone number.</p>
-        <a class="btn accent block" href="#/login">Go to log in</a></div>`);
-      return;
-    }
-    await refreshAuth(data.session);
-    flash('Account created. Now add your climber.');
-    go('#/');
-  });
-}
-
-function pagePasswordLogin() {
-  view(`
-    <div class="card" style="max-width:440px;margin:20px auto">
-      ${ALLOW_SIGNUP ? `<div class="seg" style="margin-bottom:14px">
-        <label><input type="radio" name="mode" value="login" checked><span>Log in</span></label>
-        <label><input type="radio" name="mode" value="signup"><span>Create account</span></label>
-      </div>` : ''}
-      <h2>Log in</h2>
-      <p class="muted">Use the email address and phone number you gave the gym. Your email and phone are for signing in and account help. They’re never shown on score lists or leaderboards, and other families can’t see them unless you choose to show them in your My Apps profile.</p>
-      <form id="f" class="stack" novalidate>
-        <label class="field"><span>Email</span>
-          <input id="em" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="parent@example.com" required></label>
-        <label class="field"><span>Phone number or password</span>
-          <input id="ph" type="password" autocomplete="current-password" placeholder="3035550123" required>
-          <small>Your phone number as 10 digits, or the password you use for the other Übergrippen apps.</small></label>
-        <div id="e" class="err" hidden></div>
-        <button class="btn accent block" id="go">Log in</button>
-      </form>
-      <p class="small muted" style="margin-top:14px">Can't log in? Ask the front desk to check the email and phone number on your account.</p>
-    </div>`);
-  qsa('[name=mode]').forEach((r) => r.addEventListener('change', () => { if (r.value === 'signup') pageSignup(); }));
-  qs('#em').focus();
-  qs('#f').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const e = qs('#e');
-    qsa('.invalid').forEach((x) => x.classList.remove('invalid'));
-    const email = qs('#em').value.trim().toLowerCase();
-    const rawPw = qs('#ph').value;
-    const pw = /^[\d\s().+-]+$/.test(rawPw.trim()) ? phonePassword(rawPw) : (rawPw.length >= 6 ? rawPw : null);
-    if (!isEmail(email)) { e.hidden = false; e.textContent = 'Enter a valid email address.'; qs('#em').classList.add('invalid'); return; }
-    if (!pw) { e.hidden = false; e.textContent = 'Enter your phone number as 10 digits (like 3035550123) or your password.'; qs('#ph').classList.add('invalid'); return; }
-    const btn = qs('#go'); btn.disabled = true; btn.textContent = 'Logging in…';
-    const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
-    if (error) {
-      btn.disabled = false; btn.textContent = 'Log in';
-      e.hidden = false;
-      e.textContent = /invalid login|invalid credentials/i.test(error.message)
-        ? 'That email and phone number or password don\'t match an account. Check both, or ask the front desk.'
-        : /banned/i.test(error.message) ? 'This account has been turned off. Please ask the front desk.'
-        : /rate limit|too many/i.test(error.message) ? 'Too many tries. Please wait a few minutes and try again.' : errMsg(error);
-      return;
-    }
-    await refreshAuth(data.session);
-    const next = sessionStorage.getItem('jk_next'); sessionStorage.removeItem('jk_next');
-    flash('You\'re logged in.');
-    go(next && next !== '#/login' ? next : '#/');
-  });
-}
-
-async function pageLogin() {
-  if (state.session) { go(sessionStorage.getItem('jk_next') || '#/'); return; }
-  if (PASSWORD_LOGIN) { pagePasswordLogin(); return; }
-  let method = sessionStorage.getItem('jk_method');
-  if (!METHODS.includes(method)) method = METHODS[0];
-  let target = null;          // email address or E.164 phone
-  let cooldown = 0;
-
-  const send = (t) => (method === 'email'
-    ? sb.auth.signInWithOtp({ email: t, options: { shouldCreateUser: true } })
-    : sb.auth.signInWithOtp({ phone: t }));
-
-  const stepStart = () => {
-    const email = method === 'email';
-    view(`
-      <div class="card" style="max-width:440px;margin:20px auto">
-        <h2>Sign up or log in</h2>
-        ${GOOGLE_LOGIN ? `
-          <button class="btn block googlebtn" id="google" type="button">
-            <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
-            Continue with Google</button>
-          <div class="ordivider"><span>or use your ${email ? 'email' : 'phone'}</span></div>` : ''}
-        ${METHODS.length > 1 ? `<div class="seg" style="margin-bottom:14px">
-          <label><input type="radio" name="m" value="email" ${email ? 'checked' : ''}><span>Email</span></label>
-          <label><input type="radio" name="m" value="phone" ${!email ? 'checked' : ''}><span>Text message</span></label>
-        </div>` : ''}
-        <p class="muted">${email
-          ? `Enter the email address for this climber's account. We'll email you a ${CODE_LEN}-digit code. No password needed.`
-          : `Enter the mobile number for this climber's account. We'll text you a ${CODE_LEN}-digit code.`}
-          Your ${email ? 'email' : 'number'} is never shown on score lists or leaderboards.</p>
-        <form id="f" class="stack" novalidate>
-          ${email
-            ? `<label class="field"><span>Email</span>
-                 <input id="who" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="parent@example.com" required></label>`
-            : `<label class="field"><span>Mobile phone</span>
-                 <input id="who" type="tel" inputmode="tel" autocomplete="tel" placeholder="(303) 555-0123" required></label>`}
-          <div id="e" class="err" hidden></div>
-          <button class="btn accent block" id="send">${email ? 'Email me a code' : 'Text me a code'}</button>
-        </form>
-        ${email ? '' : '<p class="small muted" style="margin-top:12px">Message and data rates may apply.</p>'}
-      </div>`);
-    qsa('[name=m]').forEach((r) => r.addEventListener('change', () => { method = r.value; sessionStorage.setItem('jk_method', method); stepStart(); }));
-    qs('#google')?.addEventListener('click', async () => {
-      const btn = qs('#google'); btn.disabled = true;
-      sessionStorage.setItem('jk_oauth', '1');
-      const { error } = await sb.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } },
-      });
-      if (error) { btn.disabled = false; sessionStorage.removeItem('jk_oauth'); toast(errMsg(error), 'bad'); }
-    });
-    qs('#who').focus();
-    qs('#f').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const e = qs('#e');
-      const raw = qs('#who').value.trim();
-      const t = email ? (isEmail(raw) ? raw.toLowerCase() : null) : normalizePhone(raw);
-      if (!t) { e.hidden = false; e.textContent = email ? 'Enter a valid email address.' : 'Enter a 10-digit mobile number.'; qs('#who').classList.add('invalid'); return; }
-      const btn = qs('#send'); const label = btn.textContent;
-      btn.disabled = true; btn.textContent = 'Sending…';
-      const { error } = await send(t);
-      if (error) { e.hidden = false; e.textContent = /rate limit/i.test(error.message) ? 'Too many codes requested. Please wait a minute and try again.' : errMsg(error); btn.disabled = false; btn.textContent = label; return; }
-      target = t; cooldown = Date.now() + 30000; stepCode();
-    });
-  };
-
-  const stepCheckEmail = () => {
-    view(`
-      <div class="card" style="max-width:440px;margin:20px auto;text-align:center">
-        <div class="mailicon" aria-hidden="true">✉</div>
-        <h2>Check your email</h2>
-        <p class="muted">We sent a login link to <strong>${esc(target)}</strong>. Open the email and tap <strong>Log in</strong>. You can do it on this phone or any other device.</p>
-        <p class="small muted">It can take a minute. Check your spam or promotions folder if you don't see it. The link works once and expires after a while.</p>
-        ${window.__JK_DEMO ? '<button class="btn accent block" id="demolink" style="margin-top:8px">Demo: tap the link in the email</button>' : ''}
-        <div class="row between" style="margin-top:14px">
-          <button class="linkbtn" id="back">Use a different email</button>
-          <button class="linkbtn" id="resend">Send it again</button>
-        </div>
-      </div>`);
-    qs('#back').onclick = stepStart;
-    qs('#demolink')?.addEventListener('click', () => window.__demoOpenEmailLink?.());
-    qs('#resend').onclick = async () => {
-      if (Date.now() < cooldown) { toast(`Please wait ${Math.ceil((cooldown - Date.now()) / 1000)} seconds before sending again.`, 'bad'); return; }
-      cooldown = Date.now() + 30000;
-      const { error } = await send(target);
-      toast(error ? errMsg(error) : 'New link sent.', error ? 'bad' : 'ok');
-    };
-  };
-
-  const stepCode = () => {
-    const email = method === 'email';
-    view(`
-      <div class="card" style="max-width:440px;margin:20px auto">
-        <h2>Enter your code</h2>
-        <p class="muted">We ${email ? 'emailed' : 'texted'} a ${CODE_LEN}-digit code to <strong>${esc(email ? target : prettyPhone(target))}</strong>.
-          ${email ? 'It can take a minute. Check your spam or promotions folder if you don\'t see it.' : ''}</p>
-        <form id="f" class="stack" novalidate>
-          <input id="code" class="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="${CODE_LEN}" placeholder="${'•'.repeat(CODE_LEN)}">
-          <div id="e" class="err" hidden></div>
-          <button class="btn accent block" id="go">Log in</button>
-        </form>
-        <div class="row between" style="margin-top:12px">
-          <button class="linkbtn" id="back">Use a different ${email ? 'email' : 'number'}</button>
-          <button class="linkbtn" id="resend">Resend code</button>
-        </div>
-      </div>`);
-    const code = qs('#code');
-    code.focus();
-    code.addEventListener('input', () => { code.value = code.value.replace(/\D/g, '').slice(0, CODE_LEN); if (code.value.length === CODE_LEN) qs('#f').requestSubmit(); });
-    qs('#back').onclick = stepStart;
-    qs('#resend').onclick = async () => {
-      if (Date.now() < cooldown) { toast(`Please wait ${Math.ceil((cooldown - Date.now()) / 1000)} seconds before resending.`, 'bad'); return; }
-      cooldown = Date.now() + 30000;
-      const { error } = await send(target);
-      toast(error ? errMsg(error) : 'New code sent.', error ? 'bad' : 'ok');
-    };
-    qs('#f').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const e = qs('#e');
-      if (code.value.length !== CODE_LEN) { e.hidden = false; e.textContent = `Enter all ${CODE_LEN} digits.`; return; }
-      qs('#go').disabled = true; qs('#go').textContent = 'Checking…';
-      const { data, error } = await sb.auth.verifyOtp(email
-        ? { email: target, token: code.value, type: 'email' }
-        : { phone: target, token: code.value, type: 'sms' });
-      if (error) { e.hidden = false; e.textContent = 'That code didn\'t work or has expired. Check it or resend a new one.'; qs('#go').disabled = false; qs('#go').textContent = 'Log in'; return; }
-      await refreshAuth(data.session);
-      const next = sessionStorage.getItem('jk_next'); sessionStorage.removeItem('jk_next');
-      flash('You\'re logged in.');
-      go(next && next !== '#/login' ? next : '#/');
-    });
-  };
-
-  stepStart();
+function pageLogin() {
+  const next = sessionStorage.getItem('jk_next') || ''; sessionStorage.removeItem('jk_next');
+  const back = /^#\/[\w\/-]*$/.test(next) && next !== '#/login' ? next : '#/';
+  if (state.session) { go(back); return; }
+  location.replace('../?next=' + encodeURIComponent('juggerknot-den/' + back));
 }
 
 // ---------------------------------------------------------------------------
@@ -1823,9 +1578,7 @@ async function pageAdminAccounts() {
       <form class="acctedit stack" data-form="${a.user_id}" hidden>
         <label class="field"><span>Login email</span>
           <input name="email" type="email" value="${esc(a.email || '')}" autocapitalize="off" spellcheck="false" autocomplete="off"></label>
-        <label class="field"><span>New phone number</span>
-          <input name="phone" type="tel" inputmode="numeric" placeholder="10 digits, or leave blank to keep it" autocomplete="off">
-          <small>The phone number is the password. It's never shown, only replaced.</small></label>
+        <p class="small muted" style="margin:0">Forgot their password? They can tap <strong>Forgot password?</strong> on the My Apps sign-in page, or a crag admin can give them a temporary one there.</p>
         <div class="row"><button class="btn sm accent">Save</button><button type="button" class="btn sm ghost" data-cancel>Cancel</button></div>
       </form>
     </li>`;
@@ -1852,20 +1605,11 @@ async function pageAdminAccounts() {
       <p class="small muted">Families add their climbers and enter scores. Change the role to make someone an admin.</p>
       ${list(families, 'No family accounts yet.')}
     </div>
-    <form id="addacct" class="card stack">
-      <h3>Add an account</h3>
-      <label class="field"><span>Email</span>
-        <input name="email" type="email" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="parent@example.com"></label>
-      <label class="field"><span>Phone number (their password)</span>
-        <input name="phone" type="tel" inputmode="numeric" autocomplete="off" placeholder="3035550123"></label>
-      <div class="field"><span style="display:block;font-weight:600;font-size:.9rem;margin-bottom:6px">Role</span>
-        <div class="seg">
-          <label><input type="radio" name="role" value="family" checked><span>Family</span></label>
-          <label><input type="radio" name="role" value="admin"><span>Admin</span></label>
-        </div></div>
-      <button class="btn accent">Add account</button>
-      <p class="small muted" style="margin:0">They can log in right away with this email and phone number. Families can also create their own account from the login page.</p>
-    </form>
+    <div class="card stack">
+      <h3>Add a family</h3>
+      <p class="small muted" style="margin:0">Jüggerknots uses regular Übergrippen accounts. Parents create their own free account in My Apps. After they pay, turn on Jüggerknots for their email. It works even if they haven't joined yet.</p>
+      <a class="btn accent" href="../?view=access&app=juggerknot">Turn on access in My Apps</a>
+    </div>
     ${off.length ? `<div class="card">
       <h3>Turned-off accounts <span class="badge">${off.length}</span></h3>
       <p class="small muted">These can't log in. Their climbers and results are kept.</p>
@@ -1917,12 +1661,9 @@ async function pageAdminAccounts() {
     qs('[data-cancel]', f).addEventListener('click', () => { f.reset(); f.hidden = true; });
     f.addEventListener('submit', async (ev) => {
       ev.preventDefault();
-      const email = f.email.value.trim(), rawPhone = f.phone.value.trim();
+      const email = f.email.value.trim();
       if (!isEmail(email)) return toast('Enter a valid email address.', 'bad');
-      const phone = rawPhone ? phonePassword(rawPhone) : null;
-      if (rawPhone && !phone) return toast('Enter the phone number as 10 digits, like 3035550123.', 'bad');
-      run(() => q(sb.rpc('admin_update_account', { p_user: f.dataset.form, p_email: email, p_phone: phone })),
-        phone ? 'Saved. They log in with the new phone number now.' : 'Saved.');
+      run(() => q(sb.rpc('admin_update_account', { p_user: f.dataset.form, p_email: email, p_phone: null })), 'Saved.');
     });
   });
 
@@ -1940,20 +1681,6 @@ async function pageAdminAccounts() {
     if (typed.trim().toUpperCase() !== 'DELETE') return toast('Not deleted. Type DELETE to confirm.', 'bad');
     run(() => q(sb.rpc('admin_delete_account', { p_user: b.dataset.del })), 'Account deleted.');
   }));
-
-  // Add an account
-  qs('#addacct').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const f = ev.target, email = f.email.value.trim(), phone = phonePassword(f.phone.value);
-    if (!isEmail(email)) return toast('Enter a valid email address.', 'bad');
-    if (!phone) return toast('Enter the phone number as 10 digits, like 3035550123.', 'bad');
-    const admin = qs('[name=role]:checked', f).value === 'admin';
-    const btn = qs('button.accent', f); btn.disabled = true;
-    try {
-      await q(sb.rpc('admin_create_account', { p_email: email, p_phone: phone, p_admin: admin }));
-      await redraw(`Account added. They log in with ${email.toLowerCase()} and that phone number.`);
-    } catch (e) { btn.disabled = false; toast(errMsg(e), 'bad'); }
-  });
 }
 
 async function adminAdmins(season, head) {
@@ -1970,7 +1697,7 @@ async function adminAdmins(season, head) {
     </div>
     <form id="f" class="card stack">
       <h3>Add an admin</h3>
-      <p class="small muted">They need an account first (made by you in Supabase, or one they created). Admins can manage every season.</p>
+      <p class="small muted">They need an account first (a free one they created in My Apps). Admins can manage every season.</p>
       <label class="field"><span>Their login email</span><input name="contact" type="text" autocapitalize="off" spellcheck="false" placeholder="coach@ubergrippen.com"></label>
       <button class="btn accent">Grant admin access</button>
     </form>`);
@@ -2200,36 +1927,7 @@ sb.auth.onAuthStateChange((event, session) => {
     view(`<div class="card"><h2>Setup needed</h2><p>Add your Supabase URL and anon key to <code>config.js</code>. See README.md.</p></div>`);
     return;
   }
-  const params = new URLSearchParams(location.search);
-  // Email login link: ?token_hash=…&type=email (works on any device or browser)
-  if (params.get('token_hash')) {
-    const { error } = await sb.auth.verifyOtp({ token_hash: params.get('token_hash'), type: params.get('type') || 'email' });
-    history.replaceState(null, '', location.pathname + (location.hash || '#/'));
-    if (error) {
-      setTimeout(() => toast('That login link has expired or was already used. Please request a new one.', 'bad'), 300);
-      if (!location.hash || location.hash === '#/') location.hash = '#/login';
-    } else {
-      sessionStorage.removeItem('jk_pending_email');
-      const next = sessionStorage.getItem('jk_next'); sessionStorage.removeItem('jk_next');
-      flash('Email confirmed. You\'re logged in.');
-      if (next && next !== '#/login') location.hash = next;
-      else if (location.hash === '#/login') location.hash = '#/';
-    }
-  }
-  const { data } = await sb.auth.getSession();   // also finishes a Google sign-in return (?code=…)
+  const { data } = await sb.auth.getSession();
   await refreshAuth(data.session);
-  if (params.get('error_description')) {
-    history.replaceState(null, '', location.pathname + location.hash);
-    setTimeout(() => toast(`Google sign-in didn't work: ${params.get('error_description')}`, 'bad'), 300);
-  }
-  if (sessionStorage.getItem('jk_oauth')) {
-    sessionStorage.removeItem('jk_oauth');
-    if (data.session) {
-      const next = sessionStorage.getItem('jk_next'); sessionStorage.removeItem('jk_next');
-      flash('You\'re logged in.');
-      if (next && next !== '#/login') { location.hash = next; return; }
-      if (!location.hash || location.hash === '#/login') { location.hash = '#/'; return; }
-    }
-  }
   render();
 })();

@@ -444,13 +444,15 @@ const appUrl=a=>(a.id==='camp'||a.id==='camp-den')?(S.roles[a.id]==='Parent'?a.u
 function setBadge(){try{const n=unread();if(navigator.setAppBadge)n?navigator.setAppBadge(n):navigator.clearAppBadge()}catch(e){}}
 
 // ---------- Sign-in ----------
+// An old or already used link from our emails comes back with an error in the address
+{const x=new URLSearchParams(location.hash.slice(1)+'&'+location.search.slice(1));if(x.get('error_code')||x.get('error_description')){S.linkErr='That link has expired or was already used. Sign in, and we can send you a new one.';history.replaceState(null,'',location.pathname)}}
 sb.auth.onAuthStateChange((ev,session)=>{
   if(ev==='PASSWORD_RECOVERY'){S.recovery=true;S.session=session;render();return}
-  const was=S.session?.user?.id;S.session=session;
+  const was=S.session?.user?.id;S.session=session;if(session)S.confirm=S.linkErr='';
   if(session&&session.user.id!==was)load();
   if(!session){S.loc=null;try{localStorage.removeItem('ug_crag')}catch(e){}if(channel){sb.removeChannel(channel);channel=null}S.me=null;render()}
 });
-(async()=>{const {data}=await sb.auth.getSession();S.session=data.session;if(S.session)load();else render()})();
+(async()=>{const {data}=await sb.auth.getSession();S.session=data.session;if(S.session)load();else{render();if(/[?&]join=1/.test(location.search))$('[data-act=signup]')?.click()}})();
 
 async function load(){
   const uid=S.session.user.id;
@@ -459,8 +461,8 @@ async function load(){
   if(!p){S.me=null;render();return}
   if(!LS('ugdemo_preview_v1')&&S.session.user.email)LS('ug_email',S.session.user.email); // filled in for them next time they sign in here
   S.me=p;LS('ug_been','1'); // this device has signed in before: the sign-in page says "Welcome back!"
-  // Remember (never the password itself) whether it's still the phone number, so we can protect it
-  if(S.pwTry!==undefined){const is=S.pwTry.length===10&&S.pwTry===digits(p.phone);S.pwTry=undefined;if(!!p.pw_is_phone!==is){p.pw_is_phone=is;const patch={pw_is_phone:is};if(is&&p.show_phone)patch.show_phone=p.show_phone=false;sb.from('profiles').update(patch).eq('id',uid).then(r=>r.error&&console.error(r.error))}}
+  // Older Jüggerknots accounts used a phone number as the password. Anyone who signs in that way chooses a new one now.
+  if(S.pwTry!==undefined){const old=S.pwTry;S.pwTry=undefined;if(old){const patch={must_change_password:true,pw_is_phone:true,show_phone:false};Object.assign(p,patch);const r=await sb.from('profiles').update(patch).eq('id',uid);if(r.error)console.error(r.error)}}
   const [apps,pins,notes,mine]=await Promise.all([
     sb.from('apps').select('*').order('sort'),
     sb.from('dashboard_pins').select('app_ids,updated_at').eq('user_id',uid).maybeSingle(),
@@ -504,9 +506,9 @@ const themeMetas=[...document.querySelectorAll('meta[name=theme-color]')].map(m=
 function render(){
   themeMetas.forEach(([m,c])=>{m.content=!S.me||S.recovery||S.me.must_change_password?'#00536a':c});
   if(S.recovery)return $('#app').innerHTML=pwScreen('Choose a new password','Type a new password for your Übergrippen account.');
-  if(!S.session)return $('#app').innerHTML=loginView();
+  if(!S.session)return $('#app').innerHTML=S.confirm?confirmView():loginView();
   if(!S.me)return $('#app').innerHTML=siPage(`<div class="lcard"><h1>Setting up your account…</h1><p class="sisub">If this doesn't go away, sign out and back in.</p><button class="btn t" data-act="out">Sign out</button></div>`);
-  if(S.me.must_change_password)return $('#app').innerHTML=pwScreen('Choose your own password',`Hi ${esc(S.me.name.split(' ')[0])}, you signed in with a temporary password. Pick a new one to keep using the apps.`);
+  if(S.me.must_change_password)return $('#app').innerHTML=pwScreen('Choose your own password',S.me.pw_is_phone?`Hi ${esc(S.me.name.split(' ')[0])}, phone numbers no longer work as passwords. Pick a new one to keep your account safe.`:`Hi ${esc(S.me.name.split(' ')[0])}, you signed in with a temporary password. Pick a new one to keep using the apps.`);
   try{isAdmin()?localStorage.setItem('ug_dash_ok','1'):localStorage.removeItem('ug_dash_ok')}catch(e){}
   if(S.onboard&&!S.manage)return $('#app').innerHTML=onboardView();
   if(!S.manage){$('#app').innerHTML=previewView();setBadge();return}
@@ -520,6 +522,12 @@ function render(){
 const pwBox=(l,n)=>`<label class="l" for="${n}">${l}</label><span class="sif pw">${NV.lock}<input class="in" id="${n}" name="${n}" type="password" autocomplete="new-password"><button type="button" class="pweye" aria-label="Show password" aria-pressed="false">${NV.eye}</button></span>`;
 const pwFields=()=>`<div class="fld">${pwBox('New password (8+ characters)','pw1')}</div><div class="fld">${pwBox('Type it again','pw2')}</div>`;
 const siPage=inner=>`<div class="login si"><div class="sitopo t1">${TOPO}</div><div class="sitopo t2">${TOPO}</div><div class="sihero"><img src="assets/ubergrippen-logo-white.png" alt="Übergrippen Indoor Climbing Crag"></div>${inner}</div>`;
+// Sign-up and sign-in land here until the person opens the link we emailed them
+const confirmView=()=>siPage(`<div class="lcard" id="cnf"><div><h1>Check your email</h1><p class="sisub">We sent a link to <b>${esc(S.confirm)}</b>. Open it to confirm your email, and you’re in.</p></div>
+  <p class="sm mut" style="margin:0">Don’t see it? Look in your spam or junk folder.</p><div class="err" id="cnerr" role="status"></div>
+  ${window.UGDEMO?.confirmEmail?'<button class="btn p" type="button" data-act="democonfirm">Demo: confirm my email</button><p class="sm mut" style="margin:0">The demo doesn’t send email. On the live app, people tap the link instead.</p>':''}
+  <button class="btn" type="button" data-act="resend">Send it again</button><button class="btn t" type="button" data-act="unconfirm">Back to sign in</button></div>`);
+const cleanUrl=()=>location.origin+location.pathname+(/[?&]next=/.test(location.search)?location.search:'');
 const pwScreen=(h,p)=>siPage(`<form class="lcard" id="cpf" data-forced="1" novalidate><div><h1>${h}</h1><p class="sisub">${p}</p></div>${pwFields()}<div class="err" id="cperr"></div><button class="btn p" type="submit">Save password</button><button class="btn t" type="button" data-act="out">Sign out</button></form>`);
 function loginView(){
   const last=LS('ug_email')||'';
@@ -528,7 +536,7 @@ function loginView(){
   <span class="sif">${NV.mail}<input class="in" id="lem" name="email" type="email" inputmode="email" autocapitalize="none" autocomplete="username" value="${esc(last)}" required></span></div>
   <div class="sipw"><label class="l" for="lpw">Password</label><button type="button" class="link" data-act="forgot">Forgot password?</button>
   <span class="sif pw">${NV.lock}<input class="in" id="lpw" name="password" type="password" autocomplete="current-password" required><button type="button" class="pweye" aria-label="Show password" aria-pressed="false">${NV.eye}</button></span></div>
-  <div class="err" id="lerr"></div><button class="btn p" type="submit">Sign in <span aria-hidden="true">→</span></button>
+  <div class="err" id="lerr" role="alert">${esc(S.linkErr||'')}</div><button class="btn p" type="submit">Sign in <span aria-hidden="true">→</span></button>
   <div class="sinew"><b>New to Übergrippen?</b><button type="button" class="btn" data-act="signup">Create a free account</button></div></form></div>`;
 }
 // ---------- Save the app to the phone ----------
@@ -772,7 +780,8 @@ const photoNudge=()=>S.me.photo_url||S.edit||Date.now()-(+LS('ug_photo_later')||
 const saveNudge=()=>standalone()||S.edit||LS('ug_installed')||LS('ug_save')==='done'?'':nudge(NV.phoneadd,`Add this app to your ${DEV}`,'Get to your climbing apps with one '+(isPhone?'tap':'click')+', right from your '+(isPhone?'home screen.':'desktop.'),'Show me how','savehow','savenox','Remove the install note');
 async function setShow(k,on){const key='show_'+k,was=S.me[key];S.me[key]=on;render();const {error}=await sb.from('profiles').update({[key]:on}).eq('id',S.me.id);if(error){S.me[key]=was;render();return fail(error,'Not saved')}toast(on?`Climbers can now see your ${k}`:`Your ${k} is hidden`)}
 const digits=x=>String(x||'').replace(/\D/g,'').slice(-10);
-// Jüggerknots families start with their phone number as their password, so showing the number would give the password away
+const phoneLike=p=>/^[\d\s().+-]+$/.test(p)&&[10,11].includes(String(p).replace(/\D/g,'').length);
+// Some older Jüggerknots accounts still have a phone number as the password, so showing the number would give it away
 function phoneAsk(){const known=S.me.pw_is_phone;
   modal(`<h2>${known?'Change your password first':'Show your phone number?'}</h2><p style="margin:0">${known?'Your password is still your phone number, so anyone who saw your number could sign in as you. Choose a new password, then you can show it.':'Other climbers will see it when they tap your name in CragChat.'}</p>${known?'':'<p class="note" style="margin:0"><span><b>Is your password still your phone number?</b> Change it first. Otherwise anyone who sees your number could sign in as you.</span></p>'}<div class="sechoice">${known?'':'<button class="btn p" data-showphone="1">My password is different, show my phone</button>'}<button class="btn ${known?'p':''}" data-gopw="1">Change my password</button><button class="btn" data-close>Cancel</button></div>`)}
 async function savePins(p){p=withTwins(p);S.pins=p;S.pinsAt=new Date().toISOString();render();const {error}=await sb.from('dashboard_pins').upsert({user_id:S.me.id,app_ids:p,updated_at:S.pinsAt});if(error)fail(error,'Not saved')}
@@ -861,6 +870,10 @@ document.addEventListener('click',async e=>{
     case'myprof':S.manage=true;S.view='prof';S.edit=false;render();scrollTo(0,0);break;
     case'soonedit':S.manage=true;S.view='apps';S.edit=false;render();scrollTo(0,0);break;
     case'manage':S.manage=true;S.view=isAdmin()||isMgr()?'acc':canAccess()?'access':'prof';if(S.view!=='prof')loadPeople();render();break;
+    case'unconfirm':S.confirm='';render();break;
+    case'democonfirm':await window.UGDEMO.confirmEmail(S.confirm);break;
+    case'resend':{t.disabled=true;const {error}=await sb.auth.resend({type:'signup',email:S.confirm,options:{emailRedirectTo:cleanUrl()}}),m=$('#cnerr');
+      if(m){m.classList.toggle('ok',!error);m.textContent=error?(/rate|seconds|many/i.test(error.message)?'Please wait a minute, then try again.':error.message):'Sent. It can take a minute to arrive.'}setTimeout(()=>{t.disabled=false},error?4000:60000);break}
     case'notme':LS('ug_email',null);LS('ug_been',null);render();$('#lem').focus();break;
     case'out':case'outall':await sb.auth.signOut({scope:d.act==='outall'?'global':'local'});LS('ug_ask_install',null);S.recovery=false;S.manage=false;break;
   }
@@ -881,14 +894,16 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cragm'))cragO
 document.addEventListener('focusin',e=>{if(!e.target.closest('.cragm'))cragOpen(false)});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),g=k=>String(fd.get(k)||'').trim(),err=(id,m)=>{const x=$('#'+id);if(x)x.textContent=m};
-  if(f.id==='lf'){askInstallNext();S.pwTry=digits(fd.get('password'))===String(fd.get('password')||'')?digits(fd.get('password')):'';const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)LS('ug_ask_install',null),err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}
-  if(f.id==='sf'){const pw=String(fd.get('password')||'');if(!g('name')||!g('email'))return err('serr','Name and email are required.');if(pw.length<8)return err('serr','Password needs 8 or more characters.');askInstallNext();
+  if(f.id==='lf'){askInstallNext();S.pwTry=phoneLike(String(fd.get('password')||''));const {error}=await sb.auth.signInWithPassword({email:g('email').toLowerCase(),password:String(fd.get('password')||'')});if(error)LS('ug_ask_install',null),/not confirmed/i.test(error.message)?(S.confirm=g('email').toLowerCase(),S.linkErr='',render()):err('lerr',/invalid/i.test(error.message)?'Wrong email or password.':/banned/i.test(error.message)?'This account has been turned off.':error.message);return}
+  if(f.id==='sf'){const pw=String(fd.get('password')||'');if(!g('name')||!g('email'))return err('serr','Name and email are required.');if(pw.length<8)return err('serr','Password needs 8 or more characters.');if(phoneLike(pw))return err('serr','Please don’t use a phone number as your password.');askInstallNext();
     try{localStorage.setItem('ug_onboard','1')}catch(e){}
-    const {data,error}=await sb.auth.signUp({email:g('email').toLowerCase(),password:pw,options:{data:{name:g('name'),display_name:g('name'),phone:g('phone'),home_gym:g('home_gym'),home_loc:g('home_gym')==='Denver'?'D':'C',type:'Climber'},emailRedirectTo:new URL('./',location.href).href}});
-    if(error){try{localStorage.removeItem('ug_onboard')}catch(e){}return err('serr',error.message)}close();if(!data.session)toast('Check your email to confirm your account');return}
+    const {data,error}=await sb.auth.signUp({email:g('email').toLowerCase(),password:pw,options:{data:{name:g('name'),display_name:g('name'),phone:g('phone'),home_gym:g('home_gym'),home_loc:g('home_gym')==='Denver'?'D':'C',type:'Climber'},emailRedirectTo:cleanUrl()}});
+    // With email confirmation on, Supabase answers "already registered" with a user that has no identities
+    const taken=(error&&/already/i.test(error.message))||(!error&&data.user&&!data.session&&data.user.identities?.length===0);
+    if(error||taken){try{localStorage.removeItem('ug_onboard')}catch(e){}return err('serr',taken?'That email may already have an account. Cancel and sign in, or use Forgot password.':error.message)}close();if(!data.session){S.confirm=g('email').toLowerCase();S.linkErr='';render();scrollTo(0,0)}return}
   if(f.id==='obf'){const ids=fd.getAll('app').map(String);if(!ids.length)return err('oberr','Pick at least one app to start. You can change it any time.');try{localStorage.removeItem('ug_onboard')}catch(e){}S.onboard=false;S.view='dash';S.edit=false;await savePins(ids);toast("You're all set!");maybeAskInstall();return}
   if(f.id==='ff'){const {error}=await sb.auth.resetPasswordForEmail(g('email'),{redirectTo:new URL('./',location.href).href});if(error)return err('ferr',error.message);close();toast('If that email has an account, a reset link is on its way');return}
-  if(f.id==='cpf'){const a=String(fd.get('pw1')||''),b=String(fd.get('pw2')||'');if(a.length<8)return err('cperr','Password needs 8 or more characters.');if(a!==b)return err('cperr',"The two passwords don't match.");if(S.me&&a===digits(S.me.phone)&&a.length===10)return err('cperr','Please don’t use your phone number as your password.');
+  if(f.id==='cpf'){const a=String(fd.get('pw1')||''),b=String(fd.get('pw2')||'');if(a.length<8)return err('cperr','Password needs 8 or more characters.');if(a!==b)return err('cperr',"The two passwords don't match.");if(phoneLike(a))return err('cperr','Please don’t use a phone number as your password.');
     const {error}=await sb.auth.updateUser({password:a});if(error)return err('cperr',error.message);
     if(S.me?.must_change_password){await sb.from('profiles').update({must_change_password:false}).eq('id',S.me.id);S.me.must_change_password=false}
     if(S.me?.pw_is_phone){await sb.from('profiles').update({pw_is_phone:false}).eq('id',S.me.id);S.me.pw_is_phone=false}

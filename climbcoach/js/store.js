@@ -127,7 +127,7 @@
       if (!db.climbers[u.id]) db.climbers[u.id] = blankClimber();
       const r = db.staff.find(x => x.userId === u.id && x.gymId === 'ubergrippen');
       if (a.type === 'Admin' && !r) db.staff.push({ userId: u.id, gymId: 'ubergrippen', role: 'admin' });
-      if (a.type !== 'Admin' && r && r.role === 'admin') db.staff = db.staff.filter(x => x !== r);
+      if (r && a.type !== 'Admin' && (r.role === 'admin' || !['Manager', 'Setter', 'Staff'].includes(a.type))) db.staff = db.staff.filter(x => x !== r);   // no longer staff
       db.session = u.id; save(); return u;
     },
     requestPasswordReset(email) { return { demo: true, message: `In the live app, a reset link is emailed to ${email}.` }; }

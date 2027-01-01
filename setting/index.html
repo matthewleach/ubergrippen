@@ -431,7 +431,7 @@ async function cloudAuth(){const email=$('#auEmail').value.trim().toLowerCase(),
   if(ui.signup){const name=$('#auName').value.trim();if(!name)return err('Enter your name');if(!/^\S+@\S+\.\S+$/.test(email))return err('Enter a valid email');if(pw.length<6)return err('Use at least 6 characters');
     btn.disabled=true;const home=(document.querySelector('input[name=auHome]:checked')||{}).value||'C';const{data,error}=await sb.auth.signUp({email,password:pw,options:{data:{display_name:name,home_loc:home},emailRedirectTo:redirect}});btn.disabled=false;
     if(error)return err(error.message);if(!data.session){ui.signup=false;ui.authMsg='Almost done: open the confirmation link we just emailed to '+email+', then sign in here.';render();return}}
-  else{btn.disabled=true;const{error}=await sb.auth.signInWithPassword({email,password:pw});btn.disabled=false;if(error)return err(/invalid login/i.test(error.message)?'Email or password is wrong':error.message)}
+  else{btn.disabled=true;const{error}=await sb.auth.signInWithPassword({email,password:pw});btn.disabled=false;if(error)return err(/invalid login/i.test(error.message)?'Email or password is wrong':/not confirmed/i.test(error.message)?'Confirm your email first. Open the link we sent you, or sign in on My Apps to get a new one.':error.message)}
   try{if(!(await cloudLoad(true))){render();return}}catch(e){err("Couldn't load the gym data: "+e.message);return}
   ui.authMsg='';login(S.session)}
 

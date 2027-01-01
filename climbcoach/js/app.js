@@ -200,7 +200,7 @@
       </div>
       ${demoOK() ? `<div class="card flat"><h3>Try a demo account</h3><p class="small muted">Password for all demo accounts: <b>climbing1</b>. Or create an account above to try the four-question onboarding.</p>
         ${demo.map(([e, n, d, fresh]) => `<button class="opt" data-act="demo-login" data-e="${esc(e)}"${fresh ? ' data-fresh="1"' : ''}><span class="pill">${esc(n)}</span><span class="small">${esc(d)}</span></button>`).join('')}
-      </div>` : ''}<p class="tiny muted" style="text-align:center"><a href="#coach-inbox">Coaches: answer climbers' questions</a></p><p class="tiny muted" style="text-align:center">Powered by CraftClimbing</p></div>`;
+      </div>` : ''}<p class="tiny muted" style="text-align:center"><a href="#coach-inbox">Crag staff: answer climbers' questions</a></p><p class="tiny muted" style="text-align:center">Powered by CraftClimbing</p></div>`;
     $('#auth-form').onsubmit = (e) => {
       e.preventDefault();
       try {
@@ -1363,7 +1363,7 @@
     if (st && st.enabled) loadCommunity(c.g.id);
     if (a.shareOk === undefined) a.shareOk = false;
     const head = `<header class="top">${back('home', 'Back')}<div class="grow"><h1 style="margin:0">Ask a Coach</h1></div></header>
-      <p style="font-size:17px">Have a question about climbing? Our ÜG coaches are here to help you get more out of your climbing journey.</p>`;
+      <p style="font-size:17px">Have a question about climbing? Our ÜG coaches are here to help you get more out of your climbing journey.</p>${['Admin', 'Manager', 'Setter', 'Staff'].includes((hubMe() || {}).type) ? `<a class="card row nw" href="#coach-inbox" style="text-decoration:none;color:inherit"><div style="flex:1"><b>Answer climbers\' questions</b><div class="small muted">For crag staff</div></div>${icon('next')}</a>` : ''}`;
     if (!st) return `${head}<p class="muted">Loading…</p>`;
     if (!st.enabled) return `${head}<div class="card tint"><b>${st.offline ? 'Ask a Coach works in the live app.' : st.unreachable ? 'Ask a Coach can\'t be reached right now.' : `Ask a Coach isn't open yet at ${esc(c.g.name)}.`}</b><p class="small" style="margin:6px 0 0">${st.unreachable ? 'Please check your connection and try again later.' : 'In the meantime, our staff are happy to help at the front desk.'}</p></div>${askSafety}`;
     const ctxChip = a.context ? `<div class="ctxchip"><span style="flex:1;min-width:0"><span class="tiny muted" style="display:block">About this ${esc(a.context.kind)}</span><b>${esc(a.context.title)}</b></span><button class="icon-btn" style="box-shadow:none;background:none" data-act="ask-ctx-clear" aria-label="Remove the ${esc(a.context.kind)} from your question">${icon('close')}</button></div>` : '';
