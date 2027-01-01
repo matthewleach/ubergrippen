@@ -74,6 +74,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 - **Available apps** in Profile lists every app that's open now. People add an app to their home page or remove it there; the home page's Edit button does the same.
 - **App headers:** `assets/ug-shell.js` gives every app the same top-left corner: the back button to My Apps, the app's icon from `assets/app-icons/` (44px) and its name. To change an icon, replace its file there and it updates in My Apps and in the app.
 - **ClimbCoach lesson feedback:** every lesson ends with **This lesson was helpful** and **Not helpful**, plus an optional note. Staff see the results in the ClimbCoach staff console, on Overview and under **Lesson feedback**. The code is in `climbcoach/js/` (`app.js`, `store.js`, `admin.js`, `ui.js`); keep it when a new ClimbCoach version comes in.
+- **Pictures in ClimbCoach lessons**: put the file in `climbcoach/assets/lessons/` and add `![description](assets/lessons/name.webp)` on its own line in the lesson. The first lesson, `train-to-keep-climbing.md`, is an example.
 - **Notifications** are on for every active app unless someone turns that app off in their Profile. Coming soon apps, and apps a person can't use, don't show any.
 - An email with no account yet waits in the list and starts when that person signs up.
 - The rule is in `assets/ug-access.js`.

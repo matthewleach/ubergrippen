@@ -49,7 +49,7 @@
   function titleHtml(t) { const m = /^Boulders OK:?\s*(.*)$/i.exec(String(t)); return m ? `${inline(m[1] || 'Bouldering')} <span class="pill bo">Boulders OK</span>` : inline(t); }
   function inline(t) {
     let s = esc(t);
-    s = s.replace(/!\[([^\]]*)\]\((\/images\/[\w./-]+)\)/g, '<img src="$2" alt="$1" loading="lazy">');
+    s = s.replace(/!\[([^\]]*)\]\(((?:\/images\/|assets\/lessons\/)[\w./-]+)\)/g, '<img src="$2" alt="$1" loading="lazy">');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
     s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -80,7 +80,7 @@
         out.push(`<${ordered ? 'ol' : 'ul'}>${items.map(x => `<li>${inline(x)}</li>`).join('')}</${ordered ? 'ol' : 'ul'}>`); continue;
       }
       const buf = []; while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|>|\||\s*([-*]|\d+\.)\s)/.test(lines[i])) buf.push(lines[i++]);
-      out.push(`<p>${inline(buf.join(' '))}</p>`);
+      const ph = inline(buf.join(' ')); out.push(/^(<img [^>]*>\s*)+$/.test(ph) ? `<div class="figs">${ph}</div>` : `<p>${ph}</p>`);
     }
     return out.join('\n');
   }

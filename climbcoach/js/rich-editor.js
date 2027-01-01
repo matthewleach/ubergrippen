@@ -10,7 +10,7 @@
   /* ---------- Markdown → editable HTML ---------- */
   function inl(t) {
     let s = esc(t);
-    s = s.replace(/!\[([^\]]*)\]\((\/images\/[\w./-]+)\)/g, '<img src="$2" alt="$1">');
+    s = s.replace(/!\[([^\]]*)\]\(((?:\/images\/|assets\/lessons\/)[\w./-]+)\)/g, '<img src="$2" alt="$1">');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
     return s.replace(/`([^`]+)`/g, '<code>$1</code>');
@@ -48,7 +48,7 @@
       else if (t === 'EM' || t === 'I' || fi) s += wrap('*', inline(n));
       else if (t === 'CODE') s += '`' + n.textContent + '`';
       else if (t === 'A') { const href = n.getAttribute('href') || ''; s += /^https?:\/\//.test(href) ? `[${inline(n).trim()}](${href})` : inline(n); }
-      else if (t === 'IMG') { const src = n.getAttribute('src') || ''; if (/^\/images\//.test(src)) s += `![${n.getAttribute('alt') || ''}](${src})`; }
+      else if (t === 'IMG') { const src = n.getAttribute('src') || ''; if (/^(\/images\/|assets\/lessons\/)/.test(src)) s += `![${n.getAttribute('alt') || ''}](${src})`; }
       else s += inline(n);
     });
     return s;

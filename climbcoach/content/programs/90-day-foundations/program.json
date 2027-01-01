@@ -34,6 +34,10 @@
       "technique": "footwork",
       "lessons": [
         {
+          "id": "train-to-keep-climbing",
+          "file": "train-to-keep-climbing.md"
+        },
+        {
           "id": "warm-up-for-climbing",
           "file": "warm-up-for-climbing.md"
         },
