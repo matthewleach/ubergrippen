@@ -45,9 +45,9 @@
     let list; let err = null;
     try { list = S.admin.climbers(g.id); } catch (x) { err = x.message; list = []; }
     const M = metrics(C, list, today); const isAdmin = role.role === 'admin';
-    const tabs = [['overview', 'Overview'], ['participants', 'Participants'], ['content', 'Content'], ['classes', 'Classes & events'], ['coaching', 'Ask a Coach'], ...(isAdmin ? [['lessons', 'Lessons'], ['branding', 'Branding'], ['staff', 'Staff & audit log'], ['security', 'Data access']] : [])];
+    const tabs = [['overview', 'Overview'], ['participants', 'Participants'], ['feedback', 'Lesson feedback'], ['content', 'Content'], ['classes', 'Classes & events'], ['coaching', 'Ask a Coach'], ...(isAdmin ? [['lessons', 'Lessons'], ['branding', 'Branding'], ['staff', 'Staff & audit log'], ['security', 'Data access']] : [])];
     if (!tabs.some(t => t[0] === tab)) tab = 'overview';
-    const views = { overview, participants, content, classes, coaching, branding, staff, security, lessons: (x) => root.CJ.LessonAdmin.render(x) };
+    const views = { overview, feedback, participants, content, classes, coaching, branding, staff, security, lessons: (x) => root.CJ.LessonAdmin.render(x) };
     document.getElementById('app').innerHTML = `<div class="shell wide" style="padding-bottom:40px">
       <div class="apphead"><span class="brandlink" data-ug-sub="Staff console"></span></div>
       ${isAdmin ? '<div class="banner" style="margin-top:12px"><b>Demo mode.</b> Staff console with sample members. Access rules are simulated in the browser until the database is connected.</div>' : ''}
@@ -76,7 +76,7 @@
       <div class="kpis">${kpi(M.enrolled, 'Enrolled climbers')}${kpi(M.active, 'Active participants', DEF.active)}${kpi(M.newEnroll, 'New enrollments, last 30 days')}${kpi(M.completions, 'Reached Day 90')}${kpi(M.avgClimb.toFixed(1), 'Avg weekly climbing days', DEF.weekly)}${kpi(M.avgAct.toFixed(1), 'Avg weekly activity days', DEF.weekly)}${kpi(pct(M.goalPct), 'Weeks SHOW UP met', DEF.goals)}${kpi(pct(M.learnPct), 'Weeks LEARN met')}${kpi(pct(M.pracPct), 'Weeks PRACTICE met')}${kpi(M.returning, 'Returned after inactivity', DEF.returning)}</div>
       <h3>Activation</h3><div class="kpis">${kpi(pct(M.activation.onboarded), 'Finished onboarding', 'Share of registered climbers who completed the four questions and started a journey.')}${kpi(pct(M.activation.climb7), 'First climb within 7 days', `Of ${M.activation.climb7n} climbers who started at least 7 days ago, the share who logged a climbing day in their first week.`)}${kpi(pct(M.activation.lesson1), 'Completed a lesson', 'Share of enrolled climbers who have completed at least one lesson.')}${kpi(M.activation.post90n ? pct(M.activation.post90) : '–', 'Active after Day 90', `Of ${M.activation.post90n} climbers more than a week past Day 90, the share who logged activity after Day 90.`)}</div>
       <p class="tiny muted" style="margin-top:-6px">All activity is self-reported in the app. It isn't verified {{place}} check-ins or paid membership retention.</p>
-      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">${nudgeCard(list, today, g)}</div>
+      <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">${nudgeCard(list, today, g)}${feedbackCard(C, g)}</div>
       <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
         <section class="card"><h3>Program retention</h3>${M.retention.map(r => `<div class="hbar"><span>Day ${r.N} <span class="tiny muted">(${r.cohort} eligible)</span></span>${bar(r.kept, r.cohort || 1)}<span>${r.cohort ? pct(r.kept / r.cohort) : '–'}</span></div>`).join('')}<p class="tiny muted">${esc(DEF.retention)}</p></section>
         <section class="card"><h3>Enrollment by start week</h3><div class="vbars">${coh.map(([k, c]) => `<div title="${esc(fmtDate(k))}: ${c.n} started, ${c.active} active"><span>${c.n}</span><i style="height:${c.n / maxC * 100}%"></i><span>${esc(fmtDate(k))}</span></div>`).join('')}</div></section>
@@ -84,6 +84,36 @@
         <section class="card"><h3>Most common goals</h3>${goals.map(([gk, n]) => `<div class="hbar"><span>${esc(GOALS[gk] || gk)}</span>${bar(n, maxG, 'ac')}<span>${n}</span></div>`).join('')}</section></div>
       <div class="row"><button class="btn ghost sm" data-act="adm-csv">Export participants (CSV)</button></div>`;
   }
+
+  /* Lesson feedback: "This lesson was helpful / Not helpful" from the end of each lesson, with optional notes */
+  let fb = { show: 'notes', lesson: '' };
+  const lessonOf = (C, id) => C.lessons.concat(C.trackLessons || []).find(l => l && l.id === id) || { id, title: id, version: 1 };
+  function fbByLesson(C, F) {
+    const by = {}; F.forEach(f => { const x = by[f.lessonId] = by[f.lessonId] || { l: lessonOf(C, f.lessonId), yes: 0, no: 0, notes: 0 }; if (f.helpful) x.yes++; else x.no++; if (f.note) x.notes++; });
+    return Object.values(by).map(x => ({ ...x, n: x.yes + x.no, pct: x.yes / (x.yes + x.no) })).sort((a, b) => a.pct - b.pct || b.n - a.n);
+  }
+  const fbNoteRow = (C, f) => { const l = lessonOf(C, f.lessonId); return `<div class="list-item" style="align-items:flex-start"><span class="pill ${f.helpful ? 'ok' : 'warn'}">${icon(f.helpful ? 'thumbup' : 'thumbdown')}${f.helpful ? 'Helpful' : 'Not helpful'}</span><div style="flex:1;min-width:0">${f.note ? `<p style="margin:0 0 4px;overflow-wrap:anywhere">${esc(f.note).replace(/\n/g, '<br>')}</p>` : ''}<div class="tiny muted"><b>${esc(l.title)}</b> · ${esc(f.name)}${f.staff ? ' (staff)' : ''} · ${esc(fmtDate(f.date))}${f.version < l.version ? ' · on an earlier version' : ''}</div></div></div>`; };
+  function feedbackCard(C, g) {
+    const F = S.admin.lessonFeedback(g.id); const yes = F.filter(f => f.helpful).length; const notes = F.filter(f => f.note).slice(0, 3);
+    return `<section class="card"><div class="row sb"><h3 style="margin:0">Lesson feedback</h3><button class="link small" data-act="adm-tab" data-t="feedback">See all</button></div>${F.length ? `<p style="margin:6px 0 2px"><b style="font-size:24px">${pct(yes / F.length)}</b> found their lesson helpful</p><p class="small muted" style="margin:0 0 6px">${plural(yes, 'helpful', 'helpful')}, ${F.length - yes} not helpful</p>${notes.map(f => fbNoteRow(C, f)).join('')}` : '<p class="small muted">No feedback yet. Climbers see the buttons at the end of every lesson.</p>'}</section>`;
+  }
+  function feedback({ C, g }) {
+    const F = S.admin.lessonFeedback(g.id); const L = fbByLesson(C, F); const yes = F.filter(f => f.helpful).length;
+    const inL = F.filter(f => !fb.lesson || f.lessonId === fb.lesson); const T = { notes: ['With notes', f => f.note], no: ['Not helpful', f => !f.helpful], yes: ['Helpful', f => f.helpful], all: ['All', () => true] };
+    const shown = inL.filter(T[fb.show][1]);
+    return `<h2>Lesson feedback</h2><p class="muted">From the buttons at the end of each lesson. Each climber has one answer per lesson and can change it. Lessons with the lowest share of helpful answers come first.</p>
+      ${F.length ? `<div class="kpis">${kpi(pct(yes / F.length), 'Found it helpful')}${kpi(yes, 'Helpful')}${kpi(F.length - yes, 'Not helpful')}${kpi(F.filter(f => f.note).length, 'Notes')}</div>
+      <div class="card scroll" style="padding:6px 12px"><table class="data stack"><thead><tr><th>Lesson</th><th class="n">Helpful</th><th class="n">Not helpful</th><th class="n">Share helpful</th><th class="n">Notes</th></tr></thead><tbody>${L.map(x => `<tr class="click" data-act="adm-fb-lesson" data-id="${esc(x.l.id)}" tabindex="0"><td><b>${esc(x.l.title)}</b></td><td class="n">${x.yes}</td><td class="n">${x.no}</td><td class="n">${pct(x.pct)}</td><td class="n">${x.notes}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row" id="fb-list" style="margin:18px 0 12px"><div class="chips">${Object.entries(T).map(([k, [t, fn]]) => `<button class="chip" data-act="adm-fb-show" data-v="${k}" aria-pressed="${fb.show === k}">${t} (${inL.filter(fn).length})</button>`).join('')}</div>
+        <label class="sr" for="fb-lesson">Lesson</label><select class="t" id="fb-lesson" data-chg="adm-fb-pick" style="max-width:320px"><option value="">All lessons</option>${[...L].sort((a, b) => (a.l.week || 99) - (b.l.week || 99)).map(x => `<option value="${esc(x.l.id)}" ${fb.lesson === x.l.id ? 'selected' : ''}>${esc(x.l.title)}</option>`).join('')}</select></div>
+      <div class="card">${shown.map(f => fbNoteRow(C, f)).join('') || '<p class="muted" style="margin:0">Nothing here yet.</p>'}</div>
+      <button class="btn ghost sm" data-act="adm-fb-csv">Export feedback (CSV)</button>` : '<div class="card"><p style="margin:0">No feedback yet.</p></div>'}`;
+  }
+  H['adm-fb-show'] = (el) => { fb.show = el.dataset.v; render(env); };
+  H['adm-fb-pick'] = (el) => { fb.lesson = el.value; render(env); };
+  H['adm-fb-lesson'] = (el) => { fb = { show: 'all', lesson: el.dataset.id }; render(env); document.getElementById('fb-list').scrollIntoView({ block: 'start' }); };
+  H['adm-fb-csv'] = () => { const q1 = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+    UI.copyDialog('Lesson feedback (CSV)', [['Date', 'Lesson', 'Lesson version', 'Answer', 'Note', 'Name'], ...S.admin.lessonFeedback(env.roles[0].gymId).map(f => [f.date, lessonOf(env.C, f.lessonId).title, f.version, f.helpful ? 'Helpful' : 'Not helpful', f.note, f.name])].map(r => r.map(q1).join(',')).join('\n'), 'Copy this into a spreadsheet.'); };
 
   function rows(C, list, M, today) {
     return list.map(m => { const day = m.enrollment ? E.programDayAt(m.enrollment, today) : 0; const last = M.last(m); const ws = m.enrollment ? M.summ(m) : [];
@@ -99,7 +129,7 @@
       <div class="chips">${['all', 'Active', 'Inactive', 'Paused', 'Reached Day 90'].map(f => `<button class="chip" data-act="adm-filter" data-f="${f}" aria-pressed="${filter === f}">${f === 'all' ? 'All' : f}</button>`).join('')}</div></div>
       <div class="card scroll" style="padding:6px 12px"><table class="data stack"><thead><tr><th>Climber</th><th>Started</th><th class="n">Day</th><th>Last activity</th><th class="n">Sessions</th><th class="n">Weeks showed up</th><th class="n">Lessons</th><th>Status</th></tr></thead><tbody>
       ${r.map(x => `<tr class="click" data-act="adm-climber" data-id="${esc(x.m.id)}" tabindex="0"><td><b>${esc(x.m.firstName)} ${esc(x.m.lastName)}</b><div class="tiny muted">${esc(x.m.email)}</div></td><td>${x.m.enrollment ? esc(fmtDate(x.m.enrollment.startDate)) : '–'}</td><td class="n">${x.day || '–'}</td><td>${x.last ? esc(fmtDate(x.last)) : 'None yet'}</td><td class="n">${x.sessions}</td><td class="n">${x.weeksMet} / ${x.weeks}</td><td class="n">${x.lessons}</td><td><span class="pill ${x.status === 'Active' ? 'ok' : x.status === 'Reached Day 90' ? 'ac' : ''}">${esc(x.status)}</span></td></tr>`).join('') || '<tr><td colspan="8" class="muted">No climbers match.</td></tr>'}
-      </tbody></table></div><p class="tiny muted">Staff see engagement only. Notes, reflections, health answers and check-in body reports are never shared.</p>`;
+      </tbody></table></div><p class="tiny muted">Staff see engagement and lesson feedback only. Activity notes, reflections, health answers and check-in body reports are never shared.</p>`;
   }
   H['adm-climber'] = (el) => {
     const { C, roles } = env; const gid = roles[0].gymId; const m = S.admin.climbers(gid).find(x => x.id === el.dataset.id); if (!m) return;

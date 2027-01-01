@@ -78,6 +78,8 @@ textarea.t{min-height:90px;resize:vertical}
 .bar.ac>i{background:var(--accent)}.bar.ok>i{background:var(--ok)}
 .goal{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0 0 14px}.goal .bar{grid-column:1/-1}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--tint);color:var(--brandInk);font-size:13px;font-weight:600;white-space:nowrap}
+/* Lesson feedback (end of each lesson) */
+.lfb{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}.lfbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.lfb .btn[aria-pressed=true]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}.lfb .btn[data-v="0"][aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accentInk)}.pill svg.i{width:15px;height:15px}
 .pill.ac{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accentInk)}
 .pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
 .pill.warn{background:light-dark(#fff3dc,#3a2c12);color:light-dark(#8a5a00,#f3c66b)}
@@ -378,11 +380,11 @@ input.datefull{width:100%;min-height:52px;font-size:18px}
 <div id="layer"></div>
 <script src="js/engine.js?v=a9a571c693"></script>
 <script src="js/md.js?v=5b200d0b13"></script>
-<script src="js/store.js?v=bcf6586576"></script>
+<script src="js/store.js?v=2bb443db97"></script>
 <script src="js/content.js?v=c3fa01c9b9"></script>
-<script src="js/ui.js?v=578203c387"></script>
-<script src="js/app.js?v=588c446229"></script>
-<script src="js/admin.js?v=1164b39833"></script>
+<script src="js/ui.js?v=ef2a464f8f"></script>
+<script src="js/app.js?v=46869c0d99"></script>
+<script src="js/admin.js?v=bdee24081d"></script>
 <script src="js/rich-editor.js?v=7f46964f32"></script>
 <script src="js/lessons-admin.js?v=893df852b1"></script>
 <script>CJ.App.start();</script>

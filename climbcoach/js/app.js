@@ -1231,6 +1231,22 @@
       if (kind === 'lesson') { const x = lessonById(id); return x && { href: lhref(x), title: x.title, sub: x.summary, tag: `${lessonPlace(x)} lesson` }; }
       return null; }).filter(Boolean);
   }
+  // Was this lesson helpful? One answer per lesson, with an optional note. Staff see both on their dashboard.
+  function feedbackBox(data, l) {
+    const f = (data.lessonFeedback || {})[l.id]; const b = (v, ic, t) => `<button class="btn ghost" data-act="lesson-fb" data-id="${esc(l.id)}" data-v="${v}" aria-pressed="${!!f && f.helpful === !!v}">${icon(ic)}${t}</button>`;
+    return `<section class="lfb" id="lesson-fb" aria-label="Lesson feedback"><div class="lfbs">${b(1, 'thumbup', 'This lesson was helpful')}${b(0, 'thumbdown', 'Not helpful')}</div>
+      ${f ? `<label class="f" for="lfb-note">${f.helpful ? 'Thanks! What helped most?' : 'Thanks for telling us. What would make it better?'} <span class="muted">(optional)</span></label>
+      <textarea class="t" id="lfb-note" rows="3" maxlength="500" data-chg="lesson-fb-note" data-id="${esc(l.id)}" placeholder="Leave a note">${esc(f.note || '')}</textarea>
+      <div class="row" style="margin-top:10px"><button class="btn sm" data-act="lesson-fb-save" data-id="${esc(l.id)}">Save note</button></div><p class="tiny muted" style="margin:10px 0 0">Our staff see your answer and note, with your name, so they can improve the lessons.</p>` : ''}</section>`;
+  }
+  const fbRedraw = (id) => { const el = $('#lesson-fb'); if (el) el.outerHTML = feedbackBox(S.me.data(), lessonById(id)); };
+  const fbNote = (id) => { const t = $('#lfb-note'); if (!t) return; const note = t.value.trim(); S.me.update(d => { const f = (d.lessonFeedback || {})[id]; if (f && f.note !== note) { f.note = note; f.date = today(); } }); };
+  // Tapping the same answer again takes it back, unless there's a note to lose
+  H['lesson-fb'] = (el) => { const id = el.dataset.id, v = el.dataset.v === '1', l = lessonById(id); fbNote(id);
+    S.me.update(d => { d.lessonFeedback = d.lessonFeedback || {}; const f = d.lessonFeedback[id]; if (f && f.helpful === v) { if (!f.note) delete d.lessonFeedback[id]; } else d.lessonFeedback[id] = { helpful: v, note: f ? f.note : '', date: today(), version: l ? l.version : 1 }; });
+    fbRedraw(id); const on = $(`#lesson-fb [data-v="${v ? 1 : 0}"]`); if (on) on.focus({ preventScroll: true }); };
+  H['lesson-fb-note'] = (el) => fbNote(el.dataset.id); // saves when they leave the box, even without tapping Save note
+  H['lesson-fb-save'] = (el) => { fbNote(el.dataset.id); toast($('#lfb-note').value.trim() ? 'Thanks! Your note is saved.' : 'Saved without a note.'); };
   function renderLesson(c, key) {
     const l = lessonKey(key);
     if (!l) return `${header(c, 'Lesson not found')}<p>That lesson file couldn't be loaded.</p>`;
@@ -1243,6 +1259,7 @@
       <article class="lesson"><h1>${esc(l.title)}</h1><div class="row small muted" style="margin-bottom:14px">${icon('clock')}${l.readTime} min read${done ? ` · <span style="color:var(--ok);font-weight:600">${icon('check')} Reviewed ${esc(fmtDate(lp.completedAt))}</span>` : ''}</div>
         ${media(l)}${MD.render(parts.intro)}${body}
         <div class="card brand" style="margin-top:22px"><div class="muted small">Key takeaway</div><p style="font-size:20px;margin:0;font-weight:600">${esc(l.keyMessage)}</p></div>
+        ${feedbackBox(c.data, l)}
         ${done ? `<button class="btn accent block" style="margin-top:18px" data-act="lesson-focus" data-l="${esc(l.id)}">${icon('target')} Practice it in FOCUS</button>`
           : `<button class="btn accent block" style="margin-top:18px" data-act="lesson-done" data-id="${esc(l.id)}">Mark as reviewed and go to FOCUS</button>`}
         <div class="lfoot"><a href="#learn">${icon('book')} All lessons</a><button class="link" data-act="coach-open" data-kind="lesson" data-id="${esc(l.id)}" data-title="${esc(l.title)}">${icon('help')} Ask a coach</button></div>

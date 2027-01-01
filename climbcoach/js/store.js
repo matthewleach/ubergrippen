@@ -14,7 +14,7 @@
     if (mem) return mem;
     try { const raw = localStorage.getItem(KEY); if (raw) mem = JSON.parse(raw); } catch (e) { /* storage unavailable: memory only */ }
     if (!mem || mem.schema !== 2) mem = seed();
-    ensureOwners(mem); ensureCasey(mem); dropGrades(mem);
+    ensureOwners(mem); ensureCasey(mem); dropGrades(mem); sampleFeedback(mem);
     return mem;
   }
   // Grades are not tracked (beta decision, Dec 28, 2026, with Matt's OK to delete them): remove any grades saved
@@ -32,6 +32,16 @@
       if (c.prefs && Array.isArray(c.prefs.skipped)) { const keep = c.prefs.skipped.filter(x => !['grades', 'enjoy', 'visitLength', 'hardest', 'partner', 'dayAfter'].includes(x)); if (keep.length !== c.prefs.skipped.length) { c.prefs.skipped = keep; changed = true; } }
     });
     if (changed) try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* memory only */ }
+  }
+  // Lesson feedback from the made-up sample members, added once so the staff dashboard has something to show.
+  function sampleFeedback(db) {
+    if (db.feedbackSeeded) return; db.feedbackSeeded = true; let n = 0;
+    const GOOD = ['The short practice at the end made it click.', 'Loved this one. I tried it the same night.', 'Easy to follow, even as a beginner.'], BAD = ['I wanted a picture of what this looks like on the wall.', 'A bit long. I lost track halfway through.'];
+    db.users.filter(u => /@sample\.ugclimbing\.com$/.test(u.email) && db.climbers[u.id]).forEach((u, i) => {
+      const c = db.climbers[u.id]; c.lessonFeedback = c.lessonFeedback || {};
+      Object.entries(c.lessonProgress || {}).forEach(([id, p], k) => { if (!p.completedAt || p.completedAt > E.localToday(0) || (i + k) % 3 === 2) return; const no = (i * 5 + k * 7) % 6 === 0, note = (i + k * 2) % 5 === 0 ? (no ? BAD : GOOD)[n++ % (no ? 2 : 3)] : ''; c.lessonFeedback[id] = { helpful: !no, note, date: p.completedAt, version: p.version || 1 }; });
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { /* memory only */ }
   }
   // Permanent gym admins. Added to every browser's demo data (new or existing) so they can always sign in.
   // Only a hash of the password is stored here. Demo sign-in is not secure; real accounts arrive with Supabase.
@@ -196,6 +206,13 @@
       const log = db.climbers[climberId].logs.find(l => l.id === logId); if (!log) throw new Error('Log not found');
       const before = { date: log.date, type: log.type }; Object.assign(log, patch);
       audit(user.id, gymId, 'correct-log', `${db.profiles[climberId].firstName} ${db.profiles[climberId].lastName}: ${before.type} on ${before.date} → ${log.type} on ${log.date}. Reason: ${reason || 'not given'}`); save();
+    },
+    // Was this lesson helpful? Climbers are told staff see their answer and note with their name. Reflections stay private.
+    // Staff who try a lesson are included and marked, so they can test it.
+    lessonFeedback(gymId) {
+      requireStaff(gymId); const db = load();
+      return Object.keys(db.profiles).filter(id => db.profiles[id].gymId === gymId && db.climbers[id]).flatMap(id => Object.entries(db.climbers[id].lessonFeedback || {}).map(([lessonId, f]) =>
+        ({ lessonId, helpful: !!f.helpful, note: f.note || '', date: f.date, version: f.version || 1, climberId: id, name: `${db.profiles[id].firstName} ${db.profiles[id].lastName || ''}`.trim(), staff: db.staff.some(s => s.userId === id) }))).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
     },
     gymOverrides(gymId) { return load().gymOverrides[gymId] || {}; },
     setBranding(gymId, branding) { const { user } = requireStaff(gymId, ['admin']); const db = load(); db.gymOverrides[gymId] = { ...(db.gymOverrides[gymId] || {}), branding }; audit(user.id, gymId, 'branding', `Colors set to ${branding.primary} / ${branding.accent}`); save(); },
