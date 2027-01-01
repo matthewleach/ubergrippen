@@ -33,7 +33,7 @@ On overhanging terrain, your hips want to swing away from the wall. Dropping a k
 - **Hips in, arm straight.** Feel your hip come to the wall, then reach.
 - **Keep it gentle.** A slight drop is often enough.
 
-**Knee safety:Most climbing knee injuries come from heel hooks, then ground falls, high steps and drop knees, so warm your legs first and ease in. Never force the turn, and back off at any pinch or click.
+**Knee safety:** Most climbing knee injuries come from heel hooks, then ground falls, high steps and drop knees, so warm your legs first and ease in. Never force the turn, and back off at any pinch or click.
 
 ## Try it on the wall
 

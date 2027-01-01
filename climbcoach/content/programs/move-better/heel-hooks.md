@@ -37,7 +37,7 @@ On steep walls and around corners, hands alone can't hold you in. A well-placed 
 - **Keep the knee aligned.** Your knee should point in the same direction as your foot.
 - **Release cleanly.** Unhook before you move past it.
 
-**Knee safety:Most climbing knee injuries come from heel hooks, then ground falls, high steps and drop knees, so warm your legs first and ease in. Back off at any pinch, pop or pain on the inside of the knee.
+**Knee safety:** Most climbing knee injuries come from heel hooks, then ground falls, high steps and drop knees, so warm your legs first and ease in. Back off at any pinch, pop or pain on the inside of the knee.
 
 ## Try it on the wall
 
