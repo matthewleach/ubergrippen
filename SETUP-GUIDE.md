@@ -145,7 +145,7 @@ Everyone signs in once, on My Apps. **Manage → Access** is where staff decide 
 **Supabase** (UG-Apps project):
 
 - **Exposed schemas** (Integrations → Data API → Settings): `public`, `camp`, `camp_den`, `juggerknot_cr`, `juggerknot_den`, `setting`. Never add `migrate`.
-- **Sign-in** (Authentication → Sign In / Providers): Email on, Confirm email off, new sign-ups on, password minimum 8 or less with no required characters (Jüggerknots families use their 10-digit phone number), Phone off.
+- **Sign-in** (Authentication → Sign In / Providers): follow the private launch security checklist. Ask Matt or Adam for it.
 - **URL Configuration:** Site URL `https://ubergrippen.netlify.app`, Redirect URLs `https://ubergrippen.netlify.app/**`.
 - **Extensions:** `pg_cron` and `pg_net` on.
 - **Email (optional):** Authentication → Emails → SMTP, using Brevo (`smtp-relay.brevo.com`, port 587, sender `no-reply@ugclimbing.com`). Without it, give people a temporary password instead (Accounts → a person).

@@ -46,7 +46,7 @@ drop policy if exists "staff manage invites" on public.access_invites;
 create policy "staff manage invites" on public.access_invites for all to authenticated using (public.ug_type() in ('Admin','Manager','Staff')) with check (public.ug_type() in ('Admin','Manager','Staff'));
 
 -- Access given to an email starts when that person's profile is created.
--- Check first that emails are confirmed or trusted: "Confirm email" is off today, so anyone could sign up with a paid person's address.
+-- Check the private launch security checklist before running this.
 create or replace function public.ug_claim_access() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   insert into public.app_access (user_id, app_key, expires_on, adult, youth, updated_by)
