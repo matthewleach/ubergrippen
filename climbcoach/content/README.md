@@ -18,7 +18,7 @@ Gym admins can do all of this from the app: **Staff console → Lessons**. It li
 | Intermediate | `programs/move-better/` | 6 units (`"unitLabel": "Unit"`) |
 | Advanced | `programs/climb-your-best/` | 6 units |
 
-Each folder has a `program.json` whose `weeks[].lessons` list sets the order, plus one Markdown file per lesson (new lessons are named `<id>.md`). Lesson ids must be unique across all levels. Only the Beginner program drives the 90-day plan; the other levels are open journeys shown on LEARN after it. Lessons with `published: false` (for example the RAVE and REST placeholders) stay hidden until they're ready.
+Each folder has a `program.json` whose `weeks[].lessons` list sets the order, plus one Markdown file per lesson (new lessons are named `<id>.md`). Lesson ids must be unique across all levels. Only the Beginner program drives the 90-day plan; the other levels are open journeys shown on LEARN after it.
 
 ## Rope-first content and "Boulders OK"
 
