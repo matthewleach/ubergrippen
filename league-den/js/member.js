@@ -92,7 +92,7 @@ function home() {
   const feed = c.feed.slice(-60).reverse().filter(f => ![f.u, ...(f.ids || [])].some(u => u && (!U(u).priv.profile || S.blocked(V.me, u)))).slice(0, 5);
   return `<div class="hero"><div><h1>Hi, ${esc(me().dn)}</h1><p>${yo() ? '<span class="chip y">Youth league</span><br>' : ''}<b>Session ${n.n}: ${esc(n.name)}</b><br>Week ${ss.week} of 2 · Ends ${fDay(ss.end - 1)}</p></div><div role="img" aria-label="${pl(ss.left, 'day')} left in this session">${ring(ss.left, ss.days, ss.left, ss.left === 1 ? 'day left' : 'days left')}</div></div>
   ${eightCard(r.total)}
-  <div class="acts3">${[[A('go', 'climb'), 'log', 'Log a climb'], [A('go', 'connect'), 'connect', 'Connect'], [A('hf'), 'highfive', 'High five']].map(([a, k, l]) => `<button ${a}><img src="assets/tile-${k}.webp" alt=""><b>${l}</b></button>`).join('')}</div>
+  <div class="acts3">${[[A('go', 'climb'), 'log', 'Log a climb'], [A('go', 'connect'), 'connect', 'Connect'], [A('hf'), 'highfive', 'High five']].map(([a, k, l]) => `<button ${a}><img src="assets/tile-${k}.webp?v=2" alt=""><b>${l}</b></button>`).join('')}</div>
   ${projCard()}
   ${t ? teamRow(t, tb) : ''}
   ${confirmRow()}
