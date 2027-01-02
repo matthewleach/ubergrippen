@@ -774,7 +774,7 @@ async function savePhoto(){
     S.me.photo_url=url;S.newPhoto=null;close();render();toast('Looking good! Your photo is in every app')}catch(err){fail(err,'Photo not saved')}
 }
 // A friendly nudge on the home screen until there's a photo. Not now hides it for 30 days on this device.
-const noteArt=n=>`<img class="nart" src="assets/notes/${n}.webp" width="64" height="64" alt="">`,installArt=()=>noteArt(isPhone?'install-phone':'install-computer');
+const noteArt=n=>`<img class="nart" src="assets/notes/${n}.webp?v=2" width="64" height="64" alt="">`,installArt=()=>noteArt(isPhone?'install-phone':'install-computer');
 const nudge=(ic,h,t,btn,act,x,xl)=>`<div class="phnudge">${ic}<div><b>${h}</b><small>${t}</small><button class="btn s p" data-act="${act}">${btn}</button></div><button class="nx" data-act="${x}" aria-label="${xl}">${NV.x}</button></div>`;
 const photoNudge=()=>S.me.photo_url||S.edit||Date.now()-(+LS('ug_photo_later')||0)<30*864e5?'':nudge(noteArt('photo'),'Add a photo of you','Put a face to your name! A clear shot helps your fellow climbers and our crew recognize you.','Add photo','photo','photolater','Remove the photo note');
 // Until they save the app or tap X (which also clears the reminder in the bell)
