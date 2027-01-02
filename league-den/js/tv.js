@@ -3,13 +3,14 @@ import * as S from './store.js';
 import { U, T, now, calc, ranks, round, soft } from './store.js';
 import { DAY, HF } from './rules.js';
 import { gi, badgesFor, latestRules, revealAt, division, pair, diversity } from './engine.js';
-import { avatar, emblem, photo, icon, qr, badge } from './art.js';
+import { avatar, teamPic, photo, icon, qr, badge } from './art.js';
 import { mapSVG } from './map.js';
 import { HOME } from './home.js';
 import { esc, num, fDay, fTime, fDate, when, list, pl, ord, LOC, slotS, calm } from './ui.js';
 
 const db = () => S.db, on = u => !!U(u)?.priv.tv && !U(u).yo, // youth are never named or pictured on a TV
-   pic = p => p.st === 'ok' && p.tv && p.ids.every(on);
+   pic = p => p.st === 'ok' && p.tv && p.ids.every(on),
+   tpic = t => teamPic(t, db().users, db().photos.find(p => p.id === t.photo && pic(p)), on);
 const wallP = () => db().photos.filter(p => pic(p) && (db().tv.photos !== 'star' || p.star));
 const base = () => (/claude|usercontent|localhost|127\./.test(location.host) ? 'https://matthewleach.github.io/League/' : location.href.split('#')[0]);
 const link = h => qr(base() + '#' + h);
@@ -23,7 +24,7 @@ export const SCENES = {
     const all = ranks('teams', at(0, c.loc)), pages = Math.ceil(all.length / 8), pg = c.n % 2 ? 1 + (Math.floor(c.n / 2) % Math.max(1, pages - 1)) : 0, rows = all.slice(pg * 8, pg * 8 + 8), max = all[0]?.v || 1;
     c.seen(rows.slice(0, 3).flatMap(r => T(r.id).m));
     const was = rows.slice().sort((a, b) => (a.was ?? 99) - (b.was ?? 99)).map(r => r.id);
-    return `<div class="hd"><h1>Team standings</h1><p>${pg ? `Places ${rows[0].rank} to ${rows.at(-1).rank}` : 'Season so far'}</p></div><div class="lbx">${rows.map((r, i) => { const t = T(r.id); return `<div class="lr ${r.rank < 4 ? 't3' : ''}" data-id="${r.id}" style="--y:${was.indexOf(r.id) * 101}px;--to:${i * 101}px;--c:${t.color};--w:${30 + (r.v / max) * 70}%"><span class="rk">${r.rank}</span><div class="lb2"><i></i>${emblem(t)}<b class="nm">${esc(t.name)}</b><span class="fc">${t.m.filter(on).map(u => avatar(U(u))).join('')}</span></div><span class="mvx ${r.mv > 0 ? 'up' : r.mv < 0 ? 'dn' : ''}">${r.mv > 0 ? '▲ ' + r.mv : r.mv < 0 ? '▼ ' + -r.mv : '–'}</span>${count(r.v)}</div>`; }).join('')}</div>`;
+    return `<div class="hd"><h1>Team standings</h1><p>${pg ? `Places ${rows[0].rank} to ${rows.at(-1).rank}` : 'Season so far'}</p></div><div class="lbx">${rows.map((r, i) => { const t = T(r.id); return `<div class="lr ${r.rank < 4 ? 't3' : ''}" data-id="${r.id}" style="--y:${was.indexOf(r.id) * 101}px;--to:${i * 101}px;--c:${t.color};--w:${30 + (r.v / max) * 70}%"><span class="rk">${r.rank}</span><div class="lb2"><i></i>${tpic(t)}<b class="nm">${esc(t.name)}</b><span class="fc">${t.m.filter(on).map(u => avatar(U(u))).join('')}</span></div><span class="mvx ${r.mv > 0 ? 'up' : r.mv < 0 ? 'dn' : ''}">${r.mv > 0 ? '▲ ' + r.mv : r.mv < 0 ? '▼ ' + -r.mv : '–'}</span>${count(r.v)}</div>`; }).join('')}</div>`;
   }, run: (el, c) => c.later(() => el.querySelectorAll('.lr').forEach(r => r.classList.add('go')), 1500) },
 
   eight: { name: 'This session’s eight', cls: 'sEi', ok: c => eights(c).length, html: c => {
@@ -74,7 +75,7 @@ export const SCENES = {
 
   youth: { name: 'Youth league', cls: 'sYo', ok: () => Object.values(db().teams).filter(t => t.yo).length > 2, html: () => {
     const r = ranks('teams', { yo: true }).slice(0, 5), g = S.groupTotals(true), max = r[0]?.v || 1;
-    return `<div class="hd"><h1>Youth league</h1><p>18 and under</p></div><div class="yl">${r.map((x, i) => `<div style="--d:${i * 0.14}s;--w:${35 + (x.v / max) * 65}%;--c:${T(x.id).color}"><i></i>${emblem(T(x.id))}<b>${esc(x.name)}</b>${count(x.v)}</div>`).join('')}</div><div class="yn">${[[g.climbers, 'climbers'], [g.sends, 'sends'], [g.pairs, 'new friendships']].map(([n, l]) => `<p>${count(n)}<span>${l}</span></p>`).join('')}</div>`;
+    return `<div class="hd"><h1>Youth league</h1><p>18 and under</p></div><div class="yl">${r.map((x, i) => `<div style="--d:${i * 0.14}s;--w:${35 + (x.v / max) * 65}%;--c:${T(x.id).color}"><i></i>${tpic(T(x.id))}<b>${esc(x.name)}</b>${count(x.v)}</div>`).join('')}</div><div class="yn">${[[g.climbers, 'climbers'], [g.sends, 'sends'], [g.pairs, 'new friendships']].map(([n, l]) => `<p>${count(n)}<span>${l}</span></p>`).join('')}</div>`;
   } },
 
   impact: { name: 'Community impact', cls: 'sIm', html: () => {
@@ -106,10 +107,10 @@ const CEL = {
   pb: d => ['sPb', on(d.u) && pbHTML(d), 11, [d.u]],
   hf: d => { const a = db().acts.find(a => a.id === d.a); return ['sHf', a?.tv && on(a.u) && on(a.to) && hfHTML(a), 11, a ? [a.to] : []]; },
   meet: d => { const [a, b] = d.ids.map(U); return ['sCo', d.ids.every(on) && `<div class="cw"><p class="kick">Just now</p><h1>${esc(a.dn)} & ${esc(b.dn)}</h1><p class="ld">Climbed together for the first time.</p><p class="big2">+${S.rules().connect.first} points each</p></div><div class="duo">${avatar(a)}<svg viewBox="0 0 400 200"><path d="M0 100C90 0 130 200 200 100S310 0 400 100" pathLength="1"/></svg>${avatar(b)}</div>`, 9, d.ids]; },
-  lead: d => { const t = T(d.t); return ['sLe', t && `<div class="le">${emblem(t)}<p class="kick">New team in first place</p><h1>${esc(t.name)}</h1><div class="lf">${t.m.filter(on).map(u => `<span>${avatar(U(u))}<b>${esc(U(u).dn)}</b></span>`).join('')}</div><p class="big2">${count(ranks('teams').find(r => r.id === t.id)?.v || d.n)} points</p></div>`, 11, t ? t.m : []]; },
+  lead: d => { const t = T(d.t); return ['sLe', t && `<div class="le">${tpic(t)}<p class="kick">New team in first place</p><h1>${esc(t.name)}</h1><div class="lf">${t.m.filter(on).map(u => `<span>${avatar(U(u))}<b>${esc(U(u).dn)}</b></span>`).join('')}</div><p class="big2">${count(ranks('teams').find(r => r.id === t.id)?.v || d.n)} points</p></div>`, 11, t ? t.m : []]; },
   milestone: d => ['sMi', `<div class="le"><p class="kick">We did it together</p><p class="hg">${count(d.n)}</p><h1>connections made this winter</h1></div>`, 11, []],
-  team: d => { const t = T(d.t); return ['sLe', t && `<div class="le">${emblem(t)}<p class="kick">Team bonus earned</p><h1>${esc(t.name)}</h1><p class="ld">${esc(d.name)}</p><p class="big2">+${d.n} points</p></div>`, 9, t ? t.m : []]; },
-  formed: d => { const t = T(d.t); return ['sLe', t && `<div class="le">${emblem(t)}<p class="kick">A brand-new team</p><h1>${esc(t.name)}</h1><div class="lf">${t.m.filter(on).map(u => `<span>${avatar(U(u))}<b>${esc(U(u).dn)}</b></span>`).join('')}</div><p class="ld">They found each other in the marketplace.</p></div>`, 10, t ? t.m : []]; },
+  team: d => { const t = T(d.t); return ['sLe', t && `<div class="le">${tpic(t)}<p class="kick">Team bonus earned</p><h1>${esc(t.name)}</h1><p class="ld">${esc(d.name)}</p><p class="big2">+${d.n} points</p></div>`, 9, t ? t.m : []]; },
+  formed: d => { const t = T(d.t); return ['sLe', t && `<div class="le">${tpic(t)}<p class="kick">A brand-new team</p><h1>${esc(t.name)}</h1><div class="lf">${t.m.filter(on).map(u => `<span>${avatar(U(u))}<b>${esc(U(u).dn)}</b></span>`).join('')}</div><p class="ld">They found each other in the marketplace.</p></div>`, 10, t ? t.m : []]; },
   mile: d => ['sPb', on(d.u) && `<svg class="ln" viewBox="0 0 1920 930"><path d="M1690 930C1560 700 1660 600 1560 420S1500 160 1580 0" pathLength="1"/></svg><p class="kick">One vertical mile!</p><p class="hg">5,280</p><div class="pf">${avatar(U(d.u))}</div><div class="pn"><div><h1>${esc(U(d.u).dn)}</h1><p class="ld">feet climbed this season</p></div></div>`, 10, [d.u]],
   ten: d => ['sHf', on(d.u) && `<div class="hx"><p class="kick">Ten High Fives</p><h1>${esc(U(d.u).dn)} makes this place better</h1></div><div class="hh"><div>${avatar(U(d.u))}</div></div>`, 9, [d.u]],
   first: () => ['sMi', '<div class="le"><p class="kick">And we’re off</p><h1>The first route of the season is climbed!</h1></div>', 9, []],

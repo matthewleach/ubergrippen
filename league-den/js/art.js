@@ -75,6 +75,23 @@ export const photo = (p, users, big) => (p.src ? `<img loading="lazy" src="${esc
 // Emblem art: a metal frame and symbol; the team's own color shows through behind it.
 export const emblem = (t, cls = '') => `<span class="em ${cls}" style="--c:${esc(t.color)}">${t.pic ? `<img src="${esc(t.pic)}" alt="">` : `<img class="emi" src="assets/icons/emblem-${(+t.emblem || 0) % 8 + 1}.webp" alt="">`}</span>`;
 export const EMBLEMS = 8;
+// Teammates in a square frame, for demo teams that haven't picked a photo.
+function squadSVG(ids, users, v) {
+  const n = ids.length, wall = [['#C7D3D3', '#AFBFC0'], ['#E4D5BC', '#D2BF9F'], ['#8FB0B5', '#769CA2'], ['#D9C1A8', '#C6A98B']][v % 4];
+  const spot = { 2: [[10, 92, 178], [112, 92, 178]], 3: [[72, 18, 156], [-8, 118, 172], [136, 118, 172]], 4: [[20, 20, 142], [138, 20, 142], [-10, 126, 168], [142, 126, 168]] }[n];
+  let bg = `<rect width="300" height="300" fill="${wall[0]}"/><path d="${['M0 0h130L70 300H0z', 'M300 0H170l60 300h70z', 'M90 0h130l-40 300H110z', 'M0 0h190L110 170 0 200z'][v % 4]}" fill="${wall[1]}"/>`;
+  for (let i = 0; i < 12; i++) bg += blob(14 + (i * 83 + v * 29) % 275, 16 + (i * 57 + v * 17) % 190, 10 + ((i * 7 + v) % 5) * 3, HOLD[(i + v) % HOLD.length], i + v);
+  return `<svg viewBox="0 0 300 300" aria-hidden="true">${bg}${ids.map((u, i) => `<svg x="${spot[i][0]}" y="${spot[i][1]}" width="${spot[i][2]}" height="${spot[i][2] * 1.06}" viewBox="0 0 100 106" overflow="visible">${bust(users[u], true)}</svg>`).join('')}</svg>`;
+}
+// A team's picture, used everywhere a team is listed: its photo (p, already approved), then the demo group picture, then the emblem until the team picks a photo.
+// ok = which teammates may be pictured here. Youth teams only ever show an approved photo or their emblem.
+export function teamPic(t, users, p, ok, cls = '') {
+  const ids = /^t\d+$/.test(t.id) ? t.m.filter(u => users[u] && !users[u].yo && ok(u)).slice(0, 4) : [];
+  if (!p && ids.length < 2) return emblem(t, cls);
+  // The demo's photos are drawings, so small ones are redrawn with the same people to fit a square.
+  const inP = p ? p.ids.filter(u => users[u]).slice(0, 4) : ids;
+  return `<span class="em squad ${cls}">${p && (p.src || inP.length < 2) ? photo(p, users) : squadSVG(inP, users, p ? p.v || 0 : +t.id.slice(1))}</span>`;
+}
 
 // Badge art: assets/badges/<badge id>.webp. Muted until it's earned. Hidden badges show the question mark instead.
 export function badge(b) {
