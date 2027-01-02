@@ -72,9 +72,9 @@ export async function captionArt(p, users, style) {
 // big = the full-size copy. Feeds use the small one.
 export const photo = (p, users, big) => (p.src ? `<img loading="lazy" src="${esc((!big && p.th) || p.src)}" alt="${esc(p.cap || 'Community photo')}">` : photoSVG(p, users));
 
-const EM = ['M8 50 26 18l10 16 6-9 16 25z', 'M32 8l7 15 17 2-12 12 3 17-15-8-15 8 3-17L8 25l17-2z', 'M10 32a22 22 0 0144 0 22 22 0 01-44 0zm12 0a10 10 0 0020 0 10 10 0 00-20 0z', 'M36 6 14 36h14l-4 22 24-32H33z', 'M32 56C8 40 8 14 22 12q8 0 10 8 2-8 10-8c14 2 14 28-10 44z', 'M12 14h40v12q0 22-20 32-20-10-20-32z', 'M32 8q6 14 22 14-4 22-22 34Q14 44 10 22q16 0 22-14z', 'M14 46q-6-26 18-34 24 8 18 34-8-10-18-10T14 46z'];
-export const emblem = (t, cls = '') => `<span class="em ${cls}" style="--c:${esc(t.color)}">${t.pic ? `<img src="${esc(t.pic)}" alt="">` : `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${EM[t.emblem % 8]}" fill="currentColor" fill-rule="evenodd"/></svg>`}</span>`;
-export const EMBLEMS = EM.length;
+// Emblem art: a metal frame and symbol; the team's own color shows through behind it.
+export const emblem = (t, cls = '') => `<span class="em ${cls}" style="--c:${esc(t.color)}">${t.pic ? `<img src="${esc(t.pic)}" alt="">` : `<img class="emi" src="assets/icons/emblem-${(+t.emblem || 0) % 8 + 1}.webp" alt="">`}</span>`;
+export const EMBLEMS = 8;
 
 // Badge art: assets/badges/<badge id>.webp. Muted until it's earned. Hidden badges show the question mark instead.
 export function badge(b) {
@@ -88,6 +88,9 @@ const I = {
   cam: 'M4 8h4l1.5-2.500h5L16 8h4v11H4zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', search: 'M10.5 4a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM15.5 15.500L20 20', next: 'M9 5l7 7-7 7', pause: 'M8 5v14M16 5v14', play: 'M7 5l12 7-12 7z', up: 'M12 19V5M6 11l6-6 6 6', down: 'M12 5v14M6 13l6 6 6-6', pin: 'M9 4h6l-1 6 4 4H6l4-4zM12 14v7', shop: 'M4 10l1.5-5h13L20 10M4 10v9h16v-9M4 10h16M9 19v-5h6v5', photo: 'M4 5h16v14H4zM4 16l5-5 4 4 3-2 4 4M15.5 9h.01', star: 'M12 4l2.5 5 5.5.8-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.5-.800z', flag: 'M6 21V4M6 5l12 3.500L6 13', more: 'M5 12h.01M12 12h.01M19 12h.01', user: 'M12 11a4 4 0 100-8 4 4 0 000 8zM4 21c0-4.5 3.5-7 8-7s8 2.5 8 7', yoga: 'M12 7a2 2 0 100-4 2 2 0 000 4zM12 8v6M12 10l-6 5M12 10l6 5M5 19q7-6 14 0z',
 };
 export const icon = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n] || I.star}"/></svg>`;
+
+// Full-color icons: assets/icons/<name>.webp. Simple controls (arrows, check, plus, X, search) stay as line icons above.
+export const art = (n, c = '') => `<img class="ia ${c}" src="assets/icons/${n}.webp" width="192" height="192" alt="">`;
 
 export function qr(text, cls = '') { // vendor/qrcode.js (MIT)
   const q = window.qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(); let d = '';
