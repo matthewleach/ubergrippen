@@ -7,7 +7,7 @@ import { HOME } from './home.js';
 
 export const SESSION1 = at(2027, 3, 4, 18, 15); // Session 3, week 1 (a Thursday)
 export const DEMO_NOW = at(2027, 3, 9, 18, 15); // Session 3, week 2 (a Tuesday)
-export const DB_VERSION = 30;
+export const DB_VERSION = 31;
 
 const FIRST = 'Jessica Marcus Ryan Sarah Theo Priya Elena Dan Maya Chris Nadia Owen Tessa Luis Hannah Kofi Bree Jonah Mei Andre Lena Sam Imani Cole Rosa Finn Aisha Grant Zoe Mateo Kira Ben Talia Hugo Noor Eli Paige Ravi June Drew Sofia Kai Megan Omar Ivy Trent Leila Nick Dana Pavel Quinn Rosie Amir Holly Jude Carmen Wes Yuki Bella Ike Farah Gabe Nina Rhys Olive Tomas Cleo Dev Marta Shane Vera Abel Joy Curtis Anya Reid Lola Miles Greta Niko Tara Boone Selma Ellis Wren Hector Dahlia Seth Mina Knox Fern Rafael Ada Colin Bianca Otis Leigh Emil Skye Tyrell Hope Ansel Rhea Dustin Lark Silas Petra Dominic Opal Vance Celia Arlo Suki Brock Thea Jamal Edie Lars Pilar Gus Maren Tobias Odessa Flynn Inez Rory Calla Stefan Birdie Lionel Esme Quincy Marisol Hollis Juno Bram Saffron Teddy Viola Percy'.split(' ');
 const TEAMS = ['Dyno Might', 'Slab Happy', 'Beta Late Than Never', 'The Send Off', 'Chalk Talk', 'Crux Control', 'Belay It On Me', 'Jug Life', 'Crimp Daddies', 'Off Belay Cafe', 'Smear Campaign', 'High Gravity Day', 'Flash Mob', 'Rope Dopes', 'Edge Case', 'Knot Today', 'Pinch Hitters', 'Sloper Squad', 'Gaston Station', 'Heel Yeah', 'Peak Performance', 'Rock Bottom', 'Hang Time', 'Mantle Pieces', 'The Undercling Crew', 'Arete Franklin', 'Whip It Good', 'Quickdraw Quartet', 'Take! Take! Take!', 'Mostly Harmless'];
@@ -132,6 +132,7 @@ export function seed(n = HOME === 'D' ? 77 : 59, sess = 2) { // each crag's leag
   [['u2', 'u3', 'belay', 'Belayers of the year.'], ['u10', 'u22', 'crag', 'Best forearm pump face wins.'], ['u7', 'u11', 'top', 'We made it to the top!'], ['u14', 'u18', 'crag', 'Chalk everywhere. Worth it.'], ['u26', 'u30', 'yoga', 'Tree pose, sort of.']].forEach(([a, b, sc, cap], i) => { [a, b].forEach(u => { users[u].priv.photo = users[u].priv.tv = true; if (i < 3) users[u].priv.mkt = true; }); photos.push({ id: 'pv' + i, scene: sc, ids: [a, b], ts: DEMO_NOW - (10 + i * 9) * 6e4, cap, st: 'ok', by: a, ask: 'tv', yes: [a, b], v: i * 13 + 2, tv: true, mkt: i < 3, star: i === 0 || i === 2 }); });
   const votes = {};
   Object.values(teams).forEach(t => { const p = photos.filter(p => p.st === 'ok' && p.ids.length > 1 && p.ids.every(u => t.m.includes(u))).sort((a, b) => b.ids.length - a.ids.length || b.ts - a.ts)[0]; if (p) t.photo = p.id; });
+  delete teams.t32.photo; teams.t32.wait = true; // one team still waiting to send a photo
   for (let w = 1; w <= Math.floor(last / 7); w++) { const c = photos.filter(p => p.tv && Math.floor((p.ts - ROUNDS[0].start) / DAY / 7) + 1 === w); if (!c.length) continue; const fav = pick(c); votes[w] = {}; for (const u of Object.keys(users)) if (chance(0.4)) votes[w][u] = [...new Set([chance(0.4) ? fav.id : pick(c).id, pick(c).id])].filter(id => !c.find(p => p.id === id).ids.includes(u)); }
 
   const scenes = [['teams', 15], ['eight', 14], ['connection', 10], ['pb', 10], ['power', 15], ['community', 15], ['wall', 20], ['best', 12], ['spotlight', 15], ['agent', 10], ['impact', 12], ['challenge', 10], ['highfive', 12], ['events', 12], ['map', 20], ['youth', 12]];

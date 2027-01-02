@@ -86,7 +86,7 @@ function squadSVG(ids, users, v) {
 // A team's picture, used everywhere a team is listed: its photo (p, already approved), then the demo group picture, then the emblem until the team picks a photo.
 // ok = which teammates may be pictured here. Youth teams only ever show an approved photo or their emblem.
 export function teamPic(t, users, p, ok, cls = '') {
-  const ids = /^t\d+$/.test(t.id) ? t.m.filter(u => users[u] && !users[u].yo && ok(u)).slice(0, 4) : [];
+  const ids = /^t\d+$/.test(t.id) && !t.wait ? t.m.filter(u => users[u] && !users[u].yo && ok(u)).slice(0, 4) : [];
   if (!p && ids.length < 2) return emblem(t, cls);
   // The demo's photos are drawings, so small ones are redrawn with the same people to fit a square.
   const inP = p ? p.ids.filter(u => users[u]).slice(0, 4) : ids;

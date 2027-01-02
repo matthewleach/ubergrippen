@@ -63,7 +63,7 @@ export const SCENES = {
   } },
 
   spotlight: { name: 'Team spotlight', cls: 'sSp', html: c => {
-    const full = Object.values(db().teams).filter(t => t.m.length === 4 && t.m.filter(on).length > 2 && (!c.loc || t.loc === c.loc)), t = least(full, x => 't:' + x.id); c.seen(['t:' + t.id, ...t.m]); const st = t.m.map(u => calc().st[u]), sum = f => st.reduce((s, x) => s + f(x), 0), mates = t.m.filter(on);
+    const full = Object.values(db().teams).filter(t => !t.wait && t.m.length === 4 && t.m.filter(on).length > 2 && (!c.loc || t.loc === c.loc)), t = least(full, x => 't:' + x.id); c.seen(['t:' + t.id, ...t.m]); const st = t.m.map(u => calc().st[u]), sum = f => st.reduce((s, x) => s + f(x), 0), mates = t.m.filter(on);
     const facts = [[new Set(st.flatMap(s => [...s.cross])).size, 'friends made on other teams'], [sum(s => s.pbs.length), 'personal bests'], [sum(s => s.helped.size), 'climbers helped'], [sum(s => s.yoga), 'classes'], [sum(s => s.hfGot), 'High Fives received'], [sum(s => s.projects), 'projects finished']].filter(x => x[0]).sort((a, b) => b[0] - a[0]).slice(0, 4);
     return `<div class="tp" style="--c:${t.color}">${mates.map((u, i) => `<div style="--d:${0.3 + i * 0.15}s">${avatar(U(u))}<b>${esc(U(u).dn)}</b></div>`).join('')}</div><div class="sx"><p class="kick">Team spotlight</p><h1>${esc(t.name)}</h1>${facts.map(([n, l], i) => `<p class="fa" style="--d:${0.7 + i * 0.2}s">${count(n)}<span>${l}</span></p>`).join('')}</div>`;
   } },
@@ -180,7 +180,7 @@ export function mountTV(host, o = {}) {
 // Animated connection map with a season replay
 function drawMap(el, c) {
   const cv = el.querySelector('canvas'), x = cv.getContext('2d'), k = el.querySelector('.mk'), kx = el.querySelector('.mx'), wk = el.querySelector('.mw');
-  const P = {}, teams = Object.values(db().teams).filter(t => t.m.length && !t.yo), n = teams.length;
+  const P = {}, teams = Object.values(db().teams).filter(t => t.m.length && !t.yo && !t.wait), n = teams.length;
   teams.forEach((t, i) => { const r = Math.sqrt((i + 0.6) / n), a = i * 2.39996, cx = 1130 + Math.cos(a) * r * 660, cy = 470 + Math.sin(a) * r * 385; t.m.forEach((u, j) => { const b = a + (j / t.m.length) * 6.283; P[u] = { x: cx + Math.cos(b) * 31, y: cy + Math.sin(b) * 31, c: on(u) ? t.color : '#5f7a83', d: 0, s: j }; }); });
   Object.values(db().users).filter(u => !u.team && !u.yo).forEach((u, i) => { P[u.id] = { x: 1130 + Math.cos(i * 0.62) * 745, y: 470 + Math.sin(i * 0.62) * 428, c: on(u.id) ? '#F4F8F8' : '#5f7a83', d: 0, s: i }; });
   const E = calc().feed.filter(f => f.k === 'meet' && f.ids.every(on)).map(f => ({ a: P[f.ids[0]], b: P[f.ids[1]], ts: f.ts, cross: f.cross })), s0 = db().rounds[0].start, span = now() - s0, T0 = performance.now(), dur = calm() ? 1 : 13000, tot = calc().totals, step = calm() ? 0 : 1;

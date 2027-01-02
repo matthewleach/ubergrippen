@@ -22,7 +22,10 @@ export const calc = () => (calcNow ??= compute(Object.assign(db, { now: now() })
 // Movement compares with a week ago for the season, two days ago within a round.
 export const before = d => (cache['b' + d] ??= compute(db, { asOf: now() - d * DAY }));
 // Adults and youth are ranked separately. Adults unless you ask for { yo: true }.
-export const ranks = (id, f = {}) => { f = { yo: false, ...f }; return (cache[id + JSON.stringify(f)] ??= (() => { const a = board(db, calc(), id, f), b = {}, d = f.round ? 2 : 7; board({ ...db, acts: db.acts.filter(x => x.ts <= now() - d * DAY) }, before(d), id, f).forEach(r => { b[r.id] = r.v ? r.rank : null; }); return a.map(r => ({ ...r, was: b[r.id] ?? null, mv: b[r.id] ? b[r.id] - r.rank : 0 })); })()); };
+// A new adult team waits off the team rankings and the TV until it sends in a team photo (t.wait). Its points count the whole time.
+// Youth teams never wait: they can use a photo, or pick an emblem and color.
+const shown = d => ({ ...d, teams: Object.fromEntries(Object.entries(d.teams).filter(([, t]) => !t.wait)) });
+export const ranks = (id, f = {}) => { f = { yo: false, ...f }; return (cache[id + JSON.stringify(f)] ??= (() => { const on = shown(db), a = board(on, calc(), id, f), b = {}, d = f.round ? 2 : 7; board({ ...on, acts: db.acts.filter(x => x.ts <= now() - d * DAY) }, before(d), id, f).forEach(r => { b[r.id] = r.v ? r.rank : null; }); return a.map(r => ({ ...r, was: b[r.id] ?? null, mv: b[r.id] ? b[r.id] - r.rank : 0 })); })()); };
 export const round = () => roundAt(db, now()) || db.rounds.at(-1);
 export const rules = () => rulesFor(db, round());
 // ---------- League access: paid in Redpoint, added here by staff ----------
@@ -78,7 +81,7 @@ export function commit(fn, quiet) {
     }
     const lead = ranks('teams')[0]; if (lead && lead.id !== lead0) Q('lead', { t: lead.id, n: lead.v }, 1);
     let tq = 0;
-    for (const t in db.teams) { if (T(t).yo) continue; const a = b0.team[t]?.rounds[round().n], b = c1.team[t]?.rounds[round().n]; if (a && b) b.bonus.forEach((x, i) => { if (x.done && !a.bonus[i].done) { tq++ < 2 && Q('team', { t, name: x.name, n: x.pts }, 2); T(t).m.forEach(u => notify(u, `${T(t).name} earned ${x.pts} bonus points: ${x.name}`, 'team', 'team')); } }); }
+    for (const t in db.teams) { if (T(t).yo || T(t).wait) continue; const a = b0.team[t]?.rounds[round().n], b = c1.team[t]?.rounds[round().n]; if (a && b) b.bonus.forEach((x, i) => { if (x.done && !a.bonus[i].done) { tq++ < 2 && Q('team', { t, name: x.name, n: x.pts }, 2); T(t).m.forEach(u => notify(u, `${T(t).name} earned ${x.pts} bonus points: ${x.name}`, 'team', 'team')); } }); }
     const step = 100, m = Math.floor(c1.totals.pairs / step) * step; if (m > b0.totals.pairs) Q('milestone', { n: m }, 1);
     const f1 = c1.feed.filter(f => f.k === 'meet' && f.cross).slice(b0.feed.filter(f => f.k === 'meet' && f.cross).length); f1.slice(0, 1).forEach(f => f.ids.every(u => U(u).priv.tv) && Q('meet', { ids: f.ids }, 2));
     if (c1.totals.climbs && !b0.totals.climbs) Q('first', {}, 3);
@@ -173,13 +176,17 @@ function place(d, u, t) {
   if (d.users[u].team) return no(`${d.users[u].dn} is already on a team.`); if (team.m.length >= size) return no(`${team.name} is full.`);
   team.m.push(u); d.users[u].team = t; d.invites.forEach(i => { if (i.st === 'open' && (i.u === u || (i.t === t && team.m.length >= size))) i.st = i.u === u && i.t === t ? 'yes' : 'closed'; });
   team.m.filter(x => x !== u).forEach(x => notify(x, `${d.users[u].dn} joined ${team.name}!`, 'team', 'team')); notify(u, `Welcome to ${team.name}!`, 'team', 'team');
-  if (team.m.length === size && !d.firstTeam) { d.firstTeam = t; d.tv.queue.push({ id: newId('q'), key: 'formed' + t, kind: 'formed', data: { t }, pri: 1, ts: now(), st: 'ready', shown: {} }); }
+  if (team.m.length === size && !d.firstTeam && !team.wait) { d.firstTeam = t; d.tv.queue.push({ id: newId('q'), key: 'formed' + t, kind: 'formed', data: { t }, pri: 1, ts: now(), st: 'ready', shown: {} }); }
   return { ok: true };
 }
 export const ask = (k, u, t) => { if (db.invites.some(i => i.st === 'open' && i.k === k && i.u === u && i.t === t)) return no('Already sent.'); if (!!T(t).yo !== isY(u)) return no('Youth and adult teams are separate.'); if (U(u).team) return no(`${U(u).dn} is already on a team.`); if (T(t).m.length >= latestRules(db).team.size) return no('That team is full.'); return commit(d => { d.invites.push({ id: newId('i'), k, u, t, st: 'open', ts: now() }); if (k === 'req') notify(T(t).cap, `${U(u).dn} asked to join ${T(t).name}`, 'team', 'market'); else notify(u, `${T(t).name} invited you to join`, 'team', 'market'); }, true); };
 export const answer = (id, yes) => { const i = db.invites.find(i => i.id === id); if (!i || i.st !== 'open') return no('That one is closed.'); return commit(d => { if (!yes) { i.st = 'no'; return; } return place(d, i.u, i.t); }); };
 export const staffPlace = (u, t) => commit(d => { const r = place(d, u, t); if (r.ok) audit(`Placed ${U(u).dn} on ${T(t).name}`); return r; });
-export const makeTeam = (u, name, color, emblem, want) => { name = name.trim().slice(0, 28); if (!name) return no('Give your team a name.'); if (U(u).team) return no('You’re already on a team.'); if (Object.values(db.teams).some(t => t.name.toLowerCase() === name.toLowerCase())) return no('That name is taken.'); return commit(d => { const id = newId('t'); d.teams[id] = { id, name, yo: isY(u) || undefined, loc: U(u).loc, color, emblem, m: [u], cap: u, pref: 'Recreational', want: want || 'Looking for teammates of any level.', created: now() }; d.users[u].team = id; d.invites.forEach(i => { if (i.u === u && i.st === 'open') i.st = 'closed'; }); }, true); };
+// Put a team on the board. staff = they said it doesn't need a photo.
+export const putOn = (d, id, staff) => { const t = d.teams[id]; if (!t) return; delete t.wait; if (staff) t.okd = true; };
+// Staff turned down the photo that put a team on the board: it waits again, and the captain hears why.
+export const photoOff = (d, p) => { const t = p.team && d.teams[p.team]; if (!t || t.yo || t.okd || t.wait || d.photos.some(x => x.id === t.photo && x.st === 'ok') || d.photos.some(x => x !== p && x.team === t.id && x.st === 'pending')) return; t.wait = true; notify(t.cap, 'We couldn’t use that team photo. Send another one to get your team back on the board.', 'photo', 'team'); };
+export const makeTeam = (u, name, color, emblem, want) => { name = name.trim().slice(0, 28); if (!name) return no('Give your team a name.'); if (U(u).team) return no('You’re already on a team.'); if (Object.values(db.teams).some(t => t.name.toLowerCase() === name.toLowerCase())) return no('That name is taken.'); return commit(d => { const id = newId('t'); d.teams[id] = { id, name, yo: isY(u) || undefined, wait: isY(u) ? undefined : true, loc: U(u).loc, color, emblem, m: [u], cap: u, pref: 'Recreational', want: want || 'Looking for teammates of any level.', created: now() }; d.users[u].team = id; d.invites.forEach(i => { if (i.u === u && i.st === 'open') i.st = 'closed'; }); }, true); };
 export const leaveTeam = u => commit(d => { const t = teamOf(u); if (!t) return no('You’re not on a team.'); t.m = t.m.filter(x => x !== u); d.users[u].team = null; if (!t.m.length) delete d.teams[t.id]; else if (t.cap === u) t.cap = t.m[0]; }, true);
 
 // ---------- Demo simulator: writes real records, so scores and TVs react on their own ----------
