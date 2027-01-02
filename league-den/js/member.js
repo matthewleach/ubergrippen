@@ -55,8 +55,8 @@ const sug = ([id, art, h, p, l, a]) => `<div class="card sug">${art}<div class="
 // Your eight at a glance. It shows what you've done, never how far you are from a maximum.
 function eightCard(total) {
   const L = S.theEight(round().n, here()); if (!L.length) return '';
-  const o = L.map(r => S.standing(V.me, r.id).o), sent = o.filter(x => /flash|clean/.test(x)).length, on = o.filter(x => x !== 'none').length;
-  return `<div class="card e8c"><button class="e8r" ${A('go', 'climb')} aria-label="Your eight routes: ${on} started, ${sent} sent">${L.map((r, i) => `<span class="coin ${o[i]}">${r.no}</span>`).join('')}</button><div class="row sb"><b>${sent ? `${pl(sent, 'send')} this session` : on ? `${pl(on, 'route')} started` : 'Route 1 is a great place to start'}</b>${total ? `<button class="lk" ${A('go', 'points')}>${num(total)} points</button>` : ''}</div></div>`;
+  const o = L.map(r => S.standing(V.me, r.id).o), sent = o.filter(x => /flash|clean/.test(x)).length, on = o.filter(x => x !== 'none').length, nx = o.indexOf('none');
+  return `<div class="card e8c"><button class="e8r" ${A('go', 'climb')} aria-label="Your eight routes: ${on} started, ${sent} sent">${L.map((r, i) => `<span class="coin ${o[i]}${i === nx ? ' next' : ''}">${r.no}</span>`).join('')}</button><div class="row sb"><b>${sent ? `${pl(sent, 'send')} this session` : on ? `${pl(on, 'route')} started` : 'Route 1 is a great place to start'}</b>${total ? `<button class="lk" ${A('go', 'points')}>${num(total)} points</button>` : ''}</div></div>`;
 }
 // Your project: picked for you, a touch harder than your flash grade. Trying counts, even without the send.
 const tries = (n, of) => `<span class="tries" role="img" aria-label="${Math.min(n, of)} of ${of} tries">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</span>`;
