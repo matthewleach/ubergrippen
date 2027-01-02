@@ -76,23 +76,10 @@ const EM = ['M8 50 26 18l10 16 6-9 16 25z', 'M32 8l7 15 17 2-12 12 3 17-15-8-15 
 export const emblem = (t, cls = '') => `<span class="em ${cls}" style="--c:${esc(t.color)}">${t.pic ? `<img src="${esc(t.pic)}" alt="">` : `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="${EM[t.emblem % 8]}" fill="currentColor" fill-rule="evenodd"/></svg>`}</span>`;
 export const EMBLEMS = EM.length;
 
-// Badge medallions: a hold-shaped coin with a small scene
-const BA = {
-  link: '<path d="M34 50a11 11 0 0111-11h7M66 50a11 11 0 01-11 11h-7M42 50h16" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>', peak: '<path d="M24 66 44 32l9 15 6-8 17 27z" fill="#fff"/><path d="M44 32l9 15-6 5-4-5-5 4z" fill="#ECAA20"/>',
-  five: '<text x="50" y="64" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" font-family="Archivo,sans-serif">5</text>', ten: '<text x="50" y="63" text-anchor="middle" font-size="36" font-weight="900" fill="#fff" font-family="Archivo,sans-serif">10</text>',
-  eight: '<text x="50" y="64" text-anchor="middle" font-size="42" font-weight="900" fill="#fff" font-family="Archivo,sans-serif">8</text>',
-  cam: '<path d="M27 40h10l4-7h18l4 7h10v28H27z" fill="#fff"/><circle cx="50" cy="53" r="9" fill="#071a20"/><circle cx="50" cy="53" r="4" fill="#ECAA20"/>',
-  butterfly: '<path d="M50 50q-6-24-24-20-4 18 14 22-12 4-8 16 14 4 18-12 4 16 18 12 4-12-8-16 18-4 14-22-18-4-24 20z" fill="#fff"/><path d="M50 36v32" stroke="#071a20" stroke-width="4" stroke-linecap="round"/>', rope: '<g fill="none" stroke="#fff" stroke-width="5"><circle cx="42" cy="46" r="13"/><circle cx="58" cy="46" r="13"/><path d="M50 58v14" stroke-linecap="round"/></g>',
-  hand: '<path d="M30 60V46l8-4v-9a4 4 0 018 0v7l2-12a4 4 0 018 1v11l3-8a4 4 0 017 2l-3 20q-3 14-17 14-10 0-16-8z" fill="#fff"/>', lotus: '<path d="M50 30q10 14 0 32-10-18 0-32zM30 42q14 2 18 20-18 0-18-20zM70 42q-14 2-18 20 18 0 18-20z" fill="#fff"/><path d="M30 70h40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
-  bell: '<path d="M38 44a12 12 0 1124 0l6 14q2 12-10 12H42q-12 0-10-12z" fill="#fff"/><circle cx="50" cy="42" r="5.5" fill="#071a20"/>', three: '<g fill="#fff"><circle cx="50" cy="36" r="10"/><circle cx="37" cy="58" r="10"/><circle cx="63" cy="58" r="10"/></g>',
-  shoe: '<path d="M28 60q2-20 6-28l14 4q2 12 14 16 14 4 12 12-22 6-46-4z" fill="#fff"/><path d="M28 60q24 10 46 4v5H29z" fill="#071a20"/>', heart: '<path d="M50 70C24 54 26 32 38 32q9 0 12 9 3-9 12-9c12 0 14 22-12 38z" fill="#fff"/>',
-  flag: '<path d="M36 28v44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M39 30l28 9-28 12z" fill="#fff"/>', mountain: '<path d="M20 68 42 30l12 20 7-9 19 27z" fill="#fff"/><path d="M20 74h60" stroke="#ECAA20" stroke-width="4"/>',
-  five5: '<path d="M50 28l6 13 14 2-10 10 2 15-12-7-12 7 2-15-10-10 14-2z" fill="#fff"/>', sun: '<circle cx="50" cy="50" r="12" fill="#fff"/><g stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M50 26v5M50 69v5M26 50h5M69 50h5M33 33l4 4M63 63l4 4M67 33l-4 4M37 63l-4 4"/></g>',
-};
-const BC = ['#DB6F1F', '#00809F', '#C98A0C', '#B4472A', '#4A8A55', '#7A5BB0', '#1D6F8A', '#B0578D'];
-export function badge(b, i = 0) {
-  const c = b.got ? BC[i % BC.length] : '#3b5560';
-  return `<svg class="badge ${b.got ? 'got' : ''}" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4q20 0 32 12 14 14 14 34t-14 34Q70 96 50 96T18 84Q4 70 4 50t14-34Q30 4 50 4z" fill="${b.got ? '#ECAA20' : '#54707b'}"/><circle cx="50" cy="50" r="39" fill="${c}"/><path d="M50 11a39 39 0 010 78z" fill="rgba(0,0,0,.14)"/><g ${b.got ? '' : 'opacity=".38"'}>${b.hidden && !b.got ? '<text x="50" y="64" text-anchor="middle" font-size="40" font-weight="900" fill="#fff" font-family="Archivo,sans-serif">?</text>' : BA[b.art]}</g></svg>`;
+// Badge art: assets/badges/<badge id>.webp. Muted until it's earned. Hidden badges show the question mark instead.
+export function badge(b) {
+  const q = b.hidden && !b.got;
+  return `<img class="badge ${b.got ? 'got' : q ? 'hid' : ''}" src="assets/badges/${q ? 'hidden' : b.id}.webp" width="340" height="340" alt="" loading="lazy">`;
 }
 
 const I = {
